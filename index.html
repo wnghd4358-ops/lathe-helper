@@ -1197,8 +1197,9 @@ async function mealUI(force){
   const list=demo?DEMO_MEAL:meals,t=today(),W='일월화수목금토',dl=s=>{const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})`};
   if(!list){$('meal').innerHTML=`<p class="hint" style="margin:0">구글 시트를 연결하면 '식단' 탭에 적은 점심·저녁 메뉴가 모든 작업자에게 보입니다. (시트 코드 새 버전 배포 필요)</p>`;$('mealWeek').hidden=true;return}
   $('mealWeek').hidden=false;
-  const rows=mealWeek?list.filter(r=>r.dt>=t).slice(0,7):list.filter(r=>r.dt===t);
-  $('meal').innerHTML=rows.length?rows.map(r=>`<div class="mealday${r.dt===t?' now':''}">${mealWeek?`<div class="d">${dl(r.dt)}${r.dt===t?' 오늘':''}</div>`:''}<div class="meal"><b>점심</b><span>${esc(r.lunch||'-')}</span><b>저녁</b><span>${esc(r.dinner||'-')}</span></div></div>`).join(''):`<p class="hint" style="margin:0">${mealWeek?'이번 주':'오늘'} 식단이 아직 시트에 없습니다. 구글 시트 '식단' 탭에 날짜·점심·저녁을 적어 주세요.</p>`;
+  let rows=mealWeek?list.filter(r=>r.dt>=t).slice(0,7):list.filter(r=>r.dt===t),next=false;
+  if(!mealWeek&&!rows.length){const n=list.filter(r=>r.dt>t).sort((x,y)=>x.dt<y.dt?-1:1)[0];if(n){rows=[n];next=true;}} // 오늘 식단이 없으면 가장 가까운 다음 식단
+  $('meal').innerHTML=rows.length?rows.map(r=>`<div class="mealday${r.dt===t?' now':''}">${mealWeek||next?`<div class="d">${next?'오늘은 식단이 없어요 · 다음 식단 ':''}${dl(r.dt)}${r.dt===t?' 오늘':''}</div>`:''}<div class="meal"><b>점심</b><span>${esc(r.lunch||'-')}</span><b>저녁</b><span>${esc(r.dinner||'-')}</span></div></div>`).join(''):`<p class="hint" style="margin:0">${mealWeek?'이번 주':'오늘'} 식단이 아직 시트에 없습니다. 구글 시트 '식단' 탭에 날짜·점심·저녁을 적어 주세요.</p>`;
   $('mealWeek').textContent=mealWeek?'오늘만 보기':'이번 주 보기';
 }
 $('mealWeek').onclick=()=>{mealWeek=!mealWeek;mealUI();};

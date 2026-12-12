@@ -54,7 +54,7 @@ h3{font-size:18px;margin:0 0 10px;letter-spacing:-.02em;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .seg.box button{border-radius:12px;flex:1}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
-select,input[type=number],input[type=text],textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+select,input[type=number],input[type=text],input[type=date],textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
 input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(--card)}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px}
@@ -131,6 +131,15 @@ pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);bo
 .mealday{border-top:1px solid var(--line);padding:8px 0}.mealday:first-child{border-top:0;padding-top:0}.mealday .d{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:2px}.mealday.now .d{color:var(--red)}
 footer{color:var(--mute);font-size:13px;margin-top:32px}
 @media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.rfirst>div:last-child{order:-1}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dw{font-size:12px;color:var(--mute);text-align:center;font-weight:700;padding-bottom:2px}
+.cal .c{min-height:66px;background:var(--panel);border-radius:10px;padding:4px 5px;font-size:11px;line-height:1.35}
+.cal .c b{display:block;font-size:12px;margin-bottom:1px}
+.cal .c.out{opacity:.35}.cal .c.now{outline:2px solid var(--blue);outline-offset:-2px}.cal .c.sun b{color:var(--bad)}
+.cal i{display:block;font-style:normal;background:var(--blue2);color:var(--blue);border-radius:6px;padding:0 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.cal i.half{background:#fff1e8;color:#c2410c}.cal i.sick{background:#ffe9e7;color:#c62828}
+.calnav{display:flex;align-items:center;gap:6px}.calnav button{font:inherit;font-weight:700;min-height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.lvtoday{font-size:14px;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--blue2)}
 .mbar,.mclose{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:14px;background:#141c38;color:#fff;padding:10px 12px 10px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;font-weight:600;max-width:calc(100vw - 24px)}
 .toast[hidden]{display:none}
@@ -155,6 +164,7 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
  .mbar a,.mbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;font:inherit;font-size:11px;font-weight:700;color:var(--mute);background:none;border:0;border-radius:12px;text-decoration:none;cursor:pointer;padding:4px 2px}
  .mbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .mbar [aria-current=page],.mbar .on{color:var(--blue);background:var(--blue2)}
+ .cal .c{min-height:50px;padding:3px}.cal i{font-size:10px;padding:0 2px}
  .toast{bottom:calc(78px + env(safe-area-inset-bottom))}
  main{padding-bottom:100px}
  .checks,.row3{grid-template-columns:minmax(0,1fr)}
@@ -184,6 +194,8 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
       <div class="dark"><div class="k">오늘 생산량</div><div class="v" id="hmToday"></div><div class="s" id="hmTodaySub"></div><hr><div class="calcline" id="hmTip"></div></div>
       <div class="res" id="hmTiles" style="margin-top:12px"></div>
       <div class="card"><div class="head"><h3>작업자별 생산량</h3><span id="perLab1"></span></div><div id="hmWho"></div><p class="hint">파란색은 합격, 주황색은 불량입니다.</p></div>
+      <div class="card"><div class="head" style="flex-wrap:wrap"><h3 id="calTitle">휴가 캘린더</h3><span class="calnav"><button type="button" id="calPrev" aria-label="이전 달">◀</button><button type="button" id="calNow">이번 달</button><button type="button" id="calNext" aria-label="다음 달">▶</button></span></div>
+        <p class="lvtoday" id="lvToday"></p><div class="cal" id="cal"></div><p class="hint" id="calHint">인사과가 승인한 휴가만 표시됩니다.</p></div>
     </div>
     <div>
             <div class="card" style="margin-top:0;padding:16px 18px"><div class="head"><h3 style="margin:0 0 8px;font-size:16px">오늘의 식단</h3><button class="btn ghost sm" id="mealWeek" type="button" style="min-height:30px;padding:2px 10px;font-size:12px">이번 주 보기</button></div>
@@ -610,6 +622,29 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
   </div>
 </section>
 
+<!-- 인사: 휴가 신청 -->
+<section class="view" id="v-leave">
+  <div class="crumb">인사 / <b>휴가 신청</b></div>
+  <h2>휴가 신청</h2><p class="sub">신청하면 구글 시트 '휴가신청' 탭에 쌓이고, 인사과가 시트에서 승인하면 대시보드 휴가 캘린더에 표시됩니다.</p>
+  <div class="two">
+    <div class="panel">
+      <div class="field"><label for="lvName">이름</label><input id="lvName" type="text" data-k="who" placeholder="이름"></div>
+      <div class="field"><span class="lab">종류</span><div class="seg" id="lvKind"></div></div>
+      <div class="row3"><div class="field"><label for="lvFrom" id="lvFromL">시작일</label><input id="lvFrom" type="date" data-k="lvFrom"></div><div class="field" id="lvToF"><label for="lvTo">종료일</label><input id="lvTo" type="date" data-k="lvTo"></div></div>
+      <p id="lvDays" style="margin:-4px 0 14px;font-weight:700"></p>
+      <div class="field"><label for="lvWhy">사유 (인사과만 봅니다)</label><textarea id="lvWhy" rows="2" placeholder="예: 개인 사정, 병원 진료"></textarea></div>
+      <div class="btns"><button class="btn" id="lvSend" type="button">휴가 신청하기</button></div>
+      <div class="status" id="lvS" role="status"></div>
+      <div class="hint">사유는 구글 시트에만 저장되고 앱 화면에는 나오지 않습니다. 승인·반려는 인사과가 시트의 '상태' 칸 드롭다운으로 합니다.</div>
+    </div>
+    <div class="panel">
+      <div class="head"><h3>내 신청 현황</h3><button class="btn ghost sm" id="lvReload" type="button">새로 고침</button></div>
+      <div class="scroll"><table class="tbl"><thead><tr><th>기간</th><th>종류</th><th>일수</th><th>상태</th><th>인사과 메모</th></tr></thead><tbody id="lvMine"></tbody></table></div>
+      <div class="hint" id="lvHint"></div>
+    </div>
+  </div>
+</section>
+
 <footer><b>TURNLOG</b> v1.0 · 한국폴리텍대학 울산캠퍼스 기계시스템과 AI활용 과제 (교육용)<br>절삭속도·이송 추천값과 나사 깊이는 일반적인 교재 참고값입니다. 실제 작업은 공구 제조사 카탈로그, 기계에 붙은 표, 담당 교수님 지도에 따르세요.</footer>
 </main>
 </div>
@@ -622,8 +657,8 @@ const num=(v,d=0)=>{const n=parseFloat(v);return isFinite(n)?n:d};
 const fx=(n,k=2)=>(Math.round(n*10**k)/10**k).toFixed(k);
 
 /* ---------- 메뉴 ---------- */
-const IC={cwear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',cprog:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',ccode:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',ccycle:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',ctool:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M13 7l4 4"/>',home:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rpm:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 3v2"/>',handle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M5 16l5-3M19 16l-5-3"/>',pass:'<path d="M3 7h18M5 12h14M8 17h8"/>',taper:'<path d="M3 8h6l12 3v2L9 16H3z"/>',thread:'<path d="M6 4v16M18 4v16M6 6l12 3M6 10l12 3M6 14l12 3"/>',tol:'<path d="M4 12h16M7 8v8M17 8v8"/><circle cx="12" cy="12" r="1.5"/>',check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',log:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'};
-const MENU=[['현황',[['home','생산 대시보드']]],['범용 선반',[['rpm','가공조건 (rpm)'],['handle','핸들 회전'],['pass','절삭 횟수'],['taper','테이퍼'],['thread','나사 절삭']]],['CNC 선반',[['cwear','마모 보정'],['cprog','G71 프로그램'],['ccode','G·M 코드'],['ccycle','사이클 타임'],['ctool','공구 수명']]],['확인 · 기록',[['tol','공차 확인'],['check','점검표'],['log','작업 기록']]]];
+const IC={leave:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',cwear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',cprog:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',ccode:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',ccycle:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',ctool:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M13 7l4 4"/>',home:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rpm:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 3v2"/>',handle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M5 16l5-3M19 16l-5-3"/>',pass:'<path d="M3 7h18M5 12h14M8 17h8"/>',taper:'<path d="M3 8h6l12 3v2L9 16H3z"/>',thread:'<path d="M6 4v16M18 4v16M6 6l12 3M6 10l12 3M6 14l12 3"/>',tol:'<path d="M4 12h16M7 8v8M17 8v8"/><circle cx="12" cy="12" r="1.5"/>',check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',log:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'};
+const MENU=[['현황',[['home','생산 대시보드']]],['범용 선반',[['rpm','가공조건 (rpm)'],['handle','핸들 회전'],['pass','절삭 횟수'],['taper','테이퍼'],['thread','나사 절삭']]],['CNC 선반',[['cwear','마모 보정'],['cprog','G71 프로그램'],['ccode','G·M 코드'],['ccycle','사이클 타임'],['ctool','공구 수명']]],['확인 · 기록',[['tol','공차 확인'],['check','점검표'],['log','작업 기록']]],['인사',[['leave','휴가 신청']]]];
 $('menu').innerHTML=MENU.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,n])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${n}</span></a>`).join('')).join('');
 const VIEWS=MENU.flatMap(g=>g[1].map(i=>i[0]));
 const FAV=[['home','대시보드'],['log','작업 기록'],['handle','핸들'],['cwear','마모 보정']];
@@ -633,7 +668,7 @@ $('mall').onclick=()=>mopen(!document.body.classList.contains('mopen'));
 $('mclose').onclick=()=>mopen(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')mopen(false)});
 function route(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';if(v==='home')dash();
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';if(v==='home')dash();if(v==='leave')lvUI(true);
   VIEWS.forEach(k=>$('v-'+k).classList.toggle('on',k===v));
   document.querySelectorAll('#menu a,#mbar a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   mopen(false);$('mall').classList.toggle('on',!FAV.some(f=>f[0]===v));
@@ -979,7 +1014,7 @@ function inPer(dt){if(st.per==='all')return true;const t=today();if(st.per==='to
 function bars(el,items,max,fmt){$(el).innerHTML=items.length?`<div class="bars">${items.map(it=>`<div class="bar"><span title="${esc(it.n)}">${esc(it.n)}</span><div class="trk">${it.segs.map(s=>`<i class="${s[0]}" style="width:${max?s[1]/max*100:0}%"></i>`).join('')}</div><b>${fmt(it)}</b></div>`).join('')}</div>`:'<div class="empty">아직 해당 기간의 기록이 없습니다.</div>';}
 let dashBusy=false;
 async function dash(force){
-  envUI();loadWx();mealUI(force);
+  envUI();loadWx();mealUI(force);calUI(force);
   if(dashBusy)return;dashBusy=true;
   if(!demo)await loadSheet(force);dashBusy=false;
   const src=demo?DEMO:(sheetRows||realLog());
@@ -1028,8 +1063,67 @@ $('demo').onclick=()=>{demo=!demo;$('demo').setAttribute('aria-pressed',demo);$(
 $('logB').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=st.log[+b.dataset.i];delAt('log',+b.dataset.i,`${r&&r.part||''} 기록을 지웠어요. (이 브라우저에서만, 시트는 그대로)`,()=>{logs();obUI();});};
 $('csv').onclick=()=>cp(['날짜,작업자,부품,생산수량,불량수량,불량유형,불량부위,기준치수,측정값,판정,재질·공구,지름,rpm,가공시간,점검,작업장온도,습도,특이사항'].concat(st.log.map(r=>[r.dt,r.who||'',r.part,r.qty??1,r.bad??0,r.dtype??'',r.dpos??'',r.base??'',r.meas??'',r.judge??'',r.mt,r.d,r.rpm,r.t,r.ck,r.envT??'',r.envH??'',r.memo??''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n'),'logS','복사했습니다. 엑셀 A1 칸에 붙여 넣으세요.');
 
+/* ---------- 휴가 신청 · 캘린더 ---------- */
+const LK=[{k:'연차',n:'연차'},{k:'오전 반차',n:'오전 반차'},{k:'오후 반차',n:'오후 반차'},{k:'병가',n:'병가'},{k:'경조사',n:'경조사'}];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+if(!LK.some(x=>x.k===st.lvKind))st.lvKind='연차';
+if(!st.lvFrom||st.lvFrom<today())st.lvFrom=today();if(!st.lvTo||st.lvTo<st.lvFrom)st.lvTo=st.lvFrom;
+let leaves=null,leaveErr='',calOff=0;
+const isHalf=k=>/반차/.test(k);
+function lvDays(){if(isHalf(st.lvKind))return 0.5;let n=0;for(let d=pd(st.lvFrom);ymd(d)<=st.lvTo;d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==0&&w!==6)n++;}return n;}
+function lvcalc(){
+  const half=isHalf(st.lvKind);$('lvToF').hidden=half;$('lvFromL').textContent=half?'날짜':'시작일';
+  if(half||st.lvTo<st.lvFrom){st.lvTo=st.lvFrom;$('lvTo').value=st.lvTo;}
+  const n=lvDays();$('lvDays').innerHTML=st.lvFrom?`사용 일수: <span style="color:var(--blue)">${n}일</span> <small style="color:var(--mute);font-weight:500">${half?'(반차 0.5일)':'(토·일 제외)'}</small>`:'';
+}
+seg('lvKind',LK,'lvKind',lvcalc);
+async function loadLeave(force){const u=gasUrl();if(!okUrl(u)){leaves=null;leaveErr='';return}if(leaves&&!force)return;
+  try{const j=await fetch(u+'?action=leave',{cache:'no-store'}).then(r=>r.json());if(!j.ok)throw 0;leaves=j.rows;leaveErr='';}
+  catch(e){leaves=null;leaveErr='휴가 목록을 불러오지 못했습니다. (시트 코드 6판을 새 버전으로 배포했는지 확인하세요)';}}
+const DEMO_LEAVE=(()=>{const t=new Date(),a=n=>{const d=new Date(t);d.setDate(d.getDate()+n);return ymd(d)};
+  return [{name:'김민수',kind:'연차',from:a(0),to:a(1),status:'승인'},{name:'이서연',kind:'오후 반차',from:a(0),to:a(0),status:'승인'},{name:'박준호',kind:'경조사',from:a(5),to:a(7),status:'승인'},{name:'최유진',kind:'병가',from:a(-3),to:a(-2),status:'승인'},{name:'정하늘',kind:'연차',from:a(9),to:a(9),status:'대기'}];})();
+const sName=s=>String(s||'').trim();
+async function calUI(force){
+  if(!demo)await loadLeave(force);
+  const list=demo?DEMO_LEAVE:leaves,base=new Date();base.setDate(1);base.setMonth(base.getMonth()+calOff);
+  const Y=base.getFullYear(),M=base.getMonth(),t=today();
+  $('calTitle').textContent=`휴가 캘린더 · ${M+1}월`+(Y!==new Date().getFullYear()?` (${Y})`:'');
+  const ok=(list||[]).filter(r=>r.status==='승인'),wait=(list||[]).filter(r=>r.status==='대기').length;
+  const on=d=>ok.filter(r=>r.from<=d&&d<=(r.to||r.from));
+  const td=on(t);
+  $('lvToday').innerHTML=!list?esc(leaveErr||'구글 시트를 연결하면 승인된 휴가가 여기에 표시됩니다.'):td.length?`오늘 휴가 <b>${td.length}명</b> · ${td.map(r=>esc(sName(r.name))+'('+esc(r.kind)+')').join(', ')}`:'오늘 휴가자가 없습니다.';
+  const start=new Date(Y,M,1-new Date(Y,M,1).getDay()),cells=[];
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==M)break;const k=ymd(d),es=on(k);
+    cells.push(`<div class="c${d.getMonth()!==M?' out':''}${k===t?' now':''}${d.getDay()===0?' sun':''}"><b>${d.getDate()}</b>${es.slice(0,3).map(r=>`<i class="${isHalf(r.kind)?'half':r.kind==='병가'?'sick':''}" title="${esc(sName(r.name))} ${esc(r.kind)}">${esc(sName(r.name))} ${esc(r.kind.replace(' 반차','반').replace('연차','').replace('경조사','경조'))}</i>`).join('')}${es.length>3?`<i>+${es.length-3}</i>`:''}</div>`);}
+  $('cal').innerHTML='일월화수목금토'.split('').map(w=>`<div class="dw">${w}</div>`).join('')+cells.join('');
+  $('calHint').textContent=(demo?'예시 데이터입니다. ':'')+'인사과가 승인한 휴가만 표시됩니다.'+(wait?` 승인 대기 ${wait}건.`:'');
+}
+$('calPrev').onclick=()=>{calOff--;calUI();};$('calNext').onclick=()=>{calOff++;calUI();};$('calNow').onclick=()=>{calOff=0;calUI();};
+function lvMine(){
+  const me=sName(st.who);
+  if(!leaves){$('lvMine').innerHTML=`<tr><td class="e" colspan="5">${esc(leaveErr||'구글 시트를 연결하면 신청 현황이 보입니다.')}</td></tr>`;return}
+  const mine=leaves.filter(r=>me&&sName(r.name)===me).sort((a,b)=>a.from<b.from?1:-1);
+  const used=mine.filter(r=>r.status==='승인'&&String(r.from).slice(0,4)===today().slice(0,4)).reduce((a,r)=>a+num(r.days,0),0);
+  $('lvMine').innerHTML=mine.length?mine.map(r=>`<tr><td>${esc(r.from.slice(5))}${r.to&&r.to!==r.from?' ~ '+esc(r.to.slice(5)):''}</td><td>${esc(r.kind)}</td><td>${esc(r.days)}</td><td>${r.status==='승인'?'<span class="ok-t">승인</span>':r.status==='반려'?'<span class="bad-t">반려</span>':'<span class="tag wait" style="margin:0">대기</span>'}</td><td style="white-space:normal">${esc(r.note||'')}</td></tr>`).join(''):`<tr><td class="e" colspan="5">${me?esc(me)+' 님의 신청 내역이 없습니다.':'이름을 넣으면 내 신청 내역이 보입니다.'}</td></tr>`;
+  $('lvHint').textContent=me&&mine.length?`올해 승인된 휴가 ${used}일`:'';
+}
+async function lvUI(force){lvcalc();await loadLeave(force);lvMine();}
+$('lvReload').onclick=()=>lvUI(true);
+$('lvSend').onclick=async()=>{
+  const el='lvS',name=sName(st.who);
+  if(!name){$(el).textContent='이름을 넣어 주세요.';$('lvName').focus();return}
+  if(!st.lvFrom){$(el).textContent='날짜를 골라 주세요.';return}
+  if(!lvDays()){$(el).textContent='고른 기간이 모두 토·일요일입니다. 날짜를 다시 골라 주세요.';return}
+  if(!okUrl(gasUrl())){$(el).textContent='휴가 신청은 구글 시트로 보내야 합니다. "작업 기록" 메뉴에서 시트 연결 주소를 먼저 넣어 주세요.';return}
+  const rec={type:'leave',_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,kind:st.lvKind,from:st.lvFrom,to:isHalf(st.lvKind)?st.lvFrom:st.lvTo,days:lvDays(),reason:$('lvWhy').value.trim()};
+  $('lvSend').disabled=true;$(el).textContent='신청서를 보내는 중…';
+  try{await post(rec);$(el).innerHTML=`<span class="ok-t">✓</span> ${esc(rec.from)}${rec.to!==rec.from?' ~ '+esc(rec.to):''} ${esc(rec.kind)} 신청이 시트에 들어갔습니다. 인사과가 승인하면 대시보드 캘린더에 표시됩니다.`;$('lvWhy').value='';await lvUI(true);}
+  catch(e){$(el).innerHTML='<span class="bad-t">✗ 신청이 시트에 들어가지 않았습니다.</span> '+esc(failMsg(e));}
+  $('lvSend').disabled=false;
+};
 function lgJ(){const hasM=String(st.tolM)!=='';if(!hasM){$('lgJ').textContent='측정값을 넣으면 표시됩니다';return}const j=tolJudge(num(st.tolB),num(st.tolU),num(st.tolL),num(st.tolM));$('lgJ').innerHTML=`<span class="${j.ok?'ok-t':'bad-t'}">${j.ok?'합격':'불합격'}</span> (허용 ${fx(j.lo,3)} ~ ${fx(j.hi,3)}mm)`;}
-document.querySelectorAll('[data-k]').forEach(el=>{el.value=st[el.dataset.k]??'';el.addEventListener('input',e=>{const k=el.dataset.k;st[k]=e.target.value;if(k==='bad')st.badTouched=true;if(/^tol|^qty$/.test(k))autoBad();if(/^env/.test(k)){stampEnv();envUI();}badUI();save();lgJ();report();if(/^tol|^env/.test(k))tolcalc();if(/^cw/.test(k))cwcalc();if(/^gp/.test(k))gpcalc();if(/^cy/.test(k))cycalc();});});
+document.querySelectorAll('[data-k]').forEach(el=>{el.value=st[el.dataset.k]??'';el.addEventListener('input',e=>{const k=el.dataset.k;st[k]=e.target.value;if(k==='bad')st.badTouched=true;if(/^tol|^qty$/.test(k))autoBad();if(/^env/.test(k)){stampEnv();envUI();}badUI();save();lgJ();report();if(/^tol|^env/.test(k))tolcalc();if(/^cw/.test(k))cwcalc();if(/^gp/.test(k))gpcalc();if(/^cy/.test(k))cycalc();if(/^lv/.test(k))lvcalc();if(k==='who'&&$('v-leave').classList.contains('on'))lvMine();});});
 function refresh(){document.querySelectorAll('[data-k]').forEach(el=>{if(el!==document.activeElement)el.value=st[el.dataset.k]??''});['who','part','memo','tolB','tolU','tolL','tolM'].forEach(k=>{const el=$(k);if(el&&el!==document.activeElement)el.value=st[k]??''});lgJ();}
 addEventListener('hashchange',refresh);
 seg('dType',DT,'dType');seg('dPos',DP,'dPos');badUI();

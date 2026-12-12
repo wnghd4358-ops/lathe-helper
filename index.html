@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>선반 가공 도우미</title>
-<meta name="claude:search" content="범용 선반 실습용 웹앱. 왼쪽 메뉴에서 가공조건(회전수), 핸들 회전 계산, 절삭 횟수 나누기, 테이퍼 복식공구대 각도, 나사 절삭 도우미, 공차 합격 확인, 작업 전후 점검표와 보고 요약, 작업 기록(CSV·구글 시트·AI 질문)을 고릅니다. 남색 결과 카드에 주황 큰 숫자로 답을 보여 주며, 휴대폰에서는 아래 탭바로 메뉴를 바꿉니다.">
+<title>TURNLOG · 선반 생산·품질 관리</title>
+<meta name="claude:search" content="TURNLOG는 범용 선반 현장을 위한 생산·품질 관리 웹앱입니다. 생산 대시보드에서 오늘 생산량, 작업자별 실적, 불량률과 불량 유형·부위, 작업장 온습도를 보고, 가공조건·핸들 회전·절삭 횟수·테이퍼·나사 계산과 공차 판정, 점검표, 작업 기록(구글 시트 연동)을 씁니다. 짙은 남색 상단 바와 흰 카드의 업무용 MES 스타일입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* Canva 3차 시안(승인본)을 코드로 옮김
@@ -16,12 +16,19 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
-.top{position:sticky;top:0;z-index:30;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(2vw,16px);font-weight:700;font-size:15px}
+.top{position:sticky;top:0;z-index:30;background:#0f1730;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(2vw,16px);font-weight:700;font-size:15px}
 .top small{font-weight:500;opacity:.85}
+.tb{display:flex;align-items:center;gap:10px}.tb b{letter-spacing:.08em;font-size:16px}.tsub{padding-left:10px;border-left:1px solid rgba(255,255,255,.25);font-size:13px}
+.logo.sm{width:28px;height:28px;border-radius:8px}
+.tr{display:flex;gap:6px;align-items:center}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);white-space:nowrap}
+.chip:empty,.head span:empty{display:none}
+.chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.ver{font-size:11px;color:var(--mute);margin:12px 10px 0}
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 48px)}
 aside{background:var(--card);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:48px;height:calc(100vh - 48px);overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;padding:0 8px 18px}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--blue);display:grid;place-items:center;flex:none}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2547f4,#1a2f9e);display:grid;place-items:center;flex:none}
 .grp{font-size:12px;color:var(--mute);font-weight:600;margin:14px 10px 6px}
 .menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;margin-bottom:2px}
 .menu a svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -50,8 +57,8 @@ h3{font-size:18px;margin:0 0 10px;letter-spacing:-.02em;font-weight:700}
 select,input[type=number],input[type=text],textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
 input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(--card)}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.unit{position:relative}.unit input{padding-right:62px;font-variant-numeric:tabular-nums}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:13px;white-space:nowrap}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px}
+.unit{position:relative}.unit input{padding-right:46px;font-variant-numeric:tabular-nums}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:13px;white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 #vcv{color:var(--blue);font-weight:800;margin-left:6px}
 .hint{font-size:13px;color:var(--mute);margin-top:6px}
@@ -110,33 +117,97 @@ pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);bo
 .badge.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:#4be39a}
 .badge.bad{background:color-mix(in srgb,var(--bad) 22%,transparent);color:#ff7d72}
 .ok-t{color:var(--ok);font-weight:700}.bad-t{color:var(--bad);font-weight:700}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar>span:first-child{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{height:22px;background:var(--panel);border-radius:8px;overflow:hidden;display:flex}
+.trk i{display:block;height:100%}.trk .g{background:var(--blue)}.trk .b{background:var(--red)}
+.bar b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+#hmTiles{grid-template-columns:repeat(3,minmax(0,1fr))}#hmTiles b{font-size:clamp(17px,4vw,21px)}
+.envrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}.envrow input{min-height:40px}
+#envMsg p{margin:6px 0 0!important;font-size:13px!important;line-height:1.45}
+.meal{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px;font-size:14px;align-items:start}.meal b{color:var(--blue);font-size:13px;padding-top:1px}
+.mealday{border-top:1px solid var(--line);padding:8px 0}.mealday:first-child{border-top:0;padding-top:0}.mealday .d{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:2px}.mealday.now .d{color:var(--red)}
 footer{color:var(--mute);font-size:13px;margin-top:32px}
 @media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.rfirst>div:last-child{order:-1}}
+.mbar,.mclose{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:14px;background:#141c38;color:#fff;padding:10px 12px 10px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;font-weight:600;max-width:calc(100vw - 24px)}
+.toast[hidden]{display:none}
+.toast button{font:inherit;font-weight:700;background:#ff7a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.tag.wait{background:#fff1e8;color:#c2410c}.tag.ex{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+#retry{background:#ff7a3d}
 @media(max-width:760px){
  .app{grid-template-columns:minmax(0,1fr)}
- .top small{display:none}
- aside{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
- aside .brand,aside .grp,aside .note{display:none}
- .menu{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}
- .menu a{flex:none;flex-direction:column;gap:2px;font-size:11px;padding:6px 10px;min-width:64px;text-align:center}
- main{padding-bottom:110px}
+ .tsub,#clock,#sync{display:none}
+ #sync.warn{display:inline-block}
+ aside{display:none}
+ body.mopen{overflow:hidden}
+ body.mopen aside{display:block;position:fixed;inset:0;z-index:60;height:auto;top:0;overflow-y:auto;border-right:0;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+ body.mopen aside .note{display:none}
+ .mclose{display:block;position:absolute;top:14px;right:14px;font:inherit;font-weight:700;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+ body.mopen .menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ body.mopen .menu .grp{grid-column:1/-1;margin:12px 4px 0}
+ body.mopen .menu a{margin:0;background:var(--panel);font-size:14px;padding:12px}
+ body.mopen .menu a[aria-current=page]{background:var(--blue)}
+ .mbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .mbar a,.mbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;font:inherit;font-size:11px;font-weight:700;color:var(--mute);background:none;border:0;border-radius:12px;text-decoration:none;cursor:pointer;padding:4px 2px}
+ .mbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .mbar [aria-current=page],.mbar .on{color:var(--blue);background:var(--blue2)}
+ .toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+ main{padding-bottom:100px}
  .checks,.row3{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body>
-<div class="top"><span>선반 가공 도우미 <small>| 한국폴리텍대학 울산캠퍼스 기계시스템과</small></span><small>실습용 계산·기록 도구</small></div>
+<div class="top"><span class="tb"><span class="logo sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><path d="M7 8.5h10M12 8.5V17"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ff7a3d"/></svg></span><b>TURNLOG</b><small class="tsub">선반 생산·품질 관리</small></span><span class="tr"><span id="sync" class="chip"></span><span id="clock" class="chip"></span><span id="me" class="chip me"></span></span></div>
 <div class="app">
-<aside>
-  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="5" height="10" rx="1"/><path d="M7 10h13v4H7"/><path d="M15 14l2 5h-4z" fill="#fff"/></svg></span>선반 가공 도우미</div>
+<aside id="side" aria-label="전체 메뉴">
+  <button class="mclose" id="mclose" type="button">닫기 ✕</button>
+  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><path d="M7 8.5h10M12 8.5V17"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ff7a3d"/></svg></span><span><b style="display:block;letter-spacing:.06em">TURNLOG</b><small style="font-weight:500;color:var(--mute);font-size:12px">Lathe Production &amp; Quality</small></span></div>
   <nav class="menu" id="menu" aria-label="기능 메뉴"></nav>
-  <div class="note"><b>실습을 더 안전하게</b>계산값을 확인하고, 작업 전 점검을 마친 뒤 스위치를 켜세요.</div>
+  <div class="note"><b>안전 수칙</b>계산값을 확인하고, 작업 전 점검을 마친 뒤 스위치를 켜세요.</div><div class="ver">TURNLOG v1.0 · 교육용</div>
 </aside>
+<nav class="mbar" id="mbar" aria-label="자주 쓰는 메뉴"></nav>
+<div class="toast" id="toast" role="status" hidden></div>
 <main>
+
+<!-- 0 대시보드 -->
+<section class="view" id="v-home">
+  <div class="crumb">현황 / <b>생산 대시보드</b></div>
+  <h2>오늘의 생산 현황</h2><p class="sub" id="hmSrc">작업 기록이 모이면 생산량, 작업자별 실적, 불량률과 불량 원인을 한눈에 보여 줍니다.</p>
+  <div class="btns" style="margin:-8px 0 18px;align-items:center"><div class="seg" id="per"></div><button class="btn ghost sm" id="reload" type="button">새로 고침</button><button class="btn ghost sm" id="demo" type="button" aria-pressed="false">예시 데이터로 보기</button></div>
+  <div class="two">
+    <div>
+      <div class="dark"><div class="k">오늘 생산량</div><div class="v" id="hmToday"></div><div class="s" id="hmTodaySub"></div><hr><div class="calcline" id="hmTip"></div></div>
+      <div class="res" id="hmTiles" style="margin-top:12px"></div>
+      <div class="card"><div class="head"><h3>작업자별 생산량</h3><span id="perLab1"></span></div><div id="hmWho"></div><p class="hint">파란색은 합격, 주황색은 불량입니다.</p></div>
+    </div>
+    <div>
+            <div class="card" style="margin-top:0;padding:16px 18px"><div class="head"><h3 style="margin:0 0 8px;font-size:16px">오늘의 식단</h3><button class="btn ghost sm" id="mealWeek" type="button" style="min-height:30px;padding:2px 10px;font-size:12px">이번 주 보기</button></div>
+        <div id="meal"></div>
+      </div>
+      <div class="card env" style="padding:16px 18px"><div class="head"><h3 style="margin:0 0 8px;font-size:16px">작업장 온도 · 습도</h3><span id="envAt" style="font-size:12px"></span></div>
+        <div class="envrow">
+          <div class="unit"><input id="envT" type="number" step="0.5" data-k="envT" aria-label="작업장 온도" placeholder="온도"><span>°C</span></div>
+          <div class="unit"><input id="envH" type="number" step="1" min="0" max="100" data-k="envH" aria-label="작업장 습도" placeholder="습도"><span>%</span></div>
+          <button class="btn ghost sm" id="wxFill" type="button" title="울산 바깥 날씨 값으로 채우기">바깥 값</button>
+        </div>
+        <div id="envMsg"></div>
+        <div class="hint" id="wx" style="margin-top:4px">울산 바깥 날씨 불러오는 중…</div>
+      </div>
+      <div class="card"><div class="head"><h3>불량 유형별</h3><span id="perLab2"></span></div><div id="hmType"></div></div>
+      <div class="card"><div class="head"><h3>불량 부위별</h3><span id="perLab3"></span></div><div id="hmPos"></div></div>
+      <div class="card"><h3>최근 불량 기록</h3><div class="scroll"><table class="tbl"><thead><tr><th>날짜</th><th>작업자</th><th>부품</th><th>불량</th><th>유형 · 부위</th><th>메모</th></tr></thead><tbody id="hmRecent"></tbody></table></div></div>
+    </div>
+  </div>
+</section>
 
 <!-- 1 가공조건 -->
 <section class="view" id="v-rpm">
-  <div class="crumb">실습 도구 / <b>가공조건 계산</b></div>
+  <div class="crumb">작업 도구 / <b>가공조건 계산</b></div>
   <h2>가공조건 계산</h2><p class="sub">재질과 공구를 고르고 공작물 지름을 넣으면 회전수와 가공시간이 바로 나옵니다.</p>
   <div class="two rfirst">
     <div class="panel">
@@ -171,7 +242,7 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 
 <!-- 2 핸들 회전 -->
 <section class="view" id="v-handle">
-  <div class="crumb">실습 도구 / <b>핸들 회전 계산</b></div>
+  <div class="crumb">작업 도구 / <b>핸들 회전 계산</b></div>
   <h2>핸들 회전 계산</h2><p class="sub">도면 치수만큼 핸들을 몇 바퀴, 눈금 몇 칸 돌리면 되는지 알려 줍니다. 암산하다 틀리는 일을 줄여요.</p>
   <div class="two rfirst">
     <div>
@@ -224,7 +295,7 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 
 <!-- 3 절삭 횟수 -->
 <section class="view" id="v-pass">
-  <div class="crumb">실습 도구 / <b>절삭 횟수 나누기</b></div>
+  <div class="crumb">작업 도구 / <b>절삭 횟수 나누기</b></div>
   <h2>절삭 횟수 나누기</h2><p class="sub">소재 지름에서 목표 지름까지 황삭 몇 번, 정삭 몇 번에 나눠 깎을지 계획합니다.</p>
   <div class="two rfirst">
     <div class="panel">
@@ -247,7 +318,7 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 
 <!-- 4 테이퍼 -->
 <section class="view" id="v-taper">
-  <div class="crumb">실습 도구 / <b>테이퍼 계산</b></div>
+  <div class="crumb">작업 도구 / <b>테이퍼 계산</b></div>
   <h2>테이퍼 계산</h2><p class="sub">큰 지름, 작은 지름, 길이를 넣으면 복식공구대를 몇 도 돌려야 하는지 알려 줍니다.</p>
   <div class="two rfirst">
     <div class="panel">
@@ -269,7 +340,7 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 
 <!-- 5 나사 -->
 <section class="view" id="v-thread">
-  <div class="crumb">실습 도구 / <b>나사 절삭 도우미</b></div>
+  <div class="crumb">작업 도구 / <b>나사 절삭 도우미</b></div>
   <h2>나사 절삭 도우미</h2><p class="sub">미터 수나사의 피치를 고르면 나사 깊이와 회차별 절입량을 알려 줍니다.</p>
   <div class="two rfirst">
     <div class="panel">
@@ -290,6 +361,160 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
   </div>
 </section>
 
+<!-- CNC 1 마모 보정 -->
+<section class="view" id="v-cwear">
+  <div class="crumb">CNC 선반 / <b>공구 마모 보정</b></div>
+  <h2>공구 마모 보정 계산</h2><p class="sub">측정값과 목표 치수의 차이를 보고 공구 보정(OFFSET) 화면의 마모(WEAR) 칸에 넣을 값을 알려 줍니다.</p>
+  <div class="two rfirst">
+    <div class="panel">
+      <div class="ptitle">INPUT</div><h3>측정 결과</h3>
+      <div class="row2">
+        <div class="field"><label for="cwT">공구 번호</label><input id="cwT" type="text" data-k="cwT" placeholder="예: T0101"></div>
+        <div class="field"><span class="lab">가공 부위</span><div class="seg box" id="cwKind"></div></div>
+      </div>
+      <h3 style="font-size:15px;margin-top:4px">X (지름)</h3>
+      <div class="row2">
+        <div class="field"><label for="cwXt">목표 지름</label><div class="unit"><input id="cwXt" type="number" step="0.001" data-k="cwXt"><span>mm</span></div></div>
+        <div class="field"><label for="cwXm">측정 지름</label><div class="unit"><input id="cwXm" type="number" step="0.001" data-k="cwXm"><span>mm</span></div></div>
+      </div>
+      <h3 style="font-size:15px">Z (길이, 끝면 기준)</h3>
+      <div class="row2">
+        <div class="field"><label for="cwZt">목표 길이</label><div class="unit"><input id="cwZt" type="number" step="0.001" data-k="cwZt"><span>mm</span></div></div>
+        <div class="field"><label for="cwZm">측정 길이</label><div class="unit"><input id="cwZm" type="number" step="0.001" data-k="cwZm"><span>mm</span></div></div>
+      </div>
+      <h3 style="font-size:15px">지금 들어 있는 마모값 (선택)</h3>
+      <div class="row2">
+        <div class="field"><label for="cwXw">현재 X 마모</label><div class="unit"><input id="cwXw" type="number" step="0.001" data-k="cwXw"><span>mm</span></div></div>
+        <div class="field"><label for="cwZw">현재 Z 마모</label><div class="unit"><input id="cwZw" type="number" step="0.001" data-k="cwZw"><span>mm</span></div></div>
+      </div>
+      <div class="hint">CNC 선반의 X는 지름값으로 씁니다. 길이는 끝면(Z0)에서 단까지 잰 값을 넣으세요. Z는 비워 두어도 됩니다.</div>
+    </div>
+    <div>
+      <div class="dark"><div class="k" id="cwK">X 마모 보정에 더할 값</div><div class="v" id="cwV"></div><div class="s" id="cwSub"></div><hr><div class="calcline" id="cwCalc"></div></div>
+      <div class="tip" style="margin-top:16px"><strong>보정 넣는 순서</strong><p>① OFFSET 버튼 → 마모(WEAR) 화면 ② 공구 번호 줄로 이동 ③ 위의 '더할 값'을 입력하고 <b>+입력</b>(덧셈 입력)을 누르세요. 그냥 입력을 누르면 값이 덮어써집니다.</p><p>한 번에 0.1mm 넘게 바꿔야 한다면 측정 실수나 공구 파손일 수 있으니 먼저 공구와 측정을 다시 확인하세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CNC 2 G71 프로그램 -->
+<section class="view" id="v-cprog">
+  <div class="crumb">CNC 선반 / <b>G71 프로그램 만들기</b></div>
+  <h2>G71 / G70 외경 가공 프로그램</h2><p class="sub">도면의 단 지름과 길이를 표에 넣으면 황삭(G71)과 정삭(G70) NC 프로그램을 써 줍니다. FANUC 방식 기준입니다.</p>
+  <div class="two">
+    <div>
+      <div class="panel" id="aiPanel">
+        <div class="ptitle">AI DRAWING READER</div><h3>도면 사진으로 자동 입력 (Gemini)</h3>
+        <div class="btns" style="margin-bottom:10px"><span class="file btn sm">도면 촬영 · 사진 올리기<input id="gpPhoto" type="file" accept="image/*" capture="environment" aria-label="도면 사진 올리기"></span><button class="btn ghost sm" id="gpRead" type="button" disabled>AI로 치수 읽기</button></div>
+        <div class="photo" id="gpPhotoBox" style="min-height:120px">도면을 정면에서, 치수 글자가 잘 보이게 찍어 주세요.</div>
+        <div class="status" id="gpAiS" role="status"></div>
+        <div id="gpAiRes"></div>
+        <div class="hint">사진은 내 구글 시트의 Apps Script를 거쳐 Gemini로 보내져 읽힙니다(구글 시트 연결 + Gemini 키 설정 필요). AI가 읽은 값은 틀릴 수 있으니 <b>표에 넣기 전에 꼭 도면과 비교</b>하세요.</div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">PROFILE</div><h3>도면 형상 (끝면 Z0에서 척 쪽으로)</h3>
+        <div class="row2">
+          <div class="field"><label for="gpStock">소재 지름</label><div class="unit"><input id="gpStock" type="number" step="0.1" data-k="gpStock"><span>mm</span></div></div>
+          <div class="field"><label for="gpC">첫 단 모따기 C</label><div class="unit"><input id="gpC" type="number" step="0.1" min="0" data-k="gpC"><span>mm</span></div></div>
+        </div>
+        <div class="scroll"><table class="tbl"><thead><tr><th>단</th><th>지름 Ø</th><th>끝 위치 Z (길이)</th><th></th></tr></thead><tbody id="gpRows"></tbody></table></div>
+        <p class="btns" style="margin-top:10px"><button class="btn ghost sm" id="gpAdd" type="button">단 추가</button></p>
+        <div class="hint">지름은 끝면 쪽부터 점점 커지게 넣으세요(G71 1형). 예: Ø20 길이 15 → Ø30 길이 35 → Ø40 길이 50</div>
+        <div class="status" id="gpWarn" role="status" style="color:var(--red)"></div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">CONDITION</div><h3>가공 조건</h3>
+        <div class="row2">
+          <div class="field"><label for="gpT">공구</label><input id="gpT" type="text" data-k="gpT"></div>
+          <div class="field"><label for="gpO">프로그램 번호</label><input id="gpO" type="text" data-k="gpO"></div>
+          <div class="field"><label for="gpS">절삭속도 G96 S</label><div class="unit"><input id="gpS" type="number" step="5" data-k="gpS"><span>m/min</span></div></div>
+          <div class="field"><label for="gpMax">최고 회전수 G50 S</label><div class="unit"><input id="gpMax" type="number" step="100" data-k="gpMax"><span>rpm</span></div></div>
+          <div class="field"><label for="gpU">황삭 1회 절입 U</label><div class="unit"><input id="gpU" type="number" step="0.1" data-k="gpU"><span>mm</span></div></div>
+          <div class="field"><label for="gpR">도피량 R</label><div class="unit"><input id="gpR" type="number" step="0.1" data-k="gpR"><span>mm</span></div></div>
+          <div class="field"><label for="gpFx">정삭 여유 X(지름)</label><div class="unit"><input id="gpFx" type="number" step="0.05" data-k="gpFx"><span>mm</span></div></div>
+          <div class="field"><label for="gpFz">정삭 여유 Z</label><div class="unit"><input id="gpFz" type="number" step="0.05" data-k="gpFz"><span>mm</span></div></div>
+          <div class="field"><label for="gpF1">황삭 이송 F</label><div class="unit"><input id="gpF1" type="number" step="0.01" data-k="gpF1"><span>mm/rev</span></div></div>
+          <div class="field"><label for="gpF2">정삭 이송 F</label><div class="unit"><input id="gpF2" type="number" step="0.01" data-k="gpF2"><span>mm/rev</span></div></div>
+        </div>
+        <div class="hint" id="gpRpm"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-top:0"><div class="head"><h3>NC 프로그램</h3><span id="gpN"></span></div>
+        <pre id="gpOut" style="font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.55"></pre>
+        <p class="btns" style="margin-top:10px"><button class="btn" id="gpCopy" type="button">프로그램 복사</button></p><div class="status" id="gpS2" role="status"></div></div>
+      <div class="card fig"><svg id="gpFig" viewBox="0 0 600 220" role="img" aria-label="입력한 형상 그림"></svg></div>
+      <div class="tip" style="margin-top:16px"><strong>첫 가공은 꼭 이렇게</strong><p>그래픽 확인(공구 경로) → 싱글 블록 + 급송 오버라이드 25% 이하 → 첫 G00 위치에서 멈춰 공구와 소재 사이 거리 확인. 이 프로그램은 학습용 예시이니 기계와 컨트롤러 설명서에 맞게 확인하세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CNC 3 G·M 코드 -->
+<section class="view" id="v-ccode">
+  <div class="crumb">CNC 선반 / <b>G·M 코드 · 알람</b></div>
+  <h2>G·M 코드 사전 · 알람 대처</h2><p class="sub">자주 쓰는 코드를 찾아보고, 알람이 뜨면 해야 할 일을 순서대로 확인합니다. FANUC 계열 선반 기준이며 기계마다 다를 수 있습니다.</p>
+  <div class="two">
+    <div class="panel">
+      <div class="field"><label for="cq">코드나 뜻으로 찾기</label><input id="cq" type="text" placeholder="예: G96, 나사, 절삭유, 원점"></div>
+      <div class="seg" id="cgrp" style="margin-bottom:12px"></div>
+      <div class="scroll"><table class="tbl"><thead><tr><th>코드</th><th>뜻</th><th>쓰는 예 · 메모</th></tr></thead><tbody id="cT"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>알람이 떴을 때</h3>
+      <div class="seg" id="alm" style="margin-bottom:12px"></div>
+      <div id="almBox"></div>
+      <div class="tip" style="margin-top:14px"><strong>공통 원칙</strong><p>알람 번호와 메시지를 먼저 적어 두고, 원인을 모르면 리셋으로 지우기만 하지 말고 담당자에게 알리세요. 충돌 뒤에는 공구·척·공작물을 모두 다시 확인합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CNC 4 사이클 타임 -->
+<section class="view" id="v-ccycle">
+  <div class="crumb">CNC 선반 / <b>사이클 타임 · 생산 계획</b></div>
+  <h2>사이클 타임 → 생산 계획</h2><p class="sub">한 개 가공 시간과 교체 시간을 넣으면 오늘 몇 개를 만들 수 있는지, 목표까지 얼마나 남았는지 계산합니다.</p>
+  <div class="two rfirst">
+    <div class="panel">
+      <div class="ptitle">INPUT</div><h3>시간과 목표</h3>
+      <div class="row2">
+        <div class="field"><label for="cyC">1개 가공 시간 (사이클 타임)</label><div class="unit"><input id="cyC" type="number" step="1" min="1" data-k="cyC"><span>초</span></div></div>
+        <div class="field"><label for="cyL">소재 교체·측정 시간</label><div class="unit"><input id="cyL" type="number" step="1" min="0" data-k="cyL"><span>초</span></div></div>
+        <div class="field"><label for="cyH">오늘 남은 작업 시간</label><div class="unit"><input id="cyH" type="number" step="0.5" min="0" data-k="cyH"><span>시간</span></div></div>
+        <div class="field"><label for="cyE">가동률(쉬는 시간·준비 제외)</label><div class="unit"><input id="cyE" type="number" step="5" min="10" max="100" data-k="cyE"><span>%</span></div></div>
+        <div class="field"><label for="cyG">오늘 목표 수량</label><div class="unit"><input id="cyG" type="number" step="1" min="0" data-k="cyG"><span>개</span></div></div>
+        <div class="field"><label for="cyD">지금까지 만든 수량</label><div class="unit"><input id="cyD" type="number" step="1" min="0" data-k="cyD"><span>개</span></div></div>
+      </div>
+      <div class="btns"><button class="btn ghost sm" id="cyFromLog" type="button">오늘 작업 기록에서 가져오기</button></div>
+      <div class="hint" id="cyHint">사이클 타임은 기계 화면의 '가공 시간(CYCLE TIME)'을 보면 됩니다. 목표 수량은 대시보드에도 달성률로 표시됩니다.</div>
+    </div>
+    <div>
+      <div class="dark"><div class="k">오늘 더 만들 수 있는 수량</div><div class="v" id="cyV"></div><div class="s" id="cySub"></div><hr><div class="calcline" id="cyCalc"></div></div>
+      <div class="res" id="cyTiles" style="margin-top:12px"></div>
+      <div class="card"><div class="head"><h3>목표 달성률</h3><span id="cyPct"></span></div><div class="meter" style="height:14px"><i id="cyBar"></i></div><p class="hint" id="cyMsg"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CNC 5 공구 수명 -->
+<section class="view" id="v-ctool">
+  <div class="crumb">CNC 선반 / <b>공구 수명 관리</b></div>
+  <h2>공구 수명 관리</h2><p class="sub">공구별로 몇 개를 깎았는지 세고, 정해 둔 수명에 가까워지면 교체를 알려 줍니다.</p>
+  <div class="two">
+    <div class="panel">
+      <div class="head"><h3>공구 목록</h3><span id="tlN"></span></div>
+      <div id="tlList"></div>
+      <p class="btns" style="margin-top:12px"><button class="btn ghost sm" id="tlAdd" type="button">공구 추가</button></p>
+      <div class="hint">수명(개수)은 공구 제조사 권장값이나 우리 현장 경험값을 넣으세요. 숫자를 바로 고쳐도 됩니다.</div>
+    </div>
+    <div>
+      <div class="dark"><div class="k">교체가 필요한 공구</div><div class="v" id="tlV"></div><div class="s" id="tlSub"></div></div>
+      <div class="card"><h3>한꺼번에 개수 더하기</h3>
+        <div class="row2"><div class="field"><label for="tlQty">이번에 가공한 수량</label><div class="unit"><input id="tlQty" type="number" min="1" step="1" value="1"><span>개</span></div></div>
+        <div class="field"><span class="lab">&nbsp;</span><button class="btn" id="tlAll" type="button" style="width:100%">켜 둔 공구에 모두 더하기</button></div></div>
+        <div class="hint">한 개를 깎을 때 여러 공구를 쓰므로, 목록에서 '사용 중'으로 켠 공구에 같은 수량이 더해집니다.</div></div>
+      <div class="card"><h3>교체 기록</h3><div class="scroll"><table class="tbl"><thead><tr><th>날짜</th><th>공구</th><th>교체 때 개수</th></tr></thead><tbody id="tlHist"></tbody></table></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- 6 공차 -->
 <section class="view" id="v-tol">
   <div class="crumb">확인·기록 / <b>공차 확인</b></div>
@@ -297,12 +522,16 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
   <div class="two rfirst">
     <div class="panel">
       <div class="ptitle">INPUT</div><h3>도면 공차와 측정값</h3>
-      <div class="row3">
-        <div class="field"><label for="tolB">기준 치수</label><div class="unit"><input id="tolB" type="number" step="0.01"><span>mm</span></div></div>
+      <div class="field"><label for="tolB">기준 치수</label><div class="unit"><input id="tolB" type="number" step="0.01"><span>mm</span></div></div>
+      <div class="row2">
         <div class="field"><label for="tolU">위 공차</label><div class="unit"><input id="tolU" type="number" step="0.001"><span>mm</span></div></div>
         <div class="field"><label for="tolL">아래 공차</label><div class="unit"><input id="tolL" type="number" step="0.001"><span>mm</span></div></div>
       </div>
-      <div class="field"><label for="tolM">측정값</label><div class="unit"><input id="tolM" type="number" step="0.001"><span>mm</span></div></div>
+      <div class="row2">
+        <div class="field"><label for="tolM">측정값</label><div class="unit"><input id="tolM" type="number" step="0.001"><span>mm</span></div></div>
+        <div class="field"><label for="tolT">측정할 때 공작물 온도</label><div class="unit"><input id="tolT" type="number" step="0.5" data-k="envT"><span>°C</span></div></div>
+      </div>
+      <p class="hint" id="tolTh" style="margin-top:-6px"></p>
       <div class="btns"><button class="btn" id="tolSave" type="button">측정 기록에 추가</button></div>
       <div class="hint">아래 공차는 빼는 값이면 −를 붙여 넣으세요. 예: 40 +0.02 / −0.03</div>
     </div>
@@ -331,8 +560,9 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
       <div class="field"><label for="who">작업자</label><input id="who" type="text" placeholder="이름"></div>
       <div class="field"><label for="part">부품명 / 도면번호</label><input id="part" type="text" placeholder="예: 단붙이 축"></div>
       <div class="field"><label for="memo">특이사항</label><textarea id="memo" rows="3" placeholder="예: 정삭 후 Ø49.98 측정, 표면 양호"></textarea></div>
-      <div class="btns"><button class="btn" id="copy" type="button">요약 복사하기</button><button class="btn ghost" id="saveLog" type="button">작업 기록에 저장</button></div>
+      <div class="btns"><button class="btn" id="copy" type="button">요약 복사하기</button><a class="btn ghost" href="#log" style="text-decoration:none;display:inline-flex;align-items:center">작업 기록으로 이동 →</a></div>
       <div class="status" id="status" role="status"></div>
+      <div class="hint">저장은 "작업 기록" 메뉴 한 곳에서 합니다. 여기 적은 작업자·부품명·특이사항은 그대로 넘어갑니다.</div>
     </div>
     <pre id="out"></pre>
   </div>
@@ -341,13 +571,12 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 <!-- 8 작업 기록 -->
 <section class="view" id="v-log">
   <div class="crumb">확인·기록 / <b>작업 기록</b></div>
-  <h2>작업 기록 · AX 첫걸음</h2><p class="sub">작은 가공업체의 AX는 종이 작업일지를 데이터로 바꾸는 데서 시작합니다. 기록이 쌓이면 엑셀로 옮기거나 AI에게 물어볼 수 있습니다.</p>
+  <h2>작업 기록 · AX 첫걸음</h2><p class="sub">가공한 제품의 수량, 측정값, 불량 내용을 남기면 대시보드에 생산량과 불량률이 바로 반영됩니다. 구글 시트를 연결하면 작업자 모두의 기록이 한곳에 모입니다.</p>
   <div class="two">
-    <div>
     <div class="panel">
       <div class="ptitle">TODAY</div><h3>오늘 가공한 제품 기록</h3>
       <div class="row2">
-        <div class="field"><label for="lgWho">작업자</label><input id="lgWho" type="text" data-k="who" placeholder="이름"></div>
+        <div class="field"><label for="lgWho">작업자</label><input id="lgWho" type="text" data-k="who" placeholder="이름" list="whoList"><datalist id="whoList"></datalist></div>
         <div class="field"><label for="lgPart">부품명 / 도면번호</label><input id="lgPart" type="text" data-k="part" placeholder="예: 단붙이 축"></div>
       </div>
       <div class="row2">
@@ -356,36 +585,32 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
         <div class="field"><label for="lgU">위 공차</label><div class="unit"><input id="lgU" type="number" step="0.001" data-k="tolU"><span>mm</span></div></div>
         <div class="field"><label for="lgL">아래 공차</label><div class="unit"><input id="lgL" type="number" step="0.001" data-k="tolL"><span>mm</span></div></div>
       </div>
-      <p style="margin:0 0 12px">판정: <span id="lgJ"></span></p>
-      <div class="field"><label for="lgMemo">특이사항</label><textarea id="lgMemo" rows="2" data-k="memo" placeholder="예: 정삭 후 표면 양호, 끝면 꼭지 남음"></textarea></div>
+      <p style="margin:0 0 12px">측정 판정: <span id="lgJ"></span></p>
+      <div class="row2">
+        <div class="field"><label for="qty">생산 수량</label><div class="unit"><input id="qty" type="number" min="1" step="1" data-k="qty"><span>개</span></div></div>
+        <div class="field"><label for="bad">그중 불량 수량</label><div class="unit"><input id="bad" type="number" min="0" step="1" data-k="bad"><span>개</span></div></div>
+      </div>
+      <div id="badBox">
+        <div class="field"><span class="lab">불량 유형</span><div class="seg" id="dType"></div></div>
+        <div class="field"><span class="lab">불량 부위</span><div class="seg" id="dPos"></div></div>
+      </div>
+      <div class="field"><label for="lgMemo">특이사항</label><textarea id="lgMemo" rows="2" data-k="memo" placeholder="예: 정삭 후 외경이 0.05 큼, 다이얼 보정 후 다시 깎음"></textarea></div>
       <div class="btns"><button class="btn" id="saveLog2" type="button">작업 기록에 저장 (시트로 보내기)</button></div>
       <div class="status" id="status2" role="status"></div>
-      <div class="hint">가공 조건(지름·rpm·이송)은 가공조건 메뉴 값이, 점검 결과는 점검표 메뉴 값이 같이 저장됩니다. 문제 증상과 AI 답변 요약은 오른쪽 AI 상담 칸 내용이 들어갑니다.</div>
+      <div class="hint">측정값이 공차를 벗어나면 불량 1개와 '치수 불량'이 자동으로 골라집니다. 여러 개를 깎았다면 수량을 직접 고치세요. 가공 조건과 점검 결과도 같이 저장됩니다.</div>
     </div>
     <div class="panel">
       <div class="head"><h3>작업 기록</h3><span id="logN"></span></div>
-      <div class="scroll"><table class="tbl"><thead><tr><th>날짜</th><th>부품</th><th>재질·공구</th><th>Ø</th><th>rpm</th><th>측정·판정</th><th>점검</th><th></th></tr></thead><tbody id="logB"></tbody></table></div>
-      <p class="btns"><button class="btn ghost" id="csv" type="button">엑셀용(CSV) 복사</button></p>
+      <div class="scroll"><table class="tbl"><thead><tr><th>날짜</th><th>작업자</th><th>부품</th><th>수량</th><th>불량</th><th>측정·판정</th><th>rpm</th><th></th></tr></thead><tbody id="logB"></tbody></table></div>
+      <p class="btns"><button class="btn sm" id="retry" type="button" hidden></button><button class="btn ghost" id="csv" type="button">엑셀용(CSV) 복사</button></p>
       <div class="status" id="logS" role="status"></div>
-      <div class="field" style="margin-top:12px"><label for="gas">구글 시트 연결 주소 (Apps Script 웹 앱 URL)</label><input id="gas" type="text" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec"><div class="hint">주소를 넣으면 "작업 기록에 저장"을 누를 때 구글 시트에도 한 줄씩 쌓입니다. Claude 미리보기 화면에서는 외부 전송이 막혀 있고, 배포한 페이지나 HTML 파일에서 동작합니다.</div></div>
+      <div class="field" style="margin-top:12px"><label for="gas">구글 시트 연결 주소 (Apps Script 웹 앱 URL)</label><input id="gas" type="text" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec"><div class="hint">주소를 넣으면 저장할 때 구글 시트에도 한 줄씩 쌓이고, 대시보드는 시트에 모인 모든 작업자의 기록으로 계산합니다. Claude 미리보기 화면에서는 외부 전송이 막혀 있고, 배포한 페이지나 HTML 파일에서 동작합니다.</div></div>
       <div class="btns"><button class="btn ghost sm" id="gasTest" type="button">연결 시험 보내기</button></div>
-    </div>
-    </div>
-    <div class="panel">
-      <h3>AI 상담 질문 만들기</h3>
-      <p class="hint" style="margin-top:0">가공 중 문제가 생기면 증상을 고르세요. 지금 가공 조건이 담긴 질문이 만들어지고, Gemini나 ChatGPT에 붙여 넣으면 원인과 조치를 물어볼 수 있습니다.</p>
-      <div class="seg" id="sym"></div>
-      <pre id="prompt" style="min-height:160px;margin-top:12px"></pre>
-      <p class="btns"><button class="btn" id="copyP" type="button">질문 복사하기</button></p>
-      <div class="status" id="pS" role="status"></div>
-      <div class="field" style="margin-top:8px"><label for="aiAns">AI 답변 요약 (내가 정리해서 적기)</label><textarea id="aiAns" rows="4" data-k="aiAns" placeholder="예: 원인 1) 공작물 돌출이 김 2) 바이트 돌출 김. 조치: 돌출을 40mm로 줄이고 회전수를 450으로 낮춤 → 떨림 사라짐"></textarea><div class="hint">AI 답을 그대로 붙이기보다, 실제로 해 본 조치와 결과를 한두 줄로 적으면 나중에 다시 볼 때 훨씬 쓸모 있습니다.</div></div>
-      <p class="btns"><button class="btn ghost" id="sendAi" type="button">질문과 답변 요약을 시트로 보내기</button></p>
-      <div class="status" id="aiS" role="status"></div>
     </div>
   </div>
 </section>
 
-<footer>절삭속도·이송 추천값과 나사 깊이는 일반적인 교재 참고값입니다. 실제 작업은 공구 제조사 카탈로그, 기계에 붙은 표, 담당 교수님 지도에 따르세요.</footer>
+<footer><b>TURNLOG</b> v1.0 · 한국폴리텍대학 울산캠퍼스 기계시스템과 AI활용 과제 (교육용)<br>절삭속도·이송 추천값과 나사 깊이는 일반적인 교재 참고값입니다. 실제 작업은 공구 제조사 카탈로그, 기계에 붙은 표, 담당 교수님 지도에 따르세요.</footer>
 </main>
 </div>
 
@@ -397,14 +622,21 @@ const num=(v,d=0)=>{const n=parseFloat(v);return isFinite(n)?n:d};
 const fx=(n,k=2)=>(Math.round(n*10**k)/10**k).toFixed(k);
 
 /* ---------- 메뉴 ---------- */
-const IC={rpm:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 3v2"/>',handle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M5 16l5-3M19 16l-5-3"/>',pass:'<path d="M3 7h18M5 12h14M8 17h8"/>',taper:'<path d="M3 8h6l12 3v2L9 16H3z"/>',thread:'<path d="M6 4v16M18 4v16M6 6l12 3M6 10l12 3M6 14l12 3"/>',tol:'<path d="M4 12h16M7 8v8M17 8v8"/><circle cx="12" cy="12" r="1.5"/>',check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',log:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'};
-const MENU=[['계산',[['rpm','가공조건 (rpm)'],['handle','핸들 회전'],['pass','절삭 횟수'],['taper','테이퍼'],['thread','나사 절삭']]],['확인 · 기록',[['tol','공차 확인'],['check','점검표'],['log','작업 기록']]]];
+const IC={cwear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',cprog:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',ccode:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',ccycle:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',ctool:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M13 7l4 4"/>',home:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rpm:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 3v2"/>',handle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M5 16l5-3M19 16l-5-3"/>',pass:'<path d="M3 7h18M5 12h14M8 17h8"/>',taper:'<path d="M3 8h6l12 3v2L9 16H3z"/>',thread:'<path d="M6 4v16M18 4v16M6 6l12 3M6 10l12 3M6 14l12 3"/>',tol:'<path d="M4 12h16M7 8v8M17 8v8"/><circle cx="12" cy="12" r="1.5"/>',check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',log:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'};
+const MENU=[['현황',[['home','생산 대시보드']]],['범용 선반',[['rpm','가공조건 (rpm)'],['handle','핸들 회전'],['pass','절삭 횟수'],['taper','테이퍼'],['thread','나사 절삭']]],['CNC 선반',[['cwear','마모 보정'],['cprog','G71 프로그램'],['ccode','G·M 코드'],['ccycle','사이클 타임'],['ctool','공구 수명']]],['확인 · 기록',[['tol','공차 확인'],['check','점검표'],['log','작업 기록']]]];
 $('menu').innerHTML=MENU.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,n])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${n}</span></a>`).join('')).join('');
 const VIEWS=MENU.flatMap(g=>g[1].map(i=>i[0]));
+const FAV=[['home','대시보드'],['log','작업 기록'],['handle','핸들'],['cwear','마모 보정']];
+$('mbar').innerHTML=FAV.map(([k,n])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${n}</span></a>`).join('')+`<button type="button" id="mall" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>전체 메뉴</span></button>`;
+function mopen(on){document.body.classList.toggle('mopen',on);$('mall').setAttribute('aria-expanded',on);}
+$('mall').onclick=()=>mopen(!document.body.classList.contains('mopen'));
+$('mclose').onclick=()=>mopen(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')mopen(false)});
 function route(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'rpm';
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';if(v==='home')dash();
   VIEWS.forEach(k=>$('v-'+k).classList.toggle('on',k===v));
-  document.querySelectorAll('#menu a').forEach(a=>{if(a.dataset.v===v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+  document.querySelectorAll('#menu a,#mbar a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  mopen(false);$('mall').classList.toggle('on',!FAV.some(f=>f[0]===v));
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);
@@ -424,9 +656,22 @@ const POST=[['주축 완전 정지 후 측정','돌고 있을 때 측정기 대�
 const TIPS={mild:'연강은 칩이 길게 이어져 손에 감기기 쉽습니다. 칩이 끊기지 않으면 이송을 조금 올려 보세요.',carbon:'SM45C는 연강보다 단단합니다. 같은 회전수로 깎으면 바이트 끝이 금방 무뎌집니다.',sts:'스테인리스는 같은 자리를 문지르면 표면이 단단해집니다(가공경화). 절입을 너무 얕게 주지 말고 절삭유를 충분히 쓰세요.',cast:'주철은 칩이 가루처럼 날립니다. 보안경을 꼭 쓰고, 보통 절삭유 없이 깎습니다.',al:'알루미늄은 바이트에 녹아 붙기(구성인선) 쉽습니다. 회전수를 높이고 날이 날카로운 공구를 쓰세요.',brass:'황동은 잘 깎이지만 칩이 잘게 튑니다. 경사각이 큰 바이트는 파고들 수 있어 주의하세요.'};
 let st={mat:'carbon',tool:'carb',op:'rough',d:50,len:80,vc:null,f:null,ap:null,stock:5,steps:'45, 70, 110, 175, 280, 450, 710, 1120, 1800',pre:[],post:[],who:'',part:'',memo:'',log:null,sym:'chatter',gas:'',
  hz:29,hzd:0.1,hx:5,hxd:0.05,hmode:'dia',hax:'z',hdist:59,hd0:50,hd1:44,hsteps:[{n:'1구간',v:25},{n:'2구간',v:59}],
- pd0:50,pd1:40,pap:1,pfin:0.2, tD:30,td:20,tL:50, thM:'M12',thP:1.75,thN:null, tolB:40,tolU:0.02,tolL:-0.03,tolM:40.01,tolLog:[],aiAns:''};
+ pd0:50,pd1:40,pap:1,pfin:0.2, tD:30,td:20,tL:50, thM:'M12',thP:1.75,thN:null, tolB:40,tolU:0.02,tolL:-0.03,tolM:40.01,tolLog:[],qty:1,bad:0,dType:'size',dPos:'od',badTouched:false,per:'today',envT:'',envH:'',
+ cwT:'T0101',cwKind:'od',cwXt:40,cwXm:40.04,cwZt:'',cwZm:'',cwXw:'',cwZw:'',
+ gpStock:45,gpC:1,gpRows:[{d:20,z:15},{d:30,z:35},{d:40,z:50}],gpT:'T0101',gpO:'1000',gpS:180,gpMax:2000,gpU:1.5,gpR:0.5,gpFx:0.4,gpFz:0.1,gpF1:0.25,gpF2:0.1,
+ cyC:90,cyL:30,cyH:8,cyE:85,cyG:200,cyD:0,
+ tools:[{no:'T01',name:'외경 황삭 CNMG',life:300,used:0,on:true},{no:'T03',name:'외경 정삭 VNMG',life:400,used:0,on:true},{no:'T05',name:'홈 바이트 3mm',life:500,used:0,on:false},{no:'T07',name:'나사 바이트 60°',life:250,used:0,on:false}],toolHist:[]};
 try{const s=JSON.parse(localStorage.getItem('latheHelper')||'null');if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('latheHelper',JSON.stringify(st))}catch(e){}};
+/* 삭제 되돌리기: 지운 항목을 7초 동안 기억했다가 '되돌리기'를 누르면 같은 자리에 다시 넣음 */
+let undoT=null;
+function delAt(key,i,msg,after){
+  const arr=st[key];if(!Array.isArray(arr)||i<0||i>=arr.length)return;
+  const [it]=arr.splice(i,1);after();save();
+  const t=$('toast');t.innerHTML=`<span>${esc(msg)}</span><button type="button">되돌리기</button>`;t.hidden=false;
+  clearTimeout(undoT);undoT=setTimeout(()=>{t.hidden=true},7000);
+  t.querySelector('button').onclick=()=>{st[key].splice(Math.min(i,st[key].length),0,it);after();save();t.hidden=true;clearTimeout(undoT);};
+}
 const mat=()=>MATS.find(m=>m.k===st.mat),op=()=>OPS.find(o=>o.k===st.op),range=()=>mat()[st.tool];
 function seg(id,list,key,after){
   $(id).innerHTML=list.map(o=>`<button type="button" data-k="${o.k}" aria-pressed="${st[key]===o.k}">${o.n}</button>`).join('');
@@ -460,7 +705,7 @@ function calc(){
   $('work').innerHTML=`풀이: N = 1000 × ${vc} ÷ (3.14 × ${D}) = <b>${Math.round(n)} rpm</b> → 기계 단 <b>${pick} rpm</b> 선택. 1회 가공시간 = ${L} ÷ (${f} × ${pick}) = ${tPass.toFixed(2)}분`;
   const warn=pick>n*1.001?'<p><strong>주의:</strong> 기계의 가장 낮은 단도 계산값보다 빠릅니다. 절삭속도가 권장보다 높아지니 공구 상태를 자주 보세요.</p>':'';
   $('tip1').innerHTML=`<strong>현장 팁</strong><p>회전수는 계산값과 딱 맞는 단이 없으면 <b>낮은 쪽</b>을 고릅니다. 빠르면 바이트가 타고, 느리면 시간만 조금 더 걸립니다.</p><p>${esc(TIPS[st.mat])}</p>${warn}`;
-  draw();report();prompt();save();
+  draw();report();if(typeof tolcalc==='function'&&$('tolTh'))tolcalc();save();
 }
 function draw(){
   const D=R.D,h=Math.max(36,Math.min(150,D*1.4)),cy=150,x0=170,x1=560,top=cy-h/2,bot=cy+h/2;
@@ -520,7 +765,7 @@ function hsteps(){
 }
 $('hsteps').addEventListener('input',e=>{const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;st.hsteps[i][f]=e.target.value;save();
   if(f==='v'){const t=turns(Math.max(num(e.target.value),0),num(st.hz,1),num(st.hzd,0.1));document.querySelector(`[data-out="${i}"]`).innerHTML=`<b>${tStr(t)}</b><br><small>눈금 ${fx(t.divs,1)}칸</small>`;}});
-$('hsteps').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;st.hsteps.splice(+b.dataset.del,1);hsteps();save();});
+$('hsteps').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;delAt('hsteps',+b.dataset.del,'단계를 지웠어요.',hsteps);});
 $('haddStep').onclick=()=>{st.hsteps.push({n:`${st.hsteps.length+1}구간`,v:0});hsteps();save();};
 $('hsave').onclick=()=>{save();$('hS').textContent=`저장했습니다. Z ${st.hz}mm/바퀴, X ${st.hx}mm/바퀴 (${st.hmode==='dia'?'직경':'반경'} 지시). 다음에 열어도 그대로입니다.`;};
 let photoURL=null;
@@ -584,6 +829,9 @@ function tolcalc(){
   const b=$('tolBadge');b.textContent=j.ok?'합격':'불합격';b.className='badge '+(j.ok?'ok':'bad');
   const dev=M-B;
   $('tolSub').innerHTML=`허용 범위 <b style="color:#fff">${fx(j.lo,3)} ~ ${fx(j.hi,3)}mm</b> · 측정값 ${fx(M,3)} (기준에서 ${dev>=0?'+':''}${fx(dev,3)})${j.ok?'':(M>j.hi?'<br>아직 큽니다. '+fx(M-j.hi,3)+'mm 이상 더 깎으세요.':'<br>너무 작습니다. 다시 살릴 수 없으니 원인을 기록하세요.')}`;
+  const T=String(st.envT)===''?null:num(st.envT),A={mild:11.7,carbon:11.5,sts:17.3,cast:10.5,al:23.1,brass:19}[st.mat]||11.5;
+  if(T==null){$('tolTh').textContent='공작물 온도를 넣으면 20°C 기준 치수로 환산해 줍니다(정밀 측정 기준 온도 20°C).';}
+  else{const M20=M/(1+A*1e-6*(T-20)),j20=tolJudge(B,U,Lo,M20);$('tolTh').innerHTML=`${mat().n.split(' ')[0]} 열팽창(${A}µm/m·°C) 기준, 20°C였다면 <b>${fx(M20,3)}mm</b> (${M20-M>=0?'+':''}${fx((M20-M)*1000,1)}µm) → ${j20.ok?'합격':'불합격'}${j20.ok!==j.ok?' · <b style="color:var(--red)">온도 때문에 판정이 바뀔 수 있어요. 식힌 뒤 다시 재세요.</b>':''}`;}
   const span=Math.max(j.hi-j.lo,0.001),a=j.lo-span,z=j.hi+span,X=v=>20+360*Math.min(Math.max((v-a)/(z-a),0),1);
   $('tolBar').innerHTML=`<rect x="20" y="28" width="360" height="10" rx="5" fill="rgba(255,255,255,.15)"/><rect x="${X(j.lo)}" y="28" width="${X(j.hi)-X(j.lo)}" height="10" fill="#3ccf87"/>
   <text x="${X(j.lo)}" y="62" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="12">${fx(j.lo,3)}</text><text x="${X(j.hi)}" y="62" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="12">${fx(j.hi,3)}</text>
@@ -595,7 +843,7 @@ function tollog(){
 }
 $('tolSave').onclick=()=>{const B=num(st.tolB),U=num(st.tolU),Lo=num(st.tolL),M=num(st.tolM),j=tolJudge(B,U,Lo,M),d=new Date();
   st.tolLog.unshift({t:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,spec:`${B} ${U>=0?'+':''}${U} / ${Lo>=0?'+':''}${Lo}`,m:fx(M,3),ok:j.ok});tollog();save();};
-$('tolT').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.tolLog.splice(+b.dataset.i,1);tollog();save();};
+$('tolT').onclick=e=>{const b=e.target.closest('button');if(!b)return;delAt('tolLog',+b.dataset.i,'측정 기록을 지웠어요.',tollog);};
 
 /* ---------- 7 점검표·보고 ---------- */
 function list(id,items,key){
@@ -611,18 +859,17 @@ function report(){
 }
 
 /* ---------- 8 작업 기록·AI ---------- */
-const SYMS=[{k:'chatter',n:'떨림(채터링)'},{k:'rough',n:'표면이 거침'},{k:'wear',n:'공구가 빨리 닳음'},{k:'size',n:'치수가 안 맞음'},{k:'chip',n:'칩이 길게 감김'},{k:'bue',n:'공구에 녹아 붙음'}];
-const SAMPLE=[{dt:'2026-12-03',part:'단붙이 축 (실습 예시)',mt:'SM45C / 초경 / 황삭',d:50,rpm:450,t:'1.4분',ck:'17/17'},{dt:'2026-12-08',part:'핀 (실습 예시)',mt:'알루미늄 / HSS / 정삭',d:20,rpm:1120,t:'42초',ck:'15/17'}];
+const SAMPLE=[{sample:true,dt:'2026-12-03',part:'단붙이 축 (실습 예시)',mt:'SM45C / 초경 / 황삭',d:50,rpm:450,t:'1.4분',ck:'17/17'},{sample:true,dt:'2026-12-08',part:'핀 (실습 예시)',mt:'알루미늄 / HSS / 정삭',d:20,rpm:1120,t:'42초',ck:'15/17'}];
 if(!Array.isArray(st.log))st.log=SAMPLE.slice();
+const isSample=r=>!!r&&(r.sample===true||/\(실습 예시\)/.test(String(r.part||'')));
+const realLog=()=>st.log.filter(r=>!isSample(r));
+if(!Array.isArray(st.outbox))st.outbox=[];
 if(!Array.isArray(st.tolLog))st.tolLog=[];
 if(!Array.isArray(st.hsteps))st.hsteps=[];
 function logs(){
   $('logN').textContent=`${st.log.length}건`;
-  $('logB').innerHTML=st.log.length?st.log.map((r,i)=>`<tr><td>${esc(r.dt)}</td><td>${esc(r.part)}</td><td>${esc(r.mt)}</td><td>${esc(r.d)}</td><td>${esc(r.rpm)}</td><td>${r.meas!=null&&r.meas!==''?esc(r.meas)+' '+(r.judge==='합격'?'<span class="ok-t">합격</span>':'<span class="bad-t">'+esc(r.judge||'')+'</span>'):'-'}</td><td>${esc(r.ck)}</td><td><button type="button" data-i="${i}" aria-label="삭제">삭제</button></td></tr>`).join(''):'<tr><td class="e" colspan="8">아직 기록이 없습니다. 점검표 메뉴의 보고 요약에서 "작업 기록에 저장"을 누르세요.</td></tr>';
-}
-function prompt(){
-  const sy=SYMS.find(x=>x.k===st.sym)||SYMS[0];
-  $('prompt').textContent=`나는 범용 선반 실습생이야. 아래 조건으로 가공하는데 "${sy.n}" 문제가 생겼어.\n- 재질/공구: ${mat().n}, ${TOOLS.find(t=>t.k===st.tool).n}, ${op().n}\n- 지름 Ø${R.D}mm, 회전수 ${R.pick}rpm (절삭속도 약 ${R.vReal.toFixed(0)}m/min)\n- 이송 ${R.f}mm/rev, 절입 ${R.ap}mm\n가능성 높은 원인 3가지와, 기계 앞에서 바로 해 볼 조치를 순서대로 쉬운 말로 알려 줘. 조건을 바꾼다면 몇으로 바꿀지 숫자로 제안해 줘.`;
+  $('logB').innerHTML=st.log.length?st.log.map((r,i)=>`<tr><td>${esc(r.dt)}${isSample(r)?'<span class="tag ex">예시</span>':''}${r._id&&st.outbox.some(o=>o._id===r._id)?'<span class="tag wait">미전송</span>':''}</td><td>${esc(r.who||'-')}</td><td>${esc(r.part)}</td><td>${esc(r.qty??1)}</td><td>${+r.bad>0?'<span class="bad-t">'+esc(r.bad)+'</span>':'0'}</td><td>${r.meas!=null&&r.meas!==''?esc(r.meas)+' '+(r.judge==='합격'?'<span class="ok-t">합격</span>':'<span class="bad-t">'+esc(r.judge||'')+'</span>'):'-'}</td><td>${esc(r.rpm)}</td><td><button type="button" data-i="${i}" aria-label="삭제">삭제</button></td></tr>`).join(''):'<tr><td class="e" colspan="8">아직 기록이 없습니다. 왼쪽에서 "작업 기록에 저장"을 누르세요.</td></tr>';
+  $('whoList').innerHTML=[...new Set(st.log.map(r=>r.who).filter(Boolean))].map(w=>`<option value="${esc(w)}">`).join('');
 }
 async function cp(txt,el,ok){try{await navigator.clipboard.writeText(txt);$(el).textContent=ok;}catch(e){$(el).textContent='자동 복사가 막혀 있습니다. 글을 직접 선택해 복사해 주세요.';}}
 
@@ -645,42 +892,325 @@ $('resetCk').onclick=()=>{st.pre=[];st.post=[];list('pre',PRE,'pre');list('post'
 $('copy').onclick=async()=>{const txt=$('out').textContent;
   try{await navigator.clipboard.writeText(txt);$('status').textContent='복사했습니다. 붙여 넣기만 하면 됩니다.';}
   catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='자동 복사가 막혀 있어 글을 선택해 두었습니다. Ctrl+C를 눌러 주세요.';}};
-seg('sym',SYMS,'sym',prompt);
 logs();
 $('gas').value=st.gas||'';$('gas').addEventListener('input',e=>{st.gas=e.target.value;save();});
 function gasUrl(){return String(st.gas||'').trim()}
-function send(rec,el,okMsg){
-  const u=gasUrl();
-  if(!u){$(el).textContent+=' (구글 시트 주소가 비어 있어 이 브라우저에만 저장했습니다.)';return}
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)){$(el).textContent='시트 주소 형식이 다릅니다. https://script.google.com/macros/s/…/exec 로 끝나는 웹 앱 URL을 넣으세요.';return}
-  fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
-    .then(()=>{$(el).textContent=okMsg})
-    .catch(()=>{$(el).textContent='구글 시트 전송에 실패했습니다. 인터넷, 주소, 배포 권한(모든 사용자)을 확인하세요. Claude 미리보기 화면에서는 전송이 막혀 있습니다.'});
+const okUrl=u=>/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u);
+/* 시트로 보내고, 시트가 돌려준 답({ok:true})을 직접 읽어 진짜 저장됐는지 확인 */
+async function post(rec){
+  const res=await fetch(gasUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)});
+  let j;try{j=await res.json()}catch(e){throw new Error('시트가 알 수 없는 답을 보냈습니다(코드 새 버전 배포 확인)')}
+  if(!j||!j.ok)throw new Error(j&&j.error||'시트가 저장하지 못했다고 답했습니다');
+  return j;
 }
+function failMsg(e){return navigator.onLine===false?'인터넷이 끊겨 있습니다':(e&&e.message&&!/fetch|network/i.test(e.message)?e.message:'주소·배포 권한(모든 사용자)·새 버전 배포를 확인하세요')}
+async function send(rec,el,okMsg){
+  const u=gasUrl();
+  if(!u){$(el).textContent+=' (구글 시트 주소가 비어 있어 이 브라우저에만 저장했습니다.)';return false}
+  if(!okUrl(u)){$(el).textContent='시트 주소 형식이 다릅니다. https://script.google.com/macros/s/…/exec 로 끝나는 웹 앱 URL을 넣으세요.';return false}
+  $(el).textContent='구글 시트로 보내는 중…';
+  try{await post(rec);$(el).innerHTML='<span class="ok-t">✓</span> '+esc(okMsg);sheetRows=null;
+    if(rec._id){st.outbox=st.outbox.filter(o=>o._id!==rec._id);save();obUI();logs();}
+    return true}
+  catch(e){
+    if(rec.type==='log'&&rec._id&&!st.outbox.some(o=>o._id===rec._id)){st.outbox.push(rec);save();obUI();logs();}
+    $(el).innerHTML='<span class="bad-t">✗ 시트에 저장되지 않았습니다.</span> '+esc(failMsg(e))+(rec.type==='log'?'. 기록은 이 브라우저에 남겨 두었으니 "다시 보내기"를 누르세요.':'. Claude 미리보기 화면에서는 전송이 막혀 있습니다.');
+    return false}
+}
+let retrying=false;
+async function retry(el){
+  if(retrying||!st.outbox.length||!okUrl(gasUrl()))return;retrying=true;
+  let ok=0,err=null;
+  for(const rec of st.outbox.slice()){
+    try{await post(rec);ok++;st.outbox=st.outbox.filter(o=>o._id!==rec._id);save();}
+    catch(e){err=e;break}
+  }
+  retrying=false;if(ok)sheetRows=null;obUI();logs();
+  if(el)$(el).innerHTML=err?`<span class="bad-t">✗ ${ok}건 보내고 ${st.outbox.length}건은 아직 못 보냈습니다.</span> ${esc(failMsg(err))}`:`<span class="ok-t">✓</span> 밀린 기록 ${ok}건을 모두 구글 시트로 보냈습니다.`;
+}
+function obUI(){
+  const n=st.outbox.length,b=$('retry');
+  b.hidden=!n;b.textContent=`보내지 못한 기록 ${n}건 다시 보내기`;
+  if(typeof chips==='function')chips();
+}
+$('retry').onclick=()=>retry('logS');
+addEventListener('online',()=>retry());
 function saveLog(el){
   const j=tolJudge(num(st.tolB),num(st.tolU),num(st.tolL),num(st.tolM)),hasM=String(st.tolM)!=='';
-  const sy=SYMS.find(x=>x.k===st.sym)||SYMS[0];
-  const rec={type:'log',dt:today(),who:st.who||'',part:st.part||'-',mt:`${mat().n.split(' ')[0]} / ${TOOLS.find(t=>t.k===st.tool).n.split(' ')[0]} / ${op().n}`,d:R.D,rpm:R.pick,vc:R.vReal.toFixed(1),f:R.f,ap:R.ap,t:tfmt(R.t),ck:`${st.pre.length+st.post.length}/${PRE.length+POST.length}`,
-    base:st.tolB,up:st.tolU,low:st.tolL,meas:hasM?fx(num(st.tolM),3):'',judge:hasM?(j.ok?'합격':'불합격'):'',sym:st.aiAns?sy.n:'',ans:st.aiAns||'',memo:st.memo||''};
-  st.log.unshift(rec);logs();save();
-  $(el).textContent='작업 기록에 저장했습니다.';
-  send(rec,el,'작업 기록에 저장하고 구글 시트 "작업기록" 탭으로 보냈습니다.');
+  const qty=Math.max(1,Math.round(num(st.qty,1))),bad=Math.min(qty,Math.max(0,Math.round(num(st.bad,0))));
+  if(!String(st.who||'').trim()){$(el).textContent='작업자 이름을 넣어 주세요. 작업자별 생산량에 쓰입니다.';$('lgWho').focus();return}
+  const rec={type:'log',_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),dt:today(),who:String(st.who).trim(),part:st.part||'-',mt:`${mat().n.split(' ')[0]} / ${TOOLS.find(t=>t.k===st.tool).n.split(' ')[0]} / ${op().n}`,d:R.D,rpm:R.pick,vc:R.vReal.toFixed(1),f:R.f,ap:R.ap,t:tfmt(R.t),ck:`${st.pre.length+st.post.length}/${PRE.length+POST.length}`,
+    base:st.tolB,up:st.tolU,low:st.tolL,meas:hasM?fx(num(st.tolM),3):'',judge:hasM?(j.ok?'합격':'불합격'):'',qty,bad,dtype:bad?DT.find(x=>x.k===st.dType).n:'',dpos:bad?DP.find(x=>x.k===st.dPos).n:'',envT:st.envT,envH:st.envH,memo:st.memo||''};
+  const nEx=st.log.length-realLog().length;if(nEx)st.log=realLog(); // 첫 실제 기록이면 예시 기록 자동 정리
+  st.log.unshift(rec);st.badTouched=false;logs();save();
+  $(el).textContent='작업 기록에 저장했습니다.'+(nEx?` (처음 보던 예시 기록 ${nEx}건은 지웠습니다)`:'');
+  send(rec,el,'작업 기록에 저장했고, 구글 시트 "작업기록" 탭에 들어간 것까지 확인했습니다.');
 }
-$('saveLog').onclick=()=>saveLog('status');
 $('saveLog2').onclick=()=>saveLog('status2');
-$('sendAi').onclick=()=>{const sy=SYMS.find(x=>x.k===st.sym)||SYMS[0];$('aiS').textContent='';
-  if(!gasUrl()){$('aiS').textContent='먼저 왼쪽 아래 "구글 시트 연결 주소"를 넣어 주세요.';return}
-  send({type:'ai',who:st.who||'',part:st.part||'',sym:sy.n,q:$('prompt').textContent,ans:st.aiAns||''},'aiS','구글 시트 "AI상담" 탭으로 보냈습니다.');};
-$('gasTest').onclick=()=>{$('logS').textContent='';send({type:'ai',who:st.who||'시험',part:'연결 시험',sym:'-',q:'연결 시험입니다. 이 줄이 보이면 성공!',ans:''},'logS','시험 줄을 보냈습니다. 구글 시트 "AI상담" 탭에 줄이 생겼는지 확인하세요.');};
-$('logB').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.log.splice(+b.dataset.i,1);logs();save();};
-$('csv').onclick=()=>cp(['날짜,작업자,부품,재질·공구,지름,rpm,가공시간,점검,기준치수,측정값,판정,문제 증상,AI 답변 요약,특이사항'].concat(st.log.map(r=>[r.dt,r.who||'',r.part,r.mt,r.d,r.rpm,r.t,r.ck,r.base??'',r.meas??'',r.judge??'',r.sym??'',r.ans??'',r.memo??''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n'),'logS','복사했습니다. 엑셀 A1 칸에 붙여 넣으세요.');
-$('copyP').onclick=()=>cp($('prompt').textContent,'pS','복사했습니다. Gemini나 ChatGPT에 붙여 넣으세요.');
+$('gasTest').onclick=()=>{$('logS').textContent='';send({type:'test',who:st.who||'시험',note:'연결 시험입니다. 이 줄이 보이면 성공!'},'logS','연결 성공! 시트가 저장했다고 답했습니다. "연결시험" 탭에서 줄을 확인해 보세요.');};
+
+/* ---------- 불량 입력 ---------- */
+const DT=[{k:'size',n:'치수 불량'},{k:'rough',n:'표면 거칠기'},{k:'chatter',n:'떨림 자국'},{k:'burr',n:'버·모따기 누락'},{k:'dent',n:'흠집·찍힘'},{k:'thread',n:'나사 불량'},{k:'etc',n:'기타'}];
+const DP=[{k:'od',n:'외경'},{k:'face',n:'끝면'},{k:'step',n:'단차·길이'},{k:'thread',n:'나사부'},{k:'taper',n:'테이퍼'},{k:'chamf',n:'모따기'},{k:'bore',n:'내경'}];
+const DT_TIP={'치수 불량':'정삭 전에 한 번 재고, 다이얼 보정값을 다시 확인하세요. 공작물이 식은 뒤 최종 측정!','표면 거칠기':'정삭 이송을 낮추고(0.05~0.1) 바이트 날끝을 확인하세요.','떨림 자국':'공작물·바이트 돌출을 줄이고 회전수를 한 단 낮춰 보세요.','버·모따기 누락':'작업 후 점검표의 버 제거·모따기 항목을 꼭 체크하세요.','흠집·찍힘':'척에 물릴 때 동판을 대고, 완성품은 따로 보관하세요.','나사 불량':'나사 절삭 메뉴의 절입표대로 나눠 넣고, 하프너트를 같은 눈금에서 물리세요.','기타':'특이사항 메모를 보고 원인을 같이 이야기해 보세요.'};
+function badUI(){$('badBox').hidden=!(num(st.bad,0)>0);}
+function autoBad(){ // 측정 불합격이면 자동으로 불량 1, 치수 불량
+  if(st.badTouched)return;const hasM=String(st.tolM)!=='';if(!hasM)return;
+  const j=tolJudge(num(st.tolB),num(st.tolU),num(st.tolL),num(st.tolM));
+  const q=Math.max(1,Math.round(num(st.qty,1)));
+  st.bad=j.ok?0:(q===1?1:Math.max(1,num(st.bad,0)));if(!j.ok)st.dType='size';
+  $('bad').value=st.bad;seg('dType',DT,'dType');badUI();
+}
+
+/* ---------- 대시보드 ---------- */
+let sheetRows=null,sheetErr='',demo=false;
+const PER=[{k:'today',n:'오늘'},{k:'week',n:'최근 7일'},{k:'all',n:'전체'}];
+const DEMO=(()=>{const d=today(),y=(()=>{const t=new Date();t.setDate(t.getDate()-2);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`})();
+ const R_=(dt,who,part,qty,bad,dtype,dpos,memo)=>({dt,who,part,qty,bad,dtype,dpos,memo});
+ return [R_(d,'김민수','단붙이 축',12,1,'치수 불량','외경','Ø40 외경 0.04 큼'),R_(d,'이서연','단붙이 축',10,0,'','',''),R_(d,'박준호','핀',15,2,'떨림 자국','외경','돌출 김'),R_(d,'김민수','핀',8,1,'버·모따기 누락','모따기',''),R_(d,'이서연','나사 축',6,1,'나사 불량','나사부','피치 어긋남'),R_(d,'최유진','테이퍼 축',5,1,'치수 불량','테이퍼','각도 보정 부족'),R_(y,'박준호','단붙이 축',14,2,'치수 불량','단차·길이','Z 핸들 암산 실수'),R_(y,'최유진','핀',11,0,'','','')];})();
+function normRow(r){return {dt:String(r.dt||'').slice(0,10),who:String(r.who||'').trim()||'(이름 없음)',part:r.part||'-',qty:Math.max(0,Math.round(num(r.qty,1))),bad:Math.max(0,Math.round(num(r.bad,0)))||(r.judge==='불합격'&&!(num(r.bad,0)>0)&&r.qty==null?1:0),dtype:r.dtype||(r.judge==='불합격'?'치수 불량':''),dpos:r.dpos||'',memo:r.memo||''};}
+async function loadSheet(force){
+  const u=gasUrl();if(!okUrl(u)){sheetRows=null;sheetErr='';return}
+  if(sheetRows&&!force)return;
+  try{const res=await fetch(u+'?action=list',{cache:'no-store'});const j=await res.json();if(!j.ok)throw new Error(j.error||'응답 오류');sheetRows=j.rows;sheetErr='';}
+  catch(e){sheetRows=null;sheetErr='구글 시트에서 불러오지 못해 이 브라우저 기록으로 보여 줍니다. (시트 코드를 새 버전으로 배포했는지 확인하세요)';}
+}
+function inPer(dt){if(st.per==='all')return true;const t=today();if(st.per==='today')return dt===t;const d=new Date(t);d.setDate(d.getDate()-6);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return dt>=k&&dt<=t;}
+function bars(el,items,max,fmt){$(el).innerHTML=items.length?`<div class="bars">${items.map(it=>`<div class="bar"><span title="${esc(it.n)}">${esc(it.n)}</span><div class="trk">${it.segs.map(s=>`<i class="${s[0]}" style="width:${max?s[1]/max*100:0}%"></i>`).join('')}</div><b>${fmt(it)}</b></div>`).join('')}</div>`:'<div class="empty">아직 해당 기간의 기록이 없습니다.</div>';}
+let dashBusy=false;
+async function dash(force){
+  envUI();loadWx();mealUI(force);
+  if(dashBusy)return;dashBusy=true;
+  if(!demo)await loadSheet(force);dashBusy=false;
+  const src=demo?DEMO:(sheetRows||realLog());
+  const rows=src.map(normRow);
+  $('hmSrc').textContent=demo?'예시 데이터입니다(실습 예시, 저장되지 않음). 버튼을 다시 누르면 내 기록으로 돌아갑니다.':sheetRows?`구글 시트에 모인 모든 작업자의 기록 ${rows.length}건으로 계산했습니다.`:(sheetErr||'이 브라우저에 저장된 기록으로 계산했습니다. 구글 시트를 연결하면 작업자 모두의 기록이 합쳐집니다.');
+  const t=today(),tr=rows.filter(r=>r.dt===t),sum=(a,k)=>a.reduce((x,r)=>x+r[k],0);
+  const tq=sum(tr,'qty'),tb=sum(tr,'bad');
+  $('hmToday').innerHTML=`${tq.toLocaleString()}<small>개</small>`;
+  $('hmTodaySub').innerHTML=`합격 <b style="color:#fff">${tq-tb}</b> · 불량 <b style="color:#fff">${tb}</b> · 불량률 <b style="color:#fff">${tq?fx(tb/tq*100,1):'0.0'}%</b> · 작업자 ${new Set(tr.map(r=>r.who)).size}명`;
+  const pr=rows.filter(r=>inPer(r.dt)),pq=sum(pr,'qty'),pb=sum(pr,'bad'),pn=PER.find(x=>x.k===st.per).n;
+  ['perLab1','perLab2','perLab3'].forEach(k=>$(k).textContent=pn);
+  const cnt=(key)=>{const m={};pr.filter(r=>r.bad>0).forEach(r=>{const k=r[key]||'미입력';m[k]=(m[k]||0)+r.bad});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
+  const types=cnt('dtype'),poss=cnt('dpos');
+  $('hmTip').innerHTML=types.length?`${pn} 가장 많은 불량: <b>${esc(types[0][0])} ${types[0][1]}개</b><br><span style="color:rgba(255,255,255,.85)">${esc(DT_TIP[types[0][0]]||'')}</span>`:`${pn} 불량 기록이 없습니다. 지금처럼만!`;
+  $('hmTiles').innerHTML=[[`${pn} 생산량`,`${pq.toLocaleString()}개`],[`${pn} 불량률`,`${pq?fx(pb/pq*100,1):'0.0'}%`],[num(st.cyG,0)>0&&st.per==='today'?'오늘 목표 달성':'기록 건수',num(st.cyG,0)>0&&st.per==='today'?`${fx(Math.min(999,pq/num(st.cyG)*100),0)}% (${pq}/${num(st.cyG)})`:`${pr.length}건`]].map(c=>`<div><small>${c[0]}</small><b>${c[1]}</b></div>`).join('');
+  const wm={};pr.forEach(r=>{const w=wm[r.who]||(wm[r.who]={n:r.who,q:0,b:0});w.q+=r.qty;w.b+=r.bad;});
+  const ws=Object.values(wm).sort((a,b)=>b.q-a.q),wmax=Math.max(0,...ws.map(w=>w.q));
+  bars('hmWho',ws.map(w=>({n:w.n,q:w.q,b:w.b,segs:[['g',w.q-w.b],['b',w.b]]})),wmax,it=>`${it.q}개 · 불량 ${it.q?fx(it.b/it.q*100,1):'0.0'}%`);
+  const tmax=Math.max(0,...types.map(x=>x[1])),pmax=Math.max(0,...poss.map(x=>x[1]));
+  bars('hmType',types.map(([n,v])=>({n,v,segs:[['b',v]]})),tmax,it=>`${it.v}개 (${pb?fx(it.v/pb*100,0):0}%)`);
+  bars('hmPos',poss.map(([n,v])=>({n,v,segs:[['b',v]]})),pmax,it=>`${it.v}개`);
+  const rec=pr.filter(r=>r.bad>0).slice(0,8);
+  $('hmRecent').innerHTML=rec.length?rec.map(r=>`<tr><td>${esc(r.dt.slice(5))}</td><td>${esc(r.who)}</td><td>${esc(r.part)}</td><td class="bad-t">${r.bad}</td><td>${esc(r.dtype||'-')} · ${esc(r.dpos||'-')}</td><td style="white-space:normal;min-width:9em">${esc(r.memo)}</td></tr>`).join(''):'<tr><td class="e" colspan="6">불량 기록이 없습니다.</td></tr>';
+}
+function envUI(){
+  const T=String(st.envT)===''?null:num(st.envT),H=String(st.envH)===''?null:num(st.envH),m=[];
+  if(T!=null){if(T<10)m.push(['bad',`${T}°C 추움: 기계 예열(공회전 5~10분) 후 작업`]);else if(T>30)m.push(['bad',`${T}°C 더움: 측정값이 커 보일 수 있음, 수분 보충`]);else if(Math.abs(T-20)>5)m.push(['warn',`${T}°C: 기준 20°C와 차이, 정밀 치수는 온도 환산 확인`]);else m.push(['ok',`${T}°C: 측정하기 좋은 온도`]);}
+  if(H!=null){if(H>=70)m.push(['bad',`습도 ${H}% 높음: 작업 후 방청유 바르기`]);else if(H<30)m.push(['warn',`습도 ${H}% 건조: 정전기·절삭유 증발 주의`]);else m.push(['ok',`습도 ${H}%: 적당`]);}
+  $('envMsg').innerHTML=m.length?m.map(([k,t])=>`<p style="margin:4px 0;font-size:14px" class="${k==='ok'?'ok-t':k==='bad'?'bad-t':''}">${k==='ok'?'✓':'!'} ${esc(t)}</p>`).join(''):'<p class="hint">벽 온습도계 값을 넣으면 주의사항을 알려 줍니다.</p>';
+  $('envAt').textContent=st.envAt||'';
+}
+let wx=null,wxAt=0;
+async function loadWx(){
+  if(wx&&Date.now()-wxAt<15*60e3){showWx();return}
+  try{const j=await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.54&longitude=129.31&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FSeoul').then(r=>r.json());
+    wx={t:j.current.temperature_2m,h:j.current.relative_humidity_2m,time:String(j.current.time).slice(11,16)};wxAt=Date.now();}
+  catch(e){wx=null}
+  showWx();
+}
+function showWx(){$('wx').textContent=wx?`울산 바깥 ${wx.t}°C · ${wx.h}% (${wx.time}, 참고용)`:'바깥 날씨를 불러오지 못했습니다.';$('wxFill').disabled=!wx;}
+$('wxFill').onclick=()=>{if(!wx)return;st.envT=wx.t;st.envH=wx.h;stampEnv();refresh();envUI();tolcalc();save();};
+function stampEnv(){const d=new Date();st.envAt=`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 입력`;}
+seg('per',PER,'per',()=>dash());
+$('reload').onclick=()=>dash(true);
+$('demo').onclick=()=>{demo=!demo;$('demo').setAttribute('aria-pressed',demo);$('demo').textContent=demo?'내 기록으로 돌아가기':'예시 데이터로 보기';dash();};
+$('logB').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=st.log[+b.dataset.i];delAt('log',+b.dataset.i,`${r&&r.part||''} 기록을 지웠어요. (이 브라우저에서만, 시트는 그대로)`,()=>{logs();obUI();});};
+$('csv').onclick=()=>cp(['날짜,작업자,부품,생산수량,불량수량,불량유형,불량부위,기준치수,측정값,판정,재질·공구,지름,rpm,가공시간,점검,작업장온도,습도,특이사항'].concat(st.log.map(r=>[r.dt,r.who||'',r.part,r.qty??1,r.bad??0,r.dtype??'',r.dpos??'',r.base??'',r.meas??'',r.judge??'',r.mt,r.d,r.rpm,r.t,r.ck,r.envT??'',r.envH??'',r.memo??''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n'),'logS','복사했습니다. 엑셀 A1 칸에 붙여 넣으세요.');
 
 function lgJ(){const hasM=String(st.tolM)!=='';if(!hasM){$('lgJ').textContent='측정값을 넣으면 표시됩니다';return}const j=tolJudge(num(st.tolB),num(st.tolU),num(st.tolL),num(st.tolM));$('lgJ').innerHTML=`<span class="${j.ok?'ok-t':'bad-t'}">${j.ok?'합격':'불합격'}</span> (허용 ${fx(j.lo,3)} ~ ${fx(j.hi,3)}mm)`;}
-document.querySelectorAll('[data-k]').forEach(el=>{el.value=st[el.dataset.k]??'';el.addEventListener('input',e=>{st[el.dataset.k]=e.target.value;save();lgJ();report();if(/^tol/.test(el.dataset.k))tolcalc();});});
+document.querySelectorAll('[data-k]').forEach(el=>{el.value=st[el.dataset.k]??'';el.addEventListener('input',e=>{const k=el.dataset.k;st[k]=e.target.value;if(k==='bad')st.badTouched=true;if(/^tol|^qty$/.test(k))autoBad();if(/^env/.test(k)){stampEnv();envUI();}badUI();save();lgJ();report();if(/^tol|^env/.test(k))tolcalc();if(/^cw/.test(k))cwcalc();if(/^gp/.test(k))gpcalc();if(/^cy/.test(k))cycalc();});});
 function refresh(){document.querySelectorAll('[data-k]').forEach(el=>{if(el!==document.activeElement)el.value=st[el.dataset.k]??''});['who','part','memo','tolB','tolU','tolL','tolM'].forEach(k=>{const el=$(k);if(el&&el!==document.activeElement)el.value=st[k]??''});lgJ();}
 addEventListener('hashchange',refresh);
-sync();hcalc();pcalc();tcalc();thcalc();tolcalc();tollog();route();lgJ();
+seg('dType',DT,'dType');seg('dPos',DP,'dPos');badUI();
+/* ---------- CNC 1 마모 보정 ---------- */
+function cwcalc(){
+  const has=k=>String(st[k]??'')!=='';
+  const dx=has('cwXt')&&has('cwXm')?num(st.cwXt)-num(st.cwXm):null,dz=has('cwZt')&&has('cwZm')?num(st.cwZt)-num(st.cwZm):null;
+  const sg=v=>(v>=0?'+':'')+fx(v,3),T=st.cwT||'공구';
+  const bore=st.cwKind==='id';
+  $('cwK').textContent=`${T} X 마모 보정에 더할 값`;
+  $('cwV').innerHTML=dx==null?'—':`${sg(dx)}<small>mm</small>`;
+  $('cwSub').innerHTML=dx==null?'목표 지름과 측정 지름을 넣으세요.':Math.abs(dx)<0.0005?'목표와 같습니다. 보정할 필요가 없어요.':`${bore?'내경':'외경'}이 목표보다 <b style="color:#fff">${fx(Math.abs(dx),3)}mm ${dx<0?'큽니다':'작습니다'}</b> → 공구를 ${dx<0?'안쪽(−X)':'바깥쪽(+X)'}으로 ${fx(Math.abs(dx)/2,3)}mm(반경) 옮기는 보정${(bore?dx<0:dx>0)?'<br>이미 깎인 쪽이라 이 제품은 살릴 수 없어요. 다음 제품부터 적용됩니다.':' · 이 제품은 보정 후 정삭을 한 번 더 하면 됩니다.'}`;
+  const rows=[];
+  if(dx!=null)rows.push(`X: ${fx(num(st.cwXt),3)} − ${fx(num(st.cwXm),3)} = <b>${sg(dx)}</b>${has('cwXw')?` → 새 X 마모 <b>${sg(num(st.cwXw)+dx)}</b>`:''}`);
+  if(dz!=null)rows.push(`Z: ${fx(num(st.cwZt),3)} − ${fx(num(st.cwZm),3)} = <b>${sg(dz)}</b>${has('cwZw')?` → 새 Z 마모 <b>${sg(num(st.cwZw)+dz)}</b>`:''}`);
+  if((dx!=null&&Math.abs(dx)>0.1)||(dz!=null&&Math.abs(dz)>0.1))rows.push('<span style="color:#ff9b7a">⚠ 0.1mm 넘는 보정입니다. 측정과 공구 상태부터 다시 확인하세요.</span>');
+  $('cwCalc').innerHTML=rows.join('<br>')||'보정값 = 목표 − 측정 (지름값 그대로)';
+}
+
+/* ---------- CNC 2 G71 프로그램 ---------- */
+const nc=v=>{const r=Math.round(v*1000)/1000;return Number.isInteger(r)?r+'.':String(r)};
+function gpRowsUI(){
+  $('gpRows').innerHTML=st.gpRows.map((r,i)=>`<tr><td>${i+1}</td><td><input type="number" step="0.01" data-gi="${i}" data-gf="d" value="${esc(r.d)}" aria-label="${i+1}단 지름" style="width:7em"></td><td><input type="number" step="0.01" data-gi="${i}" data-gf="z" value="${esc(r.z)}" aria-label="${i+1}단 끝 위치" style="width:7em"></td><td><button type="button" data-gdel="${i}">삭제</button></td></tr>`).join('');
+}
+$('gpRows').addEventListener('input',e=>{const i=e.target.dataset.gi;if(i==null)return;st.gpRows[i][e.target.dataset.gf]=e.target.value;save();gpcalc();});
+$('gpRows').addEventListener('click',e=>{const b=e.target.closest('[data-gdel]');if(!b)return;delAt('gpRows',+b.dataset.gdel,'단 치수 한 줄을 지웠어요.',()=>{gpRowsUI();gpcalc();});});
+$('gpAdd').onclick=()=>{const l=st.gpRows[st.gpRows.length-1]||{d:20,z:0};st.gpRows.push({d:num(l.d)+10,z:num(l.z)+15});gpRowsUI();gpcalc();save();};
+function gpcalc(){
+  const rows=st.gpRows.map(r=>({d:num(r.d),z:Math.abs(num(r.z))})).filter(r=>r.d>0&&r.z>0);
+  const stock=num(st.gpStock),C=Math.max(0,num(st.gpC)),warn=[];
+  for(let i=1;i<rows.length;i++){if(rows[i].d<rows[i-1].d)warn.push(`${i+1}단 지름이 앞 단보다 작습니다(G71 1형은 점점 커져야 함).`);if(rows[i].z<=rows[i-1].z)warn.push(`${i+1}단 끝 위치가 앞 단보다 길어야 합니다.`);}
+  if(rows.length&&rows[rows.length-1].d>stock)warn.push('마지막 지름이 소재 지름보다 큽니다.');
+  if(rows.length&&C*2>=rows[0].d)warn.push('모따기가 너무 큽니다.');
+  $('gpWarn').textContent=warn.join(' ');
+  const sx=stock+2,T=st.gpT||'T0101',L=[];
+  L.push(`O${String(st.gpO||'1000').replace(/^O/i,'')} (TURNLOG G71);`,'G21 G40 G97 G99;','G28 U0. W0.;',`${T};`,`G50 S${Math.round(num(st.gpMax,2000))};`,`G96 S${Math.round(num(st.gpS,180))} M03;`,`G00 X${nc(sx)} Z2. M08;`,`G71 U${nc(num(st.gpU,1.5))} R${nc(num(st.gpR,0.5))};`,`G71 P10 Q20 U${nc(num(st.gpFx,0.4))} W${nc(num(st.gpFz,0.1))} F${nc(num(st.gpF1,0.25))};`);
+  if(rows.length){
+    const d0=rows[0].d;
+    L.push(`N10 G00 X${nc(C>0?d0-2*C:d0)};`,`G01 Z0. F${nc(num(st.gpF2,0.1))};`);
+    if(C>0)L.push(`X${nc(d0)} Z-${nc(C)};`);
+    rows.forEach((r,i)=>{L.push(`Z-${nc(r.z)};`);if(i<rows.length-1)L.push(`X${nc(rows[i+1].d)};`);});
+    L.push(`N20 X${nc(sx)};`);
+  }else L.push('(형상을 입력하세요)');
+  L.push('G70 P10 Q20;','G00 X150. Z150. M09;','G97 M05;','M30;','%');
+  $('gpOut').textContent=L.join('\n');$('gpN').textContent=`${L.length}줄`;
+  const rmin=rows.length?1000*num(st.gpS,180)/(Math.PI*Math.max(rows[0].d-2*C,1)):0;
+  $('gpRpm').innerHTML=rows.length?`가장 작은 지름 Ø${fx(rows[0].d-2*C,1)}에서 G96 S${num(st.gpS,180)}이면 약 <b>${Math.round(rmin)} rpm</b>이 필요합니다. ${rmin>num(st.gpMax,2000)?'G50 제한에 걸려 그보다 느리게 돕니다(안전).':'G50 제한 안쪽입니다.'}`:'';
+  // 그림
+  const W=600,H=220,cy=200,maxD=Math.max(stock,...rows.map(r=>r.d),1),maxZ=Math.max(...rows.map(r=>r.z),10),sx2=(W-80)/maxZ,sy=(H-40)/maxD;
+  const X=z=>W-40-z*sx2,Y=d=>cy-d*sy;
+  let path=`M${X(0)} ${cy}`;if(rows.length){const d0=rows[0].d;path+=` L${X(0)} ${Y(C>0?d0-2*C:d0)}`;if(C>0)path+=` L${X(C)} ${Y(d0)}`;rows.forEach((r,i)=>{path+=` L${X(r.z)} ${Y(r.d)}`;if(i<rows.length-1)path+=` L${X(r.z)} ${Y(rows[i+1].d)}`;});path+=` L${X(rows[rows.length-1].z)} ${cy}Z`;}
+  $('gpFig').innerHTML=`<rect x="${X(maxZ)}" y="${Y(stock)}" width="${X(0)-X(maxZ)}" height="${cy-Y(stock)}" fill="var(--panel)" stroke="var(--line)" stroke-dasharray="4 4"/>
+  <path d="${path}" fill="var(--blue2)" stroke="var(--blue)" stroke-width="2.5"/>
+  <line x1="20" y1="${cy}" x2="${W-10}" y2="${cy}" stroke="var(--mute)" stroke-dasharray="12 4 3 4"/>
+  ${rows.map(r=>`<text x="${X(r.z)+6}" y="${Y(r.d)-6}" font-size="13" fill="var(--red)" font-weight="700">Ø${r.d}</text><text x="${X(r.z)}" y="${cy+16}" font-size="12" fill="var(--mute)" text-anchor="middle">Z-${r.z}</text>`).join('')}
+  <text x="${X(0)}" y="${cy+16}" font-size="12" fill="var(--mute)" text-anchor="middle">Z0</text>`;
+}
+$('gpCopy').onclick=()=>cp($('gpOut').textContent,'gpS2','복사했습니다. 메모장에 붙여 .nc 파일로 저장하거나 시뮬레이터에 붙여 넣으세요.');
+
+/* ---------- CNC 3 코드 사전 ---------- */
+const CODES=[
+ ['G','G00','급속 이동','G00 X50. Z2.; 절삭 안 할 때만. 충돌 주의'],['G','G01','직선 절삭','G01 Z-30. F0.2;'],['G','G02','원호 절삭(시계 방향)','G02 X40. Z-20. R5.;'],['G','G03','원호 절삭(반시계 방향)','G03 X40. Z-20. R5.;'],
+ ['G','G04','잠시 멈춤(드웰)','G04 X1.0; 1초 정지. 홈 바닥 다듬을 때'],['G','G20 / G21','인치 / 밀리미터 단위','국내는 G21'],['G','G28','기계 원점 복귀','G28 U0. W0.; 지금 위치에서 바로 원점으로'],
+ ['G','G32','나사 절삭(한 줄씩)','G32 Z-20. F1.5;'],['G','G40','공구 인선 R 보정 취소',''],['G','G41 / G42','인선 R 보정 왼쪽 / 오른쪽','테이퍼·원호 정삭 치수 정확도'],['G','G50','최고 회전수 제한(좌표계 설정)','G50 S2000; G96 쓸 때 꼭 먼저'],
+ ['G','G70','정삭 사이클','G70 P10 Q20;'],['G','G71','외경·내경 황삭 사이클','G71 U1.5 R0.5; / G71 P10 Q20 U0.4 W0.1 F0.25;'],['G','G72','단면 황삭 사이클','끝면 쪽으로 깎을 때'],['G','G73','형상 반복 사이클','단조·주조품처럼 모양이 있는 소재'],
+ ['G','G74','단면 홈·드릴 사이클','펙 드릴링'],['G','G75','외경 홈 사이클','홈 가공'],['G','G76','나사 절삭 사이클','G76 P010060 Q50 R0.05; / G76 X10.16 Z-20. P1070 Q350 F1.75;'],['G','G90','외경 단순 절삭 사이클','짧은 단 가공'],['G','G92','나사 단순 사이클','G92 X11.4 Z-20. F1.75;'],
+ ['G','G96','주속 일정 제어','G96 S180; 지름이 작아지면 회전수가 올라감'],['G','G97','회전수 일정 제어','G97 S800; 드릴·나사·마지막 정지 전'],['G','G98 / G99','분당 이송 / 회전당 이송','선반은 보통 G99 (mm/rev)'],
+ ['M','M00','프로그램 정지','측정할 때 멈춤. 사이클 스타트로 재개'],['M','M01','선택 정지','선택 정지 스위치 켰을 때만 멈춤'],['M','M03 / M04','주축 정회전 / 역회전',''],['M','M05','주축 정지',''],
+ ['M','M08 / M09','절삭유 켜기 / 끄기',''],['M','M30','프로그램 끝 + 처음으로','되감기 포함'],['M','M98 / M99','보조 프로그램 호출 / 복귀','M98 P1001;'],
+ ['기타','T0101','공구 1번 + 보정 1번','앞 두 자리 공구, 뒤 두 자리 보정 번호'],['기타','F','이송 속도','G99에서 mm/rev'],['기타','S','회전수 또는 주속','G96이면 m/min, G97이면 rpm'],['기타','U / W','X / Z 증분 지령','현재 위치에서 얼마나 더'],['기타','N','블록 번호','G71 P·Q가 가리키는 번호']];
+const ALM=[
+ {k:'ot',n:'오버트래블(행정 초과)',s:['축이 리밋을 넘은 것이므로 비상정지 해제 상태에서 핸들 모드로 반대 방향으로 천천히 빼기','기계에 따라 오버트래블 해제 버튼을 누른 채로 이동','리셋 후 프로그램 좌표(워크 좌표·공구 보정)가 틀리지 않았는지 확인']},
+ {k:'es',n:'비상정지',s:['왜 눌렸는지(사람이 눌렀는지, 충돌인지) 먼저 확인','위험 요소를 치운 뒤 비상정지 버튼을 돌려 해제','리셋 → 원점 복귀부터 다시 시작']},
+ {k:'zr',n:'원점 복귀 안 됨',s:['전원을 켠 뒤 원점 복귀를 했는지 확인(절대 엔코더가 아니면 필수)','원점 쪽으로 너무 가까우면 반대쪽으로 조금 뺀 뒤 다시 복귀','X를 먼저, Z를 나중에 복귀하면 충돌 위험이 줄어듦']},
+ {k:'ps',n:'프로그램 형식 오류(P/S)',s:['알람이 난 블록 번호를 화면에서 확인','소수점 빠짐(X50 → X50.), 세미콜론, 오타(O와 0) 확인','G71 P·Q 번호와 N 번호가 맞는지, 첫 줄 N10에 Z가 없는지 확인']},
+ {k:'lub',n:'윤활유 부족',s:['습동유 탱크 레벨 확인 후 지정 오일 보충','보충 후 리셋. 계속 뜨면 배관 누유 확인']},
+ {k:'door',n:'도어 인터록',s:['문이 완전히 닫혔는지 확인','억지로 해제하지 말 것(안전장치)','문 스위치 고장이면 담당자에게 알리기']},
+ {k:'chuck',n:'척 압력·클램프 이상',s:['공작물이 제대로 물렸는지, 척 페달 상태 확인','유압 게이지가 설정값인지 확인','압력이 낮은 채로 회전 금지(공작물 이탈 위험)']},
+ {k:'crash',n:'충돌했을 때',s:['즉시 비상정지 또는 피드 홀드','공구·인서트·홀더·척 파손 확인, 공작물 탈거','워크 좌표·공구 보정 다시 측정 후 싱글 블록으로 재시작, 기록 남기기']}];
+let cgrp='all';
+function codes(){
+  const q=($('cq').value||'').trim().toLowerCase();
+  const list=CODES.filter(c=>(cgrp==='all'||c[0]===cgrp)&&(!q||c.join(' ').toLowerCase().includes(q)));
+  $('cT').innerHTML=list.length?list.map(c=>`<tr><td><b style="color:var(--blue)">${c[1]}</b></td><td style="white-space:normal">${c[2]}</td><td style="white-space:normal;color:var(--mute);font-size:13px">${esc(c[3])}</td></tr>`).join(''):'<tr><td class="e" colspan="3">찾는 코드가 없습니다.</td></tr>';
+}
+$('cgrp').innerHTML=[['all','전체'],['G','G 코드'],['M','M 코드'],['기타','주소·기타']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
+$('cgrp').onclick=e=>{const b=e.target.closest('button');if(!b)return;cgrp=b.dataset.k;$('cgrp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));codes();};
+$('cq').addEventListener('input',codes);
+let almK='ot';
+function alm(){$('alm').innerHTML=ALM.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===almK}">${a.n}</button>`).join('');const a=ALM.find(x=>x.k===almK);
+  $('almBox').innerHTML=`<ol style="margin:0;padding-left:1.3em;display:grid;gap:8px">${a.s.map(x=>`<li style="background:var(--panel);border-radius:12px;padding:10px 12px">${esc(x)}</li>`).join('')}</ol>`;}
+$('alm').onclick=e=>{const b=e.target.closest('button');if(!b)return;almK=b.dataset.k;alm();};
+
+/* ---------- CNC 4 사이클 타임 ---------- */
+function cycalc(){
+  const c=Math.max(1,num(st.cyC,90)),l=Math.max(0,num(st.cyL,30)),h=Math.max(0,num(st.cyH,8)),e=Math.min(100,Math.max(10,num(st.cyE,85)))/100,g=Math.max(0,Math.round(num(st.cyG,0))),done=Math.max(0,Math.round(num(st.cyD,0)));
+  const per=c+l,can=Math.floor(h*3600*e/per),perH=3600*e/per,left=Math.max(0,g-done),need=left*per/e/3600;
+  const fin=new Date(Date.now()+need*3600e3),hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  $('cyV').innerHTML=`${can.toLocaleString()}<small>개</small>`;
+  $('cySub').innerHTML=`남은 ${h}시간 · 가동률 ${Math.round(e*100)}% 기준 · 1개당 ${Math.floor(per/60)}분 ${per%60}초`;
+  $('cyCalc').innerHTML=`(${h}h × 3600 × ${Math.round(e*100)}%) ÷ (${c} + ${l})초 = <b>${can}개</b>`;
+  $('cyTiles').innerHTML=[['시간당 생산',`${fx(perH,1)}개`],['목표까지 남은 수량',g?`${left}개`:'-'],['목표 달성 예상',g?(left?`${hm(fin)} (${fx(need,1)}h)`:'달성!'):'-']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+  const pct=g?Math.min(100,done/g*100):0;$('cyBar').style.width=pct+'%';$('cyBar').style.background=pct>=100?'var(--ok)':'var(--blue)';$('cyPct').textContent=g?`${fx(pct,0)}%`:'';
+  $('cyMsg').textContent=!g?'목표 수량을 넣으면 달성률을 보여 줍니다.':left===0?'목표를 달성했어요!':can>=left?`지금 속도면 남은 시간 안에 목표를 채울 수 있어요(여유 ${can-left}개).`:`남은 시간으로는 ${left-can}개가 모자랍니다. 교체 시간을 줄이거나 조건을 검토하세요.`;
+}
+$('cyFromLog').onclick=()=>{const t=today(),rows=(sheetRows||realLog()).map(normRow).filter(r=>r.dt===t&&(!st.who||r.who===String(st.who).trim()));st.cyD=rows.reduce((a,r)=>a+r.qty,0);$('cyD').value=st.cyD;cycalc();save();$('cyHint').textContent=`오늘 ${st.who?st.who+' 님의 ':''}작업 기록 ${rows.length}건에서 ${st.cyD}개를 가져왔습니다.`;};
+
+/* ---------- CNC 5 공구 수명 ---------- */
+function tlUI(){
+  const T=st.tools;
+  $('tlN').textContent=`${T.length}개`;
+  $('tlList').innerHTML=T.length?T.map((t,i)=>{const p=t.life>0?t.used/t.life*100:0,c=p>=100?'var(--bad)':p>=80?'var(--red)':'var(--blue)';return `<div style="border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--panel)">
+   <div style="display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center"><input type="text" data-ti="${i}" data-tf="no" value="${esc(t.no)}" aria-label="공구 번호"><input type="text" data-ti="${i}" data-tf="name" value="${esc(t.name)}" aria-label="공구 이름"><input type="number" min="1" data-ti="${i}" data-tf="life" value="${esc(t.life)}" aria-label="수명 개수" title="수명(개)"></div>
+   <div class="meter" style="height:10px;margin:10px 0 8px"><i style="width:${Math.min(100,p)}%;background:${c}"></i></div>
+   <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between"><span style="font-size:14px"><b style="color:${c}">${t.used}</b> / ${t.life}개 (${fx(p,0)}%)${p>=100?' · <b class="bad-t">교체!</b>':p>=80?' · <b style="color:var(--red)">곧 교체</b>':''}</span>
+   <span class="btns"><label style="font-size:13px;display:flex;gap:4px;align-items:center"><input type="checkbox" data-ton="${i}" ${t.on?'checked':''} style="width:18px;height:18px;accent-color:var(--blue)">사용 중</label><button type="button" class="btn ghost sm" data-tplus="${i}">+1</button><button type="button" class="btn ghost sm" data-tnew="${i}">교체 완료</button><button type="button" class="btn ghost sm" data-tdel="${i}" aria-label="공구 삭제">삭제</button></span></div></div>`}).join(''):'<div class="empty">공구 추가를 눌러 등록하세요.</div>';
+  const due=T.filter(t=>t.life>0&&t.used/t.life>=0.8);
+  $('tlV').innerHTML=`${due.length}<small>개</small>`;
+  $('tlSub').innerHTML=due.length?due.map(t=>`${esc(t.no)} ${esc(t.name)} ${fx(t.used/t.life*100,0)}%`).join('<br>'):'모든 공구가 수명 80% 미만입니다.';
+  $('tlHist').innerHTML=st.toolHist.length?st.toolHist.slice(0,10).map(h=>`<tr><td>${esc(h.dt)}</td><td>${esc(h.tool)}</td><td>${esc(h.used)}개</td></tr>`).join(''):'<tr><td class="e" colspan="3">아직 교체 기록이 없습니다.</td></tr>';
+}
+$('tlList').addEventListener('change',e=>{const i=e.target.dataset.ti;if(i!=null){const f=e.target.dataset.tf;st.tools[i][f]=f==='life'?Math.max(1,Math.round(num(e.target.value,1))):e.target.value;save();tlUI();return}
+  if(e.target.dataset.ton!=null){st.tools[e.target.dataset.ton].on=e.target.checked;save();}});
+$('tlList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tplus!=null)st.tools[d.tplus].used++;
+  else if(d.tnew!=null){const t=st.tools[d.tnew];st.toolHist.unshift({dt:today(),tool:`${t.no} ${t.name}`,used:t.used});t.used=0;}
+  else if(d.tdel!=null){delAt('tools',+d.tdel,'공구를 지웠어요.',tlUI);return}else return;save();tlUI();});
+$('tlAdd').onclick=()=>{st.tools.push({no:`T${String(st.tools.length+1).padStart(2,'0')}`,name:'새 공구',life:300,used:0,on:true});save();tlUI();};
+$('tlAll').onclick=()=>{const q=Math.max(1,Math.round(num($('tlQty').value,1)));st.tools.forEach(t=>{if(t.on)t.used+=q});save();tlUI();};
+
+
+/* ---------- AI 도면 읽기 ---------- */
+let gpImg=null;
+$('gpPhoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('gpAiRes').innerHTML='';$('gpAiS').textContent='사진을 줄이는 중…';
+  try{const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    gpImg=c.toDataURL('image/jpeg',0.85);$('gpPhotoBox').innerHTML=`<img src="${gpImg}" alt="올린 도면 사진">`;$('gpRead').disabled=false;$('gpAiS').textContent=`준비됐어요 (${Math.round(gpImg.length*0.75/1024)}KB). 'AI로 치수 읽기'를 누르세요.`;}
+  catch(err){$('gpAiS').textContent='사진을 열지 못했습니다. JPG나 PNG로 다시 시도하세요.';}});
+let gpAi=null;
+$('gpRead').onclick=async()=>{
+  const u=gasUrl();if(!okUrl(u)){$('gpAiS').textContent='먼저 작업 기록 메뉴에서 구글 시트 연결 주소를 넣어 주세요. AI 읽기는 내 Apps Script를 거쳐 실행됩니다.';return}
+  if(!gpImg)return;$('gpRead').disabled=true;$('gpAiS').textContent='Gemini가 도면을 읽는 중… (10~30초)';
+  try{const res=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'vision',mime:'image/jpeg',img:gpImg.split(',')[1]})});
+    const j=await res.json();if(!j.ok)throw new Error(j.error||'알 수 없는 오류');gpAi=j.data;showAi();}
+  catch(err){$('gpAiS').textContent='AI 읽기 실패: '+err.message+' (Apps Script를 새 버전으로 배포했는지, GEMINI_API_KEY를 넣었는지 확인하세요)';}
+  finally{$('gpRead').disabled=false;}
+};
+function showAi(){
+  const d=gpAi||{},steps=(d.steps||[]).map(x=>({d:num(x.diameter),z:num(x.z_end)})).filter(x=>x.d>0&&x.z>0);
+  if(!steps.length){$('gpAiS').textContent='AI가 단 치수를 찾지 못했습니다. 더 밝고 정면에서 다시 찍어 보세요.';$('gpAiRes').innerHTML=d.notes?`<p class="hint">${esc(d.notes)}</p>`:'';return}
+  $('gpAiS').textContent=`AI가 ${steps.length}개 단을 읽었어요. 도면과 비교한 뒤 '표에 넣기'를 누르세요.`;
+  $('gpAiRes').innerHTML=`<div class="scroll" style="margin-top:8px"><table class="tbl"><thead><tr><th>단</th><th>지름 Ø</th><th>끝 위치 Z</th></tr></thead><tbody>${steps.map((x,i)=>`<tr><td>${i+1}</td><td>${fx(x.d,2)}</td><td>${fx(x.z,2)}</td></tr>`).join('')}</tbody></table></div>
+   <p class="hint">소재 지름 ${d.stock_diameter?esc(d.stock_diameter)+'mm':'(못 읽음)'} · 모따기 C${esc(d.chamfer_C??0)} · 확신도 ${esc(d.confidence??'-')}${d.notes?'<br>AI 메모: '+esc(d.notes):''}</p>
+   <p class="btns"><button class="btn sm" id="gpApply" type="button">표에 넣기</button></p>`;
+  $('gpApply').onclick=()=>{st.gpRows=steps.map(x=>({d:x.d,z:x.z}));if(num(d.stock_diameter)>0)st.gpStock=num(d.stock_diameter);if(d.chamfer_C!=null)st.gpC=num(d.chamfer_C);refresh();gpRowsUI();gpcalc();save();$('gpAiS').textContent='표에 넣었어요. 아래 형상 그림과 프로그램을 확인하세요.';};
+}
+
+/* ---------- 식단 ---------- */
+let meals=null,mealWeek=false;
+const DEMO_MEAL=(()=>{const o=[];const L=['김치찌개 · 제육볶음 · 계란말이','된장찌개 · 고등어구이 · 잡채','돈까스 · 우동 · 단무지','비빔밥 · 미역국 · 군만두','카레라이스 · 유부장국 · 샐러드','짜장밥 · 짬뽕국 · 탕수육','소고기무국 · 닭갈비 · 콩나물'],D=['순두부찌개 · 불고기','부대찌개 · 계란찜','삼계탕 · 깍두기','쌀국수 · 춘권','오므라이스 · 수프','육개장 · 김구이','콩국수 · 주먹밥'];
+ for(let i=0;i<7;i++){const t=new Date();t.setDate(t.getDate()+i);o.push({dt:`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,lunch:L[i],dinner:D[i]});}return o;})();
+async function loadMeal(force){const u=gasUrl();if(!okUrl(u)){meals=null;return}if(meals&&!force)return;
+  try{const j=await fetch(u+'?action=menu',{cache:'no-store'}).then(r=>r.json());meals=j.ok?j.rows:null;}catch(e){meals=null}}
+async function mealUI(force){
+  if(!demo)await loadMeal(force);
+  const list=demo?DEMO_MEAL:meals,t=today(),W='일월화수목금토',dl=s=>{const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})`};
+  if(!list){$('meal').innerHTML=`<p class="hint" style="margin:0">구글 시트를 연결하면 '식단' 탭에 적은 점심·저녁 메뉴가 모든 작업자에게 보입니다. (시트 코드 새 버전 배포 필요)</p>`;$('mealWeek').hidden=true;return}
+  $('mealWeek').hidden=false;
+  const rows=mealWeek?list.filter(r=>r.dt>=t).slice(0,7):list.filter(r=>r.dt===t);
+  $('meal').innerHTML=rows.length?rows.map(r=>`<div class="mealday${r.dt===t?' now':''}">${mealWeek?`<div class="d">${dl(r.dt)}${r.dt===t?' 오늘':''}</div>`:''}<div class="meal"><b>점심</b><span>${esc(r.lunch||'-')}</span><b>저녁</b><span>${esc(r.dinner||'-')}</span></div></div>`).join(''):`<p class="hint" style="margin:0">${mealWeek?'이번 주':'오늘'} 식단이 아직 시트에 없습니다. 구글 시트 '식단' 탭에 날짜·점심·저녁을 적어 주세요.</p>`;
+  $('mealWeek').textContent=mealWeek?'오늘만 보기':'이번 주 보기';
+}
+$('mealWeek').onclick=()=>{mealWeek=!mealWeek;mealUI();};
+function chips(){const d=new Date(),W='일월화수목금토';$('clock').textContent=`${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]}) ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  $('me').textContent=st.who?`작업자 ${st.who}`:'';
+  const ok=okUrl(gasUrl()),n=(st.outbox||[]).length;$('sync').classList.toggle('warn',n>0);
+  $('sync').innerHTML=n?`<span class="dot" style="background:#ff7a3d"></span>미전송 ${n}건`:`<span class="dot" style="background:${ok?'#3ccf87':'#9aa2b1'}"></span>${ok?'시트 연결':'로컬 저장'}`;}
+setInterval(chips,30000);document.addEventListener('input',chips);
+sync();hcalc();pcalc();tcalc();thcalc();tolcalc();if(!Array.isArray(st.gpRows))st.gpRows=[];if(!Array.isArray(st.tools))st.tools=[];if(!Array.isArray(st.toolHist))st.toolHist=[];
+seg('cwKind',[{k:'od',n:'외경'},{k:'id',n:'내경'}],'cwKind',cwcalc);
+gpRowsUI();cwcalc();gpcalc();codes();alm();cycalc();tlUI();
+tollog();route();lgJ();chips();obUI();setTimeout(()=>retry(),1500);
 }
 </script>
 </body>

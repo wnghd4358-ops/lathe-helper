@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TURNLOG · 선반 생산·품질 관리</title>
-<meta name="claude:search" content="TURNLOG는 범용 선반 현장을 위한 생산·품질 관리 웹앱입니다. 생산 대시보드에서 오늘 생산량, 작업자별 실적, 불량률과 불량 유형·부위, 작업장 온습도를 보고, 가공조건·핸들 회전·절삭 횟수·테이퍼·나사 계산과 공차 판정, 점검표, 작업 기록(구글 시트 연동)을 씁니다. 짙은 남색 상단 바와 흰 카드의 업무용 MES 스타일입니다.">
+<title>핸들메이트 · 선반 생산·품질 관리</title>
+<meta name="claude:search" content="핸들메이트(HANDLEMATE, 옛 이름 TURNLOG)는 범용 선반 현장을 위한 생산·품질 관리 웹앱입니다. 생산 대시보드에서 오늘 생산량, 작업자별 실적, 불량률과 불량 유형·부위, 작업장 온습도를 보고, 가공조건·핸들 회전·절삭 횟수·테이퍼·나사 계산과 공차 판정, 점검표, 작업 기록(구글 시트 연동)을 씁니다. 차콜 상단 바와 진홍색 포인트, 각진 카드의 산업용 MES 스타일입니다(Stitch 디자인 시스템).">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap">
 <style>
-/* Canva 3차 시안(승인본)을 코드로 옮김
+/* 앱 이름: 핸들메이트 (12/14, 옛 이름 TURNLOG — 학생 본인 아이디어인 '핸들 회전 계산'을 이름에 담음)
+   2판 디자인: Google Stitch 'TURNLOG Design System v1'(Precision Industrial)을 맨 아래 STITCH THEME 블록으로 입힘
+   1판 디자인: Canva 3차 시안(승인본)을 코드로 옮김
    LAYOUT 상단 파란 바 + 왼쪽 사이드바(계산 / 확인·기록) + 본문은 왼쪽 입력, 오른쪽 결과
    COLOUR 연회색 바탕 #f2f3f5, 흰 카드, 파랑 #2547f4, 결과 카드 남색 + 주황 큰 숫자
    MOBILE 사이드바 대신 하단 탭바(가로 스크롤) */
-:root{color-scheme:light dark;--bg:light-dark(#f2f3f5,#0b0d12);--card:light-dark(#ffffff,#151922);--ink:light-dark(#111318,#eceef3);--mute:light-dark(#646b78,#9aa2b1);--line:light-dark(#e3e6eb,#262c38);--blue:light-dark(#2547f4,#6f8bff);--blue2:light-dark(#eaeeff,#1b2350);--red:light-dark(#ff5b1f,#ff8a5c);--panel:light-dark(#f7f8fa,#10141c);--navy:light-dark(#141c38,#0f1530);--hot:#ff7a3d;--ok:light-dark(#0f9d58,#3ccf87);--bad:light-dark(#e5372b,#ff6b5e);--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f5,#0b0d12);--card:light-dark(#ffffff,#151922);--ink:light-dark(#111318,#eceef3);--mute:light-dark(#646b78,#9aa2b1);--line:light-dark(#e3e6eb,#262c38);--blue:light-dark(#2547f4,#6f8bff);--blue2:light-dark(#eaeeff,#1b2350);--red:light-dark(#ff5b1f,#ff8a5c);--panel:light-dark(#f7f8fa,#10141c);--navy:light-dark(#141c38,#0f1530);--hot:#ef4444;--ok:light-dark(#0f9d58,#3ccf87);--bad:light-dark(#e5372b,#ff6b5e);--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -143,10 +147,10 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 .mbar,.mclose{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:14px;background:#141c38;color:#fff;padding:10px 12px 10px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;font-weight:600;max-width:calc(100vw - 24px)}
 .toast[hidden]{display:none}
-.toast button{font:inherit;font-weight:700;background:#ff7a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.toast button{font:inherit;font-weight:700;background:#ef4444;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
 .tag.wait{background:#fff1e8;color:#c2410c}.tag.ex{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
-#retry{background:#ff7a3d}
+#retry{background:#ef4444}
 @media(max-width:760px){
  .app{grid-template-columns:minmax(0,1fr)}
  .tsub,#clock,#sync{display:none}
@@ -169,16 +173,137 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
  main{padding-bottom:100px}
  .checks,.row3{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ===== STITCH 2차: 대시보드 게이지 · 정밀 다이얼 · 캘린더 명단 · 빈 화면 · 야간 모드 · A4 보고서 ===== */
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gchip{font-family:var(--mono,monospace);font-size:12px;background:#27272A;color:#F4F4F5;padding:3px 8px;border-radius:2px;white-space:nowrap}
+.gbar{height:10px;background:#0E0E0D;border-radius:2px;overflow:hidden;margin:6px 0 14px}.gbar i{display:block;height:100%;background:#B91C1C;transition:width .3s}
+.kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-top:1px solid #27272A;padding-top:10px}
+.kpi4 div{display:flex;flex-direction:column}.kpi4 small{font-size:12px;color:rgba(255,255,255,.7)}.kpi4 b{font-family:var(--mono,monospace);font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+#hmTiles .spark{display:block;width:100%;height:26px;margin-top:4px;color:var(--blue)}
+#hmTiles .warnv b{color:var(--blue)}
+.dial{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dial svg{width:min(100%,300px);height:auto}
+.turns{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:13px;color:rgba(255,255,255,.85)}
+.turns i{width:14px;height:14px;border-radius:50%;background:#B91C1C;border:2px solid #FFB4AB;display:inline-block}
+.turns b{font-family:var(--mono,monospace);color:#FFB4AB}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:6px;width:100%}
+.steps3 div{background:#27272A;border-radius:2px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.steps3 small{font-size:11px;color:rgba(255,255,255,.7)}.steps3 b{font-family:var(--mono,monospace);font-size:13px;color:#fff;font-weight:500}
+.steps3 div:last-child{background:#93000B}
+.cal button.c{font:inherit;text-align:left;border:1px solid transparent;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.cal button.c:hover{border-color:var(--line)}.cal button.c.sel{border-color:var(--blue);background:var(--blue2)}
+.cal .cnt{width:24px;height:24px;border-radius:50%;background:light-dark(#18181B,#E4E2DF);color:light-dark(#fff,#131412);font-family:var(--mono,monospace);font-size:12px;display:grid;place-items:center}
+.cal .cnt.many{background:#B91C1C}
+.roster{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.roster h4{margin:0 0 8px;font-size:14px}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:2px;margin-top:6px;font-size:14px}
+.rrow .k{font-size:12px;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:2px;margin-left:6px}
+.emp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px 12px;background:var(--panel);border:1px dashed var(--line);border-radius:2px}
+.emp .ei{width:44px;height:44px;border-radius:2px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.emp .ei svg{width:22px;height:22px;stroke:var(--mute);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.emp.ok .ei{background:#DCFCE7;border-color:#15803D}.emp.ok .ei svg{stroke:#15803D}
+.emp p{margin:0;font-size:14px;color:var(--mute)}
+.emp .btn{text-decoration:none;display:inline-flex;align-items:center}
+.thm{font:inherit;cursor:pointer;border:0;color:#F4F4F5}
+#rpt{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);overflow:auto;padding:24px 12px}
+#rpt[hidden]{display:none}
+.rbar{max-width:794px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
+.sheet{max-width:794px;margin:0 auto;background:#fff;color:#1B1C1A;border:1px solid #1B1C1A;padding:28px;font-size:13px;color-scheme:light}
+.sheet h1{font-size:24px;margin:2px 0 4px}.sheet .mono{font-family:var(--mono,monospace);font-size:12px;color:#5F5E61}
+.sheet .hd{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #1B1C1A;padding-bottom:14px;margin-bottom:16px}
+.sheet table{border-collapse:collapse;width:100%}.sheet th,.sheet td{border:1px solid #1B1C1A;padding:6px 8px;text-align:left}
+.sheet th{background:#EFEEEB;font-size:12px}.sheet td.n{text-align:right;font-family:var(--mono,monospace)}
+.sheet .sign{width:auto}.sheet .sign th,.sheet .sign td{text-align:center;width:72px}.sheet .sign td{height:52px}
+.sheet h2{font-size:15px;margin:18px 0 6px}
+.sheet .sum{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #1B1C1A}
+.sheet .sum div{padding:10px;border-right:1px solid #1B1C1A}.sheet .sum div:last-child{border-right:0}
+.sheet .sum small{display:block;color:#5F5E61;font-size:11px}.sheet .sum b{font-family:var(--num,sans-serif);font-size:26px}
+.sheet .memo{border:1px solid #1B1C1A;min-height:90px;padding:8px 10px;outline:none}
+.sheet .ft{display:flex;justify-content:space-between;border-top:1px solid #1B1C1A;margin-top:18px;padding-top:8px}
+@media print{@page{size:A4 portrait;margin:12mm}
+ body *{visibility:hidden}#rpt,#rpt .sheet,#rpt .sheet *{visibility:visible}
+ #rpt{position:absolute;inset:0;background:none;padding:0;overflow:visible}.rbar{display:none}.sheet{border:0;padding:0;max-width:none}}
+/* ===== STITCH THEME (Google Stitch 'TURNLOG Design System v1' 적용) =====
+   색: Charcoal Rail #18181B · Crimson Oxide #93000B/#B91C1C · Warm Ivory #FBF9F6 · 합격 #15803D · 주의 #B45309
+   글꼴: 숫자 Barlow Condensed, 본문 Noto Sans KR, 수치 입력 Roboto Mono
+   모양: 모서리 2~6px(각진 게이지 느낌), 그림자 대신 테두리, 터치 영역 48px 이상 */
+:root{--bg:light-dark(#FBF9F6,#131412);--card:light-dark(#FFFFFF,#1B1C1A);--ink:light-dark(#1B1C1A,#E4E2DF);--mute:light-dark(#5F5E61,#C8C6C9);--line:light-dark(#D6D3D1,#474745);
+ --blue:light-dark(#93000B,#FFB4AB);--blue2:light-dark(#FFDAD6,#3a1d1b);--red:light-dark(#B45309,#FBBF24);--panel:light-dark(#F5F3F0,#1F201E);--navy:#18181B;--hot:#FFB4AB;
+ --ok:light-dark(#15803D,#4ADE80);--bad:light-dark(#BA1A1A,#FFB4AB);--shadow:none;--rail:#18181B;--rail2:#27272A;--crim:#B91C1C;
+ --num:"Barlow Condensed","Pretendard Variable",sans-serif;--mono:"Roboto Mono",ui-monospace,monospace}
+body{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+.top{background:var(--rail);border-bottom:2px solid var(--crim)}
+.tb b,.brand b{font-family:"Noto Sans KR",var(--num);font-size:19px;font-weight:800;letter-spacing:-.02em}
+.logo,.logo.sm{background:var(--crim);border-radius:4px}
+.chip{border-radius:4px;background:var(--rail2)}
+aside{background:var(--panel)}
+.menu a{border-radius:4px;font-size:14px}
+.menu a[aria-current=page]{background:var(--blue);box-shadow:none;color:light-dark(#fff,#690005)}
+.grp{text-transform:none;letter-spacing:.02em}
+.note{border-radius:4px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--crim)}
+.crumb b{color:var(--blue)}
+h2{font-weight:700;letter-spacing:-.02em}
+.panel,.card{border-radius:4px;box-shadow:none}
+.res div{border-radius:4px;box-shadow:none}
+.res b{font-family:var(--num);font-size:26px;font-weight:700;letter-spacing:0}
+.dark{background:light-dark(var(--rail),#1F201E);border:1px solid light-dark(transparent,#474745);border-radius:4px;border-top:3px solid var(--crim);box-shadow:none}
+.dark::after{display:none}
+.dark .v{font-family:var(--num);color:#fff;font-weight:700;letter-spacing:0}
+.dark .v small{font-family:"Noto Sans KR",sans-serif;opacity:.8}
+.dark .calcline b{color:var(--hot)}
+.seg button{border-radius:4px;min-height:48px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#690005)}
+.btn{border-radius:4px;min-height:48px;color:light-dark(#fff,#690005)}
+.btn.ghost{border-radius:4px;color:var(--ink)}
+.btn.sm{min-height:40px}
+select,input[type=number],input[type=text],input[type=date],textarea{border-radius:2px}
+input[type=number],input[type=date],.unit input{font-family:var(--mono);font-size:15px}
+.unit span{font-family:var(--mono);font-size:12px}
+.tbl{font-size:14px}.tbl td{font-variant-numeric:tabular-nums}
+.tbl button{border-radius:2px}
+.scroll,.fbox,pre,.photo{border-radius:4px}
+.head span{border-radius:4px;font-size:12px;font-weight:700}
+.tip{border-radius:4px;border-left:3px solid var(--red)}
+.tip::before{border-radius:2px}
+.badge{font-family:var(--num);border-radius:4px;letter-spacing:.02em}
+.trk{border-radius:2px}.trk .g{background:var(--ok)}.trk .b{background:var(--bad)}
+.meter{border-radius:2px}.meter i{border-radius:0}
+.ck label{border-radius:4px}
+.ck label:has(input:checked){background:light-dark(#DCFCE7,#14321f);border-color:var(--ok)}
+.ck input{accent-color:var(--ok)}
+.tag{border-radius:2px;padding:1px 6px}
+.tag.wait{background:#FEF3C7;color:#78350F;border:1px solid #B45309}
+.tag.okb{background:#DCFCE7;color:#14532D;border:1px solid #15803D}
+.tag.nob{background:#FFDAD6;color:#93000A;border:1px solid #93000B}
+#retry{background:var(--crim)}
+.toast{background:var(--rail);border:1px solid #3f3f46;border-left:3px solid var(--crim);border-radius:4px}
+.toast button{background:var(--crim);border-radius:2px}
+.cal .c{border-radius:2px}.cal .c.now{outline-color:var(--crim)}
+.cal i{border-radius:2px;background:var(--blue2);color:var(--blue)}
+.calnav button{border-radius:2px}
+.lvtoday{border-radius:2px;background:var(--panel);border-left:3px solid var(--crim)}
+.mealday.now .d{color:var(--blue)}
+#hmToday{font-family:var(--num)}
+footer{font-size:12px}
+@media(max-width:760px){
+ .mbar{background:var(--rail);border-top:1px solid var(--rail2);padding:0 0 env(safe-area-inset-bottom)}
+ .mbar a,.mbar button{color:#D4D4D8;border-radius:0;min-height:64px}
+ .mbar [aria-current=page],.mbar .on{color:#fff;background:var(--crim)}
+ body.mopen .menu a{border-radius:4px}
+ .mclose{border-radius:4px}
+ .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
-<div class="top"><span class="tb"><span class="logo sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><path d="M7 8.5h10M12 8.5V17"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ff7a3d"/></svg></span><b>TURNLOG</b><small class="tsub">선반 생산·품질 관리</small></span><span class="tr"><span id="sync" class="chip"></span><span id="clock" class="chip"></span><span id="me" class="chip me"></span></span></div>
+<div class="top"><span class="tb"><span class="logo sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.6v6.2M4.7 16.2l5.4-3.1M19.3 16.2l-5.4-3.1"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ef4444"/></svg></span><b>핸들메이트</b><small class="tsub">선반 생산·품질 관리</small></span><span class="tr"><span id="sync" class="chip"></span><button type="button" id="theme" class="chip thm" title="주간/야간 화면 바꾸기"></button><span id="clock" class="chip"></span><span id="me" class="chip me"></span></span></div>
 <div class="app">
 <aside id="side" aria-label="전체 메뉴">
   <button class="mclose" id="mclose" type="button">닫기 ✕</button>
-  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><path d="M7 8.5h10M12 8.5V17"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ff7a3d"/></svg></span><span><b style="display:block;letter-spacing:.06em">TURNLOG</b><small style="font-weight:500;color:var(--mute);font-size:12px">Lathe Production &amp; Quality</small></span></div>
+  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.6v6.2M4.7 16.2l5.4-3.1M19.3 16.2l-5.4-3.1"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ef4444"/></svg></span><span><b style="display:block">핸들메이트</b><small style="font-weight:500;color:var(--mute);font-size:12px;font-family:var(--mono,monospace);letter-spacing:.06em">HANDLEMATE · LATHE</small></span></div>
   <nav class="menu" id="menu" aria-label="기능 메뉴"></nav>
-  <div class="note"><b>안전 수칙</b>계산값을 확인하고, 작업 전 점검을 마친 뒤 스위치를 켜세요.</div><div class="ver">TURNLOG v1.0 · 교육용</div>
+  <div class="note"><b>안전 수칙</b>계산값을 확인하고, 작업 전 점검을 마친 뒤 스위치를 켜세요.</div><div class="ver">핸들메이트 v1.0 · 교육용</div>
 </aside>
 <nav class="mbar" id="mbar" aria-label="자주 쓰는 메뉴"></nav>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -188,14 +313,14 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 <section class="view" id="v-home">
   <div class="crumb">현황 / <b>생산 대시보드</b></div>
   <h2>오늘의 생산 현황</h2><p class="sub" id="hmSrc">작업 기록이 모이면 생산량, 작업자별 실적, 불량률과 불량 원인을 한눈에 보여 줍니다.</p>
-  <div class="btns" style="margin:-8px 0 18px;align-items:center"><div class="seg" id="per"></div><button class="btn ghost sm" id="reload" type="button">새로 고침</button><button class="btn ghost sm" id="demo" type="button" aria-pressed="false">예시 데이터로 보기</button></div>
+  <div class="btns" style="margin:-8px 0 18px;align-items:center"><div class="seg" id="per"></div><button class="btn ghost sm" id="reload" type="button">새로 고침</button><button class="btn ghost sm" id="demo" type="button" aria-pressed="false">예시 데이터로 보기</button><button class="btn sm" id="rptOpen" type="button">일일 보고서 (A4)</button></div>
   <div class="two">
     <div>
-      <div class="dark"><div class="k">오늘 생산량</div><div class="v" id="hmToday"></div><div class="s" id="hmTodaySub"></div><hr><div class="calcline" id="hmTip"></div></div>
+      <div class="dark"><div class="k gtop"><span>오늘 생산량</span><span class="gchip" id="hmGoal"></span></div><div class="v" id="hmToday"></div><div class="gbar" id="hmGBarW"><i id="hmGBar"></i></div><div class="kpi4" id="hmKpi"></div><hr><div class="calcline" id="hmTip"></div></div>
       <div class="res" id="hmTiles" style="margin-top:12px"></div>
-      <div class="card"><div class="head"><h3>작업자별 생산량</h3><span id="perLab1"></span></div><div id="hmWho"></div><p class="hint">파란색은 합격, 주황색은 불량입니다.</p></div>
+      <div class="card"><div class="head"><h3>작업자별 생산량</h3><span id="perLab1"></span></div><div id="hmWho"></div><p class="hint">초록은 합격, 빨강은 불량입니다.</p></div>
       <div class="card"><div class="head" style="flex-wrap:wrap"><h3 id="calTitle">휴가 캘린더</h3><span class="calnav"><button type="button" id="calPrev" aria-label="이전 달">◀</button><button type="button" id="calNow">이번 달</button><button type="button" id="calNext" aria-label="다음 달">▶</button></span></div>
-        <p class="lvtoday" id="lvToday"></p><div class="cal" id="cal"></div><p class="hint" id="calHint">인사과가 승인한 휴가만 표시됩니다.</p></div>
+        <p class="lvtoday" id="lvToday"></p><div class="cal" id="cal"></div><div class="roster" id="calRoster" aria-live="polite"></div><p class="hint" id="calHint">인사과가 승인한 휴가만 표시됩니다.</p></div>
     </div>
     <div>
             <div class="card" style="margin-top:0;padding:16px 18px"><div class="head"><h3 style="margin:0 0 8px;font-size:16px">오늘의 식단</h3><button class="btn ghost sm" id="mealWeek" type="button" style="min-height:30px;padding:2px 10px;font-size:12px">이번 주 보기</button></div>
@@ -287,9 +412,10 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
         <div class="v" id="hV"></div>
         <div class="s" id="hSub"></div>
         <hr>
-        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-          <svg id="wheel" viewBox="0 0 200 200" width="170" height="170" role="img" aria-label="핸들 다이얼 그림"></svg>
-          <div class="calcline" id="hCalc" style="flex:1;min-width:12em"></div>
+        <div class="dial">
+          <svg id="wheel" viewBox="0 0 340 340" role="img" aria-label="핸들 다이얼 정밀 눈금 그림"></svg>
+          <div class="turns" id="hTurns"></div>
+          <div class="steps3" id="hCalc"></div>
         </div>
       </div>
       <div class="card">
@@ -410,8 +536,8 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 
 <!-- CNC 2 G71 프로그램 -->
 <section class="view" id="v-cprog">
-  <div class="crumb">CNC 선반 / <b>G71 프로그램 만들기</b></div>
-  <h2>G71 / G70 외경 가공 프로그램</h2><p class="sub">도면의 단 지름과 길이를 표에 넣으면 황삭(G71)과 정삭(G70) NC 프로그램을 써 줍니다. FANUC 방식 기준입니다.</p>
+  <div class="crumb">CNC 선반 / <b>프로그램 생성</b></div>
+  <h2>프로그램 생성 <small style="font-size:.55em;color:var(--mute);font-weight:600">G71 황삭 · G70 정삭 사이클</small></h2><p class="sub">도면의 단 지름과 길이를 표에 넣으면 황삭(G71)과 정삭(G70) NC 프로그램을 써 줍니다. FANUC 방식 기준입니다.</p>
   <div class="two">
     <div>
       <div class="panel" id="aiPanel">
@@ -645,7 +771,9 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
   </div>
 </section>
 
-<footer><b>TURNLOG</b> v1.0 · 한국폴리텍대학 울산캠퍼스 기계시스템과 AI활용 과제 (교육용)<br>절삭속도·이송 추천값과 나사 깊이는 일반적인 교재 참고값입니다. 실제 작업은 공구 제조사 카탈로그, 기계에 붙은 표, 담당 교수님 지도에 따르세요.</footer>
+<div id="rpt" hidden role="dialog" aria-label="일일 생산·품질 보고서"><div class="rbar"><button class="btn sm" id="rptPrint" type="button">인쇄 / PDF 저장</button><button class="btn ghost sm" id="rptClose" type="button">닫기</button></div><div class="sheet" id="rptSheet"></div></div>
+
+<footer><b>핸들메이트</b> (HANDLEMATE) v1.0 · 한국폴리텍대학 울산캠퍼스 기계시스템과 AI활용 과제 (교육용)<br>절삭속도·이송 추천값과 나사 깊이는 일반적인 교재 참고값입니다. 실제 작업은 공구 제조사 카탈로그, 기계에 붙은 표, 담당 교수님 지도에 따르세요.</footer>
 </main>
 </div>
 
@@ -658,7 +786,7 @@ const fx=(n,k=2)=>(Math.round(n*10**k)/10**k).toFixed(k);
 
 /* ---------- 메뉴 ---------- */
 const IC={leave:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',cwear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',cprog:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',ccode:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',ccycle:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',ctool:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M13 7l4 4"/>',home:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rpm:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 3v2"/>',handle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M5 16l5-3M19 16l-5-3"/>',pass:'<path d="M3 7h18M5 12h14M8 17h8"/>',taper:'<path d="M3 8h6l12 3v2L9 16H3z"/>',thread:'<path d="M6 4v16M18 4v16M6 6l12 3M6 10l12 3M6 14l12 3"/>',tol:'<path d="M4 12h16M7 8v8M17 8v8"/><circle cx="12" cy="12" r="1.5"/>',check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',log:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'};
-const MENU=[['현황',[['home','생산 대시보드']]],['범용 선반',[['rpm','가공조건 (rpm)'],['handle','핸들 회전'],['pass','절삭 횟수'],['taper','테이퍼'],['thread','나사 절삭']]],['CNC 선반',[['cwear','마모 보정'],['cprog','G71 프로그램'],['ccode','G·M 코드'],['ccycle','사이클 타임'],['ctool','공구 수명']]],['확인 · 기록',[['tol','공차 확인'],['check','점검표'],['log','작업 기록']]],['인사',[['leave','휴가 신청']]]];
+const MENU=[['현황',[['home','생산 대시보드']]],['범용 선반',[['rpm','가공조건 (rpm)'],['handle','핸들 회전'],['pass','절삭 횟수'],['taper','테이퍼'],['thread','나사 절삭']]],['CNC 선반',[['cwear','마모 보정'],['cprog','프로그램 생성'],['ccode','G·M 코드'],['ccycle','사이클 타임'],['ctool','공구 수명']]],['확인 · 기록',[['tol','공차 확인'],['check','점검표'],['log','작업 기록']]],['인사',[['leave','휴가 신청']]]];
 $('menu').innerHTML=MENU.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,n])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${n}</span></a>`).join('')).join('');
 const VIEWS=MENU.flatMap(g=>g[1].map(i=>i[0]));
 const FAV=[['home','대시보드'],['log','작업 기록'],['handle','핸들'],['cwear','마모 보정']];
@@ -780,19 +908,25 @@ function hcalc(){
   $('hK').textContent=title;
   $('hV').innerHTML=`${t.n}<small>바퀴</small> + ${fx(t.rem)}<small>mm</small>`;
   $('hSub').innerHTML=`나머지는 다이얼 눈금 <b style="color:#fff">${fx(t.divs,1)}칸</b> (1칸 = ${div}mm)${Math.abs(t.divs-Math.round(t.divs))>0.05?' · 칸 사이 값이라 눈대중으로 맞추세요':''}`;
-  $('hCalc').innerHTML=`<div>계산 과정</div><div style="font-size:18px;margin-top:4px">${fx(A)} ÷ ${per} = <b>${t.n}바퀴</b></div><div>나머지 ${fx(A)} − ${t.n}×${per} = <b>${fx(t.rem)}mm</b></div><div>${fx(t.rem)} ÷ ${div} = <b>눈금 ${fx(t.divs,1)}칸</b></div>`;
+  $('hCalc').innerHTML=`<div><small>1단계 회전</small><b>${fx(A)} ÷ ${per} = ${t.n}바퀴</b></div><div><small>2단계 나머지</small><b>${fx(A)} − ${t.n}×${per} = ${fx(t.rem)}mm</b></div><div><small>3단계 눈금</small><b>${fx(t.rem)} ÷ ${div} = ${fx(t.divs,1)}칸</b></div>`;
   wheel(t);hsteps();
 }
-function wheel(t){
-  const cx=100,cy=100,r=78,fr=Math.min(t.rem/Math.max(num(st.hax==='z'?st.hz:st.hx,1),0.001),1);
-  const ticks=[];const nT=20;for(let i=0;i<nT;i++){const a=i/nT*2*Math.PI-Math.PI/2;const r2=i%5?r-6:r-12;ticks.push(`<line x1="${cx+r*Math.cos(a)}" y1="${cy+r*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy+r2*Math.sin(a)}" stroke="rgba(255,255,255,.6)" stroke-width="${i%5?1:2}"/>`);}
-  const a1=fr*2*Math.PI-Math.PI/2,large=fr>.5?1:0;
-  const arc=fr>0.0005?`<path d="M${cx} ${cy-r-8}A${r+8} ${r+8} 0 ${large} 1 ${cx+(r+8)*Math.cos(a1)} ${cy+(r+8)*Math.sin(a1)}" fill="none" stroke="#ff7a3d" stroke-width="6" stroke-linecap="round"/>`:'';
-  $('wheel').innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="3"/>${ticks.join('')}
-  <g stroke="rgba(255,255,255,.55)" stroke-width="8" stroke-linecap="round"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+16}"/><line x1="${cx}" y1="${cy}" x2="${cx+(r-16)*0.866}" y2="${cy+(r-16)*0.5}"/><line x1="${cx}" y1="${cy}" x2="${cx-(r-16)*0.866}" y2="${cy+(r-16)*0.5}"/></g>
-  <circle cx="${cx}" cy="${cy}" r="16" fill="#2b3558" stroke="rgba(255,255,255,.6)" stroke-width="2"/>${arc}
-  <circle cx="${cx+(r+8)*Math.cos(a1)}" cy="${cy+(r+8)*Math.sin(a1)}" r="6" fill="#ff7a3d"/>
-  <text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">${t.n}회</text>`;
+function wheel(t){ // Stitch 2차 '100칸 정밀 게이지' 디자인: 1바퀴 눈금 수만큼 원을 나누고 멈출 위치까지 진홍색 호
+  const per=Math.max(num(st.hax==='z'?st.hz:st.hx,1),0.001),div=Math.max(num(st.hax==='z'?st.hzd:st.hxd,0.1),0.0001);
+  const total=Math.max(1,Math.round(per/div)),step=Math.max(1,Math.ceil(total/100)),cx=170,cy=170,P=v=>v/total*2*Math.PI-Math.PI/2;
+  const k=Math.min(t.divs,total),fr=k/total,a1=P(k),L=[];
+  for(let i=0;i<total;i+=step){const a=P(i),maj=(i/step)%10===0,on=i<=k+1e-9&&k>0,r1=maj?128:138;
+    L.push(`<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+148*Math.cos(a)).toFixed(1)}" y2="${(cy+148*Math.sin(a)).toFixed(1)}" stroke="${on?'#FFB4AB':maj?'#E4E2DF':'#8F6F6C'}" stroke-width="${maj?2.5:1}"/>`);}
+  for(let j=0;j<10;j++){const v=Math.round(total*j/10),a=P(v);L.push(`<text x="${(cx+110*Math.cos(a)).toFixed(1)}" y="${(cy+110*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" fill="${v<=k&&k>0?'#FFB4AB':'#C8C6C9'}" font-family="Roboto Mono,monospace" font-size="11" font-weight="600">${v}</text>`);}
+  const arc=fr>0.0005?(fr>=0.9999?`<circle cx="${cx}" cy="${cy}" r="136" fill="none" stroke="#B91C1C" stroke-width="10"/>`:`<path d="M${cx} ${cy-136}A136 136 0 ${fr>.5?1:0} 1 ${(cx+136*Math.cos(a1)).toFixed(1)} ${(cy+136*Math.sin(a1)).toFixed(1)}" fill="none" stroke="#B91C1C" stroke-width="10"/>`):'';
+  const deg=fr*360;
+  $('wheel').innerHTML=`<circle cx="${cx}" cy="${cy}" r="158" fill="#1F201E" stroke="#474745" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="118" fill="#131412" stroke="#474745" stroke-width="1.5"/>${arc}${L.join('')}
+  <g transform="rotate(${deg.toFixed(2)} ${cx} ${cy})"><polygon points="${cx},18 ${cx-8},40 ${cx+8},40" fill="#FFB4AB"/><line x1="${cx}" y1="40" x2="${cx}" y2="112" stroke="#B91C1C" stroke-width="4"/></g>
+  <circle cx="${cx}" cy="${cy}" r="56" fill="#18181B" stroke="#B91C1C" stroke-width="2"/>
+  <text x="${cx}" y="${cy-6}" text-anchor="middle" fill="#FAFAFA" font-family="Barlow Condensed,sans-serif" font-size="32" font-weight="700">${t.n}바퀴</text>
+  <text x="${cx}" y="${cy+22}" text-anchor="middle" fill="#FFB4AB" font-family="Roboto Mono,monospace" font-size="15" font-weight="600">+${fx(t.divs,1).replace(/\.0$/,'')}칸</text>`;
+  $('wheel').setAttribute('aria-label',`핸들 다이얼: ${t.n}바퀴 돌린 뒤 눈금 ${fx(t.divs,1)}칸에서 멈춤 (1바퀴 ${total}칸)`);
+  $('hTurns').innerHTML=t.n?`${t.n<=12?Array.from({length:t.n},()=>'<i></i>').join(''):`<i></i> × ${t.n}`} <span>먼저 ${t.n}바퀴 → 그다음 눈금 <b>${fx(t.divs,1)}칸</b> · 1바퀴 = ${total}칸</span>`:`<span>한 바퀴가 안 됩니다 → 눈금 <b>${fx(t.divs,1)}칸</b>만 · 1바퀴 = ${total}칸</span>`;
 }
 function hsteps(){
   const per=num(st.hz,1),div=num(st.hzd,0.1);
@@ -903,7 +1037,7 @@ if(!Array.isArray(st.tolLog))st.tolLog=[];
 if(!Array.isArray(st.hsteps))st.hsteps=[];
 function logs(){
   $('logN').textContent=`${st.log.length}건`;
-  $('logB').innerHTML=st.log.length?st.log.map((r,i)=>`<tr><td>${esc(r.dt)}${isSample(r)?'<span class="tag ex">예시</span>':''}${r._id&&st.outbox.some(o=>o._id===r._id)?'<span class="tag wait">미전송</span>':''}</td><td>${esc(r.who||'-')}</td><td>${esc(r.part)}</td><td>${esc(r.qty??1)}</td><td>${+r.bad>0?'<span class="bad-t">'+esc(r.bad)+'</span>':'0'}</td><td>${r.meas!=null&&r.meas!==''?esc(r.meas)+' '+(r.judge==='합격'?'<span class="ok-t">합격</span>':'<span class="bad-t">'+esc(r.judge||'')+'</span>'):'-'}</td><td>${esc(r.rpm)}</td><td><button type="button" data-i="${i}" aria-label="삭제">삭제</button></td></tr>`).join(''):'<tr><td class="e" colspan="8">아직 기록이 없습니다. 왼쪽에서 "작업 기록에 저장"을 누르세요.</td></tr>';
+  $('logB').innerHTML=st.log.length?st.log.map((r,i)=>`<tr><td>${esc(r.dt)}${isSample(r)?'<span class="tag ex">예시</span>':''}${r._id&&st.outbox.some(o=>o._id===r._id)?'<span class="tag nob">⚠ 미전송</span>':''}</td><td>${esc(r.who||'-')}</td><td>${esc(r.part)}</td><td>${esc(r.qty??1)}</td><td>${+r.bad>0?'<span class="bad-t">'+esc(r.bad)+'</span>':'0'}</td><td>${r.meas!=null&&r.meas!==''?esc(r.meas)+' '+(r.judge==='합격'?'<span class="ok-t">합격</span>':'<span class="bad-t">'+esc(r.judge||'')+'</span>'):'-'}</td><td>${esc(r.rpm)}</td><td><button type="button" data-i="${i}" aria-label="삭제">삭제</button></td></tr>`).join(''):'<tr><td class="e" colspan="8">아직 기록이 없습니다. 왼쪽에서 "작업 기록에 저장"을 누르세요.</td></tr>';
   $('whoList').innerHTML=[...new Set(st.log.map(r=>r.who).filter(Boolean))].map(w=>`<option value="${esc(w)}">`).join('');
 }
 async function cp(txt,el,ok){try{await navigator.clipboard.writeText(txt);$(el).textContent=ok;}catch(e){$(el).textContent='자동 복사가 막혀 있습니다. 글을 직접 선택해 복사해 주세요.';}}
@@ -1011,8 +1145,11 @@ async function loadSheet(force){
   catch(e){sheetRows=null;sheetErr='구글 시트에서 불러오지 못해 이 브라우저 기록으로 보여 줍니다. (시트 코드를 새 버전으로 배포했는지 확인하세요)';}
 }
 function inPer(dt){if(st.per==='all')return true;const t=today();if(st.per==='today')return dt===t;const d=new Date(t);d.setDate(d.getDate()-6);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return dt>=k&&dt<=t;}
-function bars(el,items,max,fmt){$(el).innerHTML=items.length?`<div class="bars">${items.map(it=>`<div class="bar"><span title="${esc(it.n)}">${esc(it.n)}</span><div class="trk">${it.segs.map(s=>`<i class="${s[0]}" style="width:${max?s[1]/max*100:0}%"></i>`).join('')}</div><b>${fmt(it)}</b></div>`).join('')}</div>`:'<div class="empty">아직 해당 기간의 기록이 없습니다.</div>';}
-let dashBusy=false;
+const EI={log:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',meal:'<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 0-3 3-3 6s1 4 3 4v8"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',sheet:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>'};
+function emptyBox(ic,msg,btn,href,ok,act){return `<div class="emp${ok?' ok':''}"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true">${EI[ic]||''}</svg></span><p>${msg}</p>${btn?`<a class="btn ${ok?'ghost ':''}sm" href="${href}"${act?` data-per="${act}"`:''}>${btn}</a>`:''}</div>`;}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-per]');if(!a)return;st.per=a.dataset.per;save();seg('per',PER,'per',()=>dash());dash();});
+function bars(el,items,max,fmt,emp){$(el).innerHTML=items.length?`<div class="bars">${items.map(it=>`<div class="bar"><span title="${esc(it.n)}">${esc(it.n)}</span><div class="trk">${it.segs.map(s=>`<i class="${s[0]}" style="width:${max?s[1]/max*100:0}%"></i>`).join('')}</div><b>${fmt(it)}</b></div>`).join('')}</div>`:(emp||emptyBox('chart','아직 해당 기간의 기록이 없습니다.'));}
+let dashBusy=false,lastRows=[];
 async function dash(force){
   envUI();loadWx();mealUI(force);calUI(force);
   if(dashBusy)return;dashBusy=true;
@@ -1023,21 +1160,32 @@ async function dash(force){
   const t=today(),tr=rows.filter(r=>r.dt===t),sum=(a,k)=>a.reduce((x,r)=>x+r[k],0);
   const tq=sum(tr,'qty'),tb=sum(tr,'bad');
   $('hmToday').innerHTML=`${tq.toLocaleString()}<small>개</small>`;
-  $('hmTodaySub').innerHTML=`합격 <b style="color:#fff">${tq-tb}</b> · 불량 <b style="color:#fff">${tb}</b> · 불량률 <b style="color:#fff">${tq?fx(tb/tq*100,1):'0.0'}%</b> · 작업자 ${new Set(tr.map(r=>r.who)).size}명`;
+  const G=num(st.cyG,0);$('hmGoal').textContent=G>0?`목표 ${G}개 · 달성 ${fx(Math.min(999,tq/G*100),1)}%`:'목표 미설정';$('hmGBarW').hidden=!(G>0);$('hmGBar').style.width=G>0?Math.min(100,tq/G*100)+'%':'0';
+  $('hmKpi').innerHTML=[['합격',tq-tb],['불량',tb],['불량률',(tq?fx(tb/tq*100,1):'0.0')+'%'],['작업자',new Set(tr.map(r=>r.who)).size+'명']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+  lastRows=rows;
+  if(0)$('hmTodaySub').innerHTML=`합격 <b style="color:#fff">${tq-tb}</b> · 불량 <b style="color:#fff">${tb}</b> · 불량률 <b style="color:#fff">${tq?fx(tb/tq*100,1):'0.0'}%</b> · 작업자 ${new Set(tr.map(r=>r.who)).size}명`;
   const pr=rows.filter(r=>inPer(r.dt)),pq=sum(pr,'qty'),pb=sum(pr,'bad'),pn=PER.find(x=>x.k===st.per).n;
   ['perLab1','perLab2','perLab3'].forEach(k=>$(k).textContent=pn);
   const cnt=(key)=>{const m={};pr.filter(r=>r.bad>0).forEach(r=>{const k=r[key]||'미입력';m[k]=(m[k]||0)+r.bad});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
   const types=cnt('dtype'),poss=cnt('dpos');
   $('hmTip').innerHTML=types.length?`${pn} 가장 많은 불량: <b>${esc(types[0][0])} ${types[0][1]}개</b><br><span style="color:rgba(255,255,255,.85)">${esc(DT_TIP[types[0][0]]||'')}</span>`:`${pn} 불량 기록이 없습니다. 지금처럼만!`;
-  $('hmTiles').innerHTML=[[`${pn} 생산량`,`${pq.toLocaleString()}개`],[`${pn} 불량률`,`${pq?fx(pb/pq*100,1):'0.0'}%`],[num(st.cyG,0)>0&&st.per==='today'?'오늘 목표 달성':'기록 건수',num(st.cyG,0)>0&&st.per==='today'?`${fx(Math.min(999,pq/num(st.cyG)*100),0)}% (${pq}/${num(st.cyG)})`:`${pr.length}건`]].map(c=>`<div><small>${c[0]}</small><b>${c[1]}</b></div>`).join('');
+  { // 겹치지 않는 지표 3개: 주간 불량률(추세), 오늘 휴가, 미전송 기록
+    const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=ymd(d),rr=rows.filter(r=>r.dt===k),q=sum(rr,'qty'),b=sum(rr,'bad');return {q,b,rt:q?b/q*100:null}});
+    const wq=days.reduce((a,d)=>a+d.q,0),wb=days.reduce((a,d)=>a+d.b,0),mx=Math.max(5,...days.map(d=>d.rt||0));
+    const pts=days.map((d,i)=>d.rt==null?null:`${(i*100/6).toFixed(1)},${(24-d.rt/mx*20).toFixed(1)}`).filter(Boolean).join(' ');
+    const ob=(st.outbox||[]).length;
+    $('hmTiles').innerHTML=`<div><small>주간 불량률 (7일)</small><b>${wq?fx(wb/wq*100,1):'0.0'}%</b><svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-label="최근 7일 불량률 추세"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div><div><small>오늘 휴가</small><b id="tLeave">-</b></div><div class="${ob?'warnv':''}"><small>미전송 기록</small><b>${ob}건</b>${ob?'<a href="#log" style="font-size:12px;color:var(--blue)">다시 보내기 →</a>':''}</div>`;
+    leaveTile();
+  }
   const wm={};pr.forEach(r=>{const w=wm[r.who]||(wm[r.who]={n:r.who,q:0,b:0});w.q+=r.qty;w.b+=r.bad;});
   const ws=Object.values(wm).sort((a,b)=>b.q-a.q),wmax=Math.max(0,...ws.map(w=>w.q));
-  bars('hmWho',ws.map(w=>({n:w.n,q:w.q,b:w.b,segs:[['g',w.q-w.b],['b',w.b]]})),wmax,it=>`${it.q}개 · 불량 ${it.q?fx(it.b/it.q*100,1):'0.0'}%`);
+  bars('hmWho',ws.map(w=>({n:w.n,q:w.q,b:w.b,segs:[['g',w.q-w.b],['b',w.b]]})),wmax,it=>`${it.q}개 · 불량 ${it.q?fx(it.b/it.q*100,1):'0.0'}%`,emptyBox('log',`${pn} 등록된 작업자별 가공 실적이 아직 없습니다.`,'작업 기록 추가하기','#log'));
   const tmax=Math.max(0,...types.map(x=>x[1])),pmax=Math.max(0,...poss.map(x=>x[1]));
-  bars('hmType',types.map(([n,v])=>({n,v,segs:[['b',v]]})),tmax,it=>`${it.v}개 (${pb?fx(it.v/pb*100,0):0}%)`);
-  bars('hmPos',poss.map(([n,v])=>({n,v,segs:[['b',v]]})),pmax,it=>`${it.v}개`);
+  const zeroBad=pq>0?emptyBox('ok',`${pn} 불량 0건, 무결점입니다.`,'',0,1):null;
+  bars('hmType',types.map(([n,v])=>({n,v,segs:[['b',v]]})),tmax,it=>`${it.v}개 (${pb?fx(it.v/pb*100,0):0}%)`,zeroBad||emptyBox('chart','불량 유형을 나눌 검사 기록이 없습니다.','공차 · 불량 기록하기','#tol'));
+  bars('hmPos',poss.map(([n,v])=>({n,v,segs:[['b',v]]})),pmax,it=>`${it.v}개`,zeroBad||emptyBox('chart','불량 부위를 나눌 검사 기록이 없습니다.'));
   const rec=pr.filter(r=>r.bad>0).slice(0,8);
-  $('hmRecent').innerHTML=rec.length?rec.map(r=>`<tr><td>${esc(r.dt.slice(5))}</td><td>${esc(r.who)}</td><td>${esc(r.part)}</td><td class="bad-t">${r.bad}</td><td>${esc(r.dtype||'-')} · ${esc(r.dpos||'-')}</td><td style="white-space:normal;min-width:9em">${esc(r.memo)}</td></tr>`).join(''):'<tr><td class="e" colspan="6">불량 기록이 없습니다.</td></tr>';
+  $('hmRecent').innerHTML=rec.length?rec.map(r=>`<tr><td>${esc(r.dt.slice(5))}</td><td>${esc(r.who)}</td><td>${esc(r.part)}</td><td class="bad-t">${r.bad}</td><td>${esc(r.dtype||'-')} · ${esc(r.dpos||'-')}</td><td style="white-space:normal;min-width:9em">${esc(r.memo)}</td></tr>`).join(''):`<tr><td class="e" colspan="6" style="padding:0">${emptyBox('ok',`${pn} 등록된 불량 기록이 없습니다.`,st.per==='week'?'':'최근 7일 기록 보기','#home',1,'week')}</td></tr>`;
 }
 function envUI(){
   const T=String(st.envT)===''?null:num(st.envT),H=String(st.envH)===''?null:num(st.envH),m=[];
@@ -1069,7 +1217,8 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
 if(!LK.some(x=>x.k===st.lvKind))st.lvKind='연차';
 if(!st.lvFrom||st.lvFrom<today())st.lvFrom=today();if(!st.lvTo||st.lvTo<st.lvFrom)st.lvTo=st.lvFrom;
-let leaves=null,leaveErr='',calOff=0;
+let leaves=null,leaveErr='',calOff=0,calSel=null;
+function leaveTile(){const el=$('tLeave');if(!el)return;const L=(demo?DEMO_LEAVE:leaves);if(!L){el.textContent='-';return}const t=today(),n=L.filter(r=>r.status==='승인'&&r.from<=t&&t<=(r.to||r.from)).length;el.textContent=n+'명';}
 const isHalf=k=>/반차/.test(k);
 function lvDays(){if(isHalf(st.lvKind))return 0.5;let n=0;for(let d=pd(st.lvFrom);ymd(d)<=st.lvTo;d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==0&&w!==6)n++;}return n;}
 function lvcalc(){
@@ -1094,18 +1243,23 @@ async function calUI(force){
   const td=on(t);
   $('lvToday').innerHTML=!list?esc(leaveErr||'구글 시트를 연결하면 승인된 휴가가 여기에 표시됩니다.'):td.length?`오늘 휴가 <b>${td.length}명</b> · ${td.map(r=>esc(sName(r.name))+'('+esc(r.kind)+')').join(', ')}`:'오늘 휴가자가 없습니다.';
   const start=new Date(Y,M,1-new Date(Y,M,1).getDay()),cells=[];
-  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==M)break;const k=ymd(d),es=on(k);
-    cells.push(`<div class="c${d.getMonth()!==M?' out':''}${k===t?' now':''}${d.getDay()===0?' sun':''}"><b>${d.getDate()}</b>${es.slice(0,3).map(r=>`<i class="${isHalf(r.kind)?'half':r.kind==='병가'?'sick':''}" title="${esc(sName(r.name))} ${esc(r.kind)}">${esc(sName(r.name))} ${esc(r.kind.replace(' 반차','반').replace('연차','').replace('경조사','경조'))}</i>`).join('')}${es.length>3?`<i>+${es.length-3}</i>`:''}</div>`);}
+  if(!calSel||pd(calSel).getMonth()!==M||pd(calSel).getFullYear()!==Y)calSel=(new Date().getMonth()===M&&new Date().getFullYear()===Y)?t:null;
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==M)break;const k=ymd(d),n=on(k).length,out=d.getMonth()!==M;
+    cells.push(out?`<div class="c out"><b>${d.getDate()}</b></div>`:`<button type="button" class="c${k===t?' now':''}${d.getDay()===0?' sun':''}${k===calSel?' sel':''}" data-cd="${k}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 휴가 ${n}명"><b>${d.getDate()}${k===t?' <small style="font-weight:600;color:var(--blue)">오늘</small>':''}</b>${n?`<span class="cnt${n>=2?' many':''}">${n}</span>`:''}</button>`);}
   $('cal').innerHTML='일월화수목금토'.split('').map(w=>`<div class="dw">${w}</div>`).join('')+cells.join('');
+  rosterUI(on);leaveTile();
   $('calHint').textContent=(demo?'예시 데이터입니다. ':'')+'인사과가 승인한 휴가만 표시됩니다.'+(wait?` 승인 대기 ${wait}건.`:'');
 }
+function rosterUI(on){const el=$('calRoster');if(!calSel){el.innerHTML='';return}const d=pd(calSel),es=on(calSel),W='일월화수목금토';
+  el.innerHTML=`<h4>${d.getMonth()+1}월 ${d.getDate()}일 (${W[d.getDay()]}) 휴가자 명단 · ${es.length}명</h4>`+(es.length?es.map(r=>`<div class="rrow"><span>${esc(sName(r.name))}<span class="k">${esc(r.kind)}</span></span><span class="tag okb" style="margin:0">✓ 승인</span></div>`).join(''):'<p class="hint" style="margin:0">이날 승인된 휴가자가 없습니다.</p>');}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(!b)return;calSel=b.dataset.cd;calUI();});
 $('calPrev').onclick=()=>{calOff--;calUI();};$('calNext').onclick=()=>{calOff++;calUI();};$('calNow').onclick=()=>{calOff=0;calUI();};
 function lvMine(){
   const me=sName(st.who);
   if(!leaves){$('lvMine').innerHTML=`<tr><td class="e" colspan="5">${esc(leaveErr||'구글 시트를 연결하면 신청 현황이 보입니다.')}</td></tr>`;return}
   const mine=leaves.filter(r=>me&&sName(r.name)===me).sort((a,b)=>a.from<b.from?1:-1);
   const used=mine.filter(r=>r.status==='승인'&&String(r.from).slice(0,4)===today().slice(0,4)).reduce((a,r)=>a+num(r.days,0),0);
-  $('lvMine').innerHTML=mine.length?mine.map(r=>`<tr><td>${esc(r.from.slice(5))}${r.to&&r.to!==r.from?' ~ '+esc(r.to.slice(5)):''}</td><td>${esc(r.kind)}</td><td>${esc(r.days)}</td><td>${r.status==='승인'?'<span class="ok-t">승인</span>':r.status==='반려'?'<span class="bad-t">반려</span>':'<span class="tag wait" style="margin:0">대기</span>'}</td><td style="white-space:normal">${esc(r.note||'')}</td></tr>`).join(''):`<tr><td class="e" colspan="5">${me?esc(me)+' 님의 신청 내역이 없습니다.':'이름을 넣으면 내 신청 내역이 보입니다.'}</td></tr>`;
+  $('lvMine').innerHTML=mine.length?mine.map(r=>`<tr><td>${esc(r.from.slice(5))}${r.to&&r.to!==r.from?' ~ '+esc(r.to.slice(5)):''}</td><td>${esc(r.kind)}</td><td>${esc(r.days)}</td><td>${r.status==='승인'?'<span class="tag okb" style="margin:0">✓ 승인</span>':r.status==='반려'?'<span class="tag nob" style="margin:0">⊘ 반려</span>':'<span class="tag wait" style="margin:0">◷ 대기</span>'}</td><td style="white-space:normal">${esc(r.note||'')}</td></tr>`).join(''):`<tr><td class="e" colspan="5">${me?esc(me)+' 님의 신청 내역이 없습니다.':'이름을 넣으면 내 신청 내역이 보입니다.'}</td></tr>`;
   $('lvHint').textContent=me&&mine.length?`올해 승인된 휴가 ${used}일`:'';
 }
 async function lvUI(force){lvcalc();await loadLeave(force);lvMine();}
@@ -1159,7 +1313,7 @@ function gpcalc(){
   if(rows.length&&C*2>=rows[0].d)warn.push('모따기가 너무 큽니다.');
   $('gpWarn').textContent=warn.join(' ');
   const sx=stock+2,T=st.gpT||'T0101',L=[];
-  L.push(`O${String(st.gpO||'1000').replace(/^O/i,'')} (TURNLOG G71);`,'G21 G40 G97 G99;','G28 U0. W0.;',`${T};`,`G50 S${Math.round(num(st.gpMax,2000))};`,`G96 S${Math.round(num(st.gpS,180))} M03;`,`G00 X${nc(sx)} Z2. M08;`,`G71 U${nc(num(st.gpU,1.5))} R${nc(num(st.gpR,0.5))};`,`G71 P10 Q20 U${nc(num(st.gpFx,0.4))} W${nc(num(st.gpFz,0.1))} F${nc(num(st.gpF1,0.25))};`);
+  L.push(`O${String(st.gpO||'1000').replace(/^O/i,'')} (HANDLEMATE G71);`,'G21 G40 G97 G99;','G28 U0. W0.;',`${T};`,`G50 S${Math.round(num(st.gpMax,2000))};`,`G96 S${Math.round(num(st.gpS,180))} M03;`,`G00 X${nc(sx)} Z2. M08;`,`G71 U${nc(num(st.gpU,1.5))} R${nc(num(st.gpR,0.5))};`,`G71 P10 Q20 U${nc(num(st.gpFx,0.4))} W${nc(num(st.gpFz,0.1))} F${nc(num(st.gpF1,0.25))};`);
   if(rows.length){
     const d0=rows[0].d;
     L.push(`N10 G00 X${nc(C>0?d0-2*C:d0)};`,`G01 Z0. F${nc(num(st.gpF2,0.1))};`);
@@ -1289,18 +1443,40 @@ async function loadMeal(force){const u=gasUrl();if(!okUrl(u)){meals=null;return}
 async function mealUI(force){
   if(!demo)await loadMeal(force);
   const list=demo?DEMO_MEAL:meals,t=today(),W='일월화수목금토',dl=s=>{const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})`};
-  if(!list){$('meal').innerHTML=`<p class="hint" style="margin:0">구글 시트를 연결하면 '식단' 탭에 적은 점심·저녁 메뉴가 모든 작업자에게 보입니다. (시트 코드 새 버전 배포 필요)</p>`;$('mealWeek').hidden=true;return}
+  if(!list){$('meal').innerHTML=emptyBox('meal',"구글 시트를 연결하면 '식단' 탭의 점심·저녁 메뉴가 모든 작업자에게 보입니다.",'시트 연결하기','#log');$('mealWeek').hidden=true;return}
   $('mealWeek').hidden=false;
   let rows=mealWeek?list.filter(r=>r.dt>=t).slice(0,7):list.filter(r=>r.dt===t),next=false;
   if(!mealWeek&&!rows.length){const n=list.filter(r=>r.dt>t).sort((x,y)=>x.dt<y.dt?-1:1)[0];if(n){rows=[n];next=true;}} // 오늘 식단이 없으면 가장 가까운 다음 식단
-  $('meal').innerHTML=rows.length?rows.map(r=>`<div class="mealday${r.dt===t?' now':''}">${mealWeek||next?`<div class="d">${next?'오늘은 식단이 없어요 · 다음 식단 ':''}${dl(r.dt)}${r.dt===t?' 오늘':''}</div>`:''}<div class="meal"><b>점심</b><span>${esc(r.lunch||'-')}</span><b>저녁</b><span>${esc(r.dinner||'-')}</span></div></div>`).join(''):`<p class="hint" style="margin:0">${mealWeek?'이번 주':'오늘'} 식단이 아직 시트에 없습니다. 구글 시트 '식단' 탭에 날짜·점심·저녁을 적어 주세요.</p>`;
+  $('meal').innerHTML=rows.length?rows.map(r=>`<div class="mealday${r.dt===t?' now':''}">${mealWeek||next?`<div class="d">${next?'오늘은 식단이 없어요 · 다음 식단 ':''}${dl(r.dt)}${r.dt===t?' 오늘':''}</div>`:''}<div class="meal"><b>점심</b><span>${esc(r.lunch||'-')}</span><b>저녁</b><span>${esc(r.dinner||'-')}</span></div></div>`).join(''):emptyBox('meal',`${mealWeek?'이번 주':'오늘'} 식단이 아직 시트에 없습니다. 구글 시트 '식단' 탭에 날짜(2026-12-14 모양)·점심·저녁을 한 줄씩 적어 주세요.`);
   $('mealWeek').textContent=mealWeek?'오늘만 보기':'이번 주 보기';
 }
 $('mealWeek').onclick=()=>{mealWeek=!mealWeek;mealUI();};
+/* 주간/야간 화면: 자동(기기 설정) → 주간 → 야간 */
+const THM=[['auto','◐ 자동'],['light','☀ 주간'],['dark','☾ 야간']];
+function applyTheme(){const k=THM.some(x=>x[0]===st.theme)?st.theme:'auto';if(k==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=k;$('theme').textContent=THM.find(x=>x[0]===k)[1];}
+$('theme').onclick=()=>{const i=THM.findIndex(x=>x[0]===(st.theme||'auto'));st.theme=THM[(i+1)%3][0];save();applyTheme();};
+applyTheme();
+/* 일일 생산·품질 보고서 (Stitch A4 시안) : 실제 기록만 채움 */
+function report_(){
+  const t=today(),rows=(lastRows||[]).filter(r=>r.dt===t),sum=(a,k)=>a.reduce((x,r)=>x+r[k],0),q=sum(rows,'qty'),b=sum(rows,'bad'),G=num(st.cyG,0),W='일월화수목금토',d=new Date();
+  const wm={};rows.forEach(r=>{const w=wm[r.who]||(wm[r.who]={n:r.who,p:new Set(),q:0,b:0});w.p.add(r.part);w.q+=r.qty;w.b+=r.bad;});
+  const L=(demo?DEMO_LEAVE:leaves)||[],off=L.filter(r=>r.status==='승인'&&r.from<=t&&t<=(r.to||r.from));
+  const notes=[...rows.filter(r=>r.memo&&!(r.bad>0)).map(r=>`${esc(r.who)} · ${esc(r.part)}: ${esc(r.memo)}`),String(st.envT)!==''?`작업장 ${esc(st.envT)}°C${String(st.envH)!==''?' / 습도 '+esc(st.envH)+'%':''}`:'',off.length?`휴가: ${off.map(r=>esc(sName(r.name))+'('+esc(r.kind)+')').join(', ')}`:''].filter(Boolean);
+  $('rptSheet').innerHTML=`<div class="hd"><div><div class="mono">HANDLEMATE · DAILY PRODUCTION &amp; QUALITY REPORT</div><h1>일일 생산·품질 보고서</h1><div class="mono" style="color:#1B1C1A">작성일자: ${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${W[d.getDay()]}) · 출력 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}${demo?' · 예시 데이터':''}</div></div>
+  <table class="sign"><tr><th>작성</th><th>검토</th><th>승인</th></tr><tr><td>${esc(sName(st.who))}</td><td></td><td></td></tr></table></div>
+  <h2>1. 오늘 생산 요약</h2><div class="sum"><div><small>총 생산량</small><b>${q}개</b></div><div><small>불량 수량</small><b>${b}개</b></div><div><small>불량률</small><b>${q?fx(b/q*100,1):'0.0'}%</b></div><div><small>목표 달성률${G>0?` (${G}개)`:''}</small><b>${G>0?fx(q/G*100,1)+'%':'-'}</b></div></div>
+  <h2>2. 작업자별 생산 실적</h2><table><tr><th>작업자</th><th>부품</th><th>생산</th><th>합격</th><th>불량</th><th>불량률</th></tr>${Object.values(wm).map(w=>`<tr><td>${esc(w.n)}</td><td>${esc([...w.p].join(', '))}</td><td class="n">${w.q}</td><td class="n">${w.q-w.b}</td><td class="n">${w.b}</td><td class="n">${w.q?fx(w.b/w.q*100,1):'0.0'}%</td></tr>`).join('')||'<tr><td colspan="6">오늘 기록이 없습니다.</td></tr>'}</table>
+  <h2>3. 불량 유형 및 부위 내역</h2><table><tr><th>작업자</th><th>부품</th><th>불량 유형</th><th>부위</th><th>수량</th><th>특이사항(작업자 메모)</th></tr>${rows.filter(r=>r.bad>0).map(r=>`<tr><td>${esc(r.who)}</td><td>${esc(r.part)}</td><td>${esc(r.dtype||'-')}</td><td>${esc(r.dpos||'-')}</td><td class="n">${r.bad}</td><td>${esc(r.memo)}</td></tr>`).join('')||'<tr><td colspan="6">불량 없음 (무결점)</td></tr>'}</table>
+  <h2>4. 특이사항 <small style="font-weight:400;color:#5F5E61">(클릭해서 직접 덧붙여 쓸 수 있어요)</small></h2><div class="memo" contenteditable="true">${notes.map(n=>'• '+n).join('<br>')||'&nbsp;'}</div>
+  <div class="ft"><span>핸들메이트 · 교육용 과제</span><span class="mono">흑백 인쇄용 · 1/1</span></div>`;
+  $('rpt').hidden=false;
+}
+$('rptOpen').onclick=report_;$('rptClose').onclick=()=>{$('rpt').hidden=true};$('rptPrint').onclick=()=>print();
+addEventListener('keydown',e=>{if(e.key==='Escape')$('rpt').hidden=true});
 function chips(){const d=new Date(),W='일월화수목금토';$('clock').textContent=`${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]}) ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   $('me').textContent=st.who?`작업자 ${st.who}`:'';
   const ok=okUrl(gasUrl()),n=(st.outbox||[]).length;$('sync').classList.toggle('warn',n>0);
-  $('sync').innerHTML=n?`<span class="dot" style="background:#ff7a3d"></span>미전송 ${n}건`:`<span class="dot" style="background:${ok?'#3ccf87':'#9aa2b1'}"></span>${ok?'시트 연결':'로컬 저장'}`;}
+  $('sync').innerHTML=n?`<span class="dot" style="background:#ef4444"></span>미전송 ${n}건`:`<span class="dot" style="background:${ok?'#3ccf87':'#9aa2b1'}"></span>${ok?'시트 연결':'로컬 저장'}`;}
 setInterval(chips,30000);document.addEventListener('input',chips);
 sync();hcalc();pcalc();tcalc();thcalc();tolcalc();if(!Array.isArray(st.gpRows))st.gpRows=[];if(!Array.isArray(st.tools))st.tools=[];if(!Array.isArray(st.toolHist))st.toolHist=[];
 seg('cwKind',[{k:'od',n:'외경'},{k:'id',n:'내경'}],'cwKind',cwcalc);

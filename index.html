@@ -34,6 +34,15 @@ aside{background:var(--card);border-right:1px solid var(--line);padding:20px 12p
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;padding:0 8px 18px}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2547f4,#1a2f9e);display:grid;place-items:center;flex:none}
 .grp{font-size:12px;color:var(--mute);font-weight:600;margin:14px 10px 6px}
+.gbtn{display:flex;align-items:center;gap:8px;width:calc(100% - 8px);margin:10px 4px 2px;padding:10px 8px;min-height:40px;border:0;background:transparent;border-radius:4px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-align:left}
+.gbtn:hover{background:var(--panel)}.gbtn small{font-size:11px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 7px;font-weight:600}
+.gbtn i{margin-left:auto;font-style:normal;font-size:18px;line-height:1;color:var(--mute);transition:transform .15s}.gbtn[aria-expanded=true] i{transform:rotate(90deg)}
+.gitems{padding-left:6px;border-left:2px solid var(--line);margin-left:12px}.gitems[hidden]{display:none}
+.tipf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tipc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.tipc.mine{border-left:4px solid var(--red)}.tipc small{display:inline-block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}.tipc.mine small{color:var(--red)}
+.tipc b{display:block;font-size:15px}.tipc p{margin:6px 0 0;font-size:14px;line-height:1.55}.tipc a{font-size:13px;font-weight:700}
 .menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;margin-bottom:2px}
 .menu a svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .menu a:hover{background:var(--panel)}
@@ -124,6 +133,22 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 .ck label:has(input:checked){background:var(--blue2);border-color:color-mix(in srgb,var(--blue) 40%,transparent)}
 .ck input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--blue)}
 .ck em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.exp .x{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:14px 16px}
+.exp .x b{display:block;font-size:15px}.exp .x small{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:4px;letter-spacing:.02em}
+.exp .x p{margin:6px 0 0;font-size:14px;line-height:1.55}.exp .x a{font-size:13px;font-weight:700}
+.tip .xp{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--red) 35%,transparent)}
+.ckmiss{background:color-mix(in srgb,var(--red) 10%,var(--card));border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:6px;padding:10px 12px;font-size:14px;margin:4px 0 8px}
+.ckmiss b{color:var(--red)}
+.pregate{border-radius:6px;padding:10px 12px;font-size:14px;margin:4px 0 8px;border:1px solid var(--line)}
+.pregate.no{background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.pregate.ok{background:light-dark(#DCFCE7,#14321f);border-color:var(--ok)}
+.pregate b{font-weight:800}.pregate.no b{color:var(--red)}
+#saveLog2.locked{opacity:.55}
+.dguide{margin:8px 0 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:12px 14px}
+.dguide h4{margin:0 0 6px;font-size:15px}.dguide .gl{font-size:12px;font-weight:800;color:var(--red);margin-top:8px;letter-spacing:.02em}
+.dguide ol,.dguide ul{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.55}.dguide .pos{font-size:13px;color:var(--mute);margin-top:8px}
+textarea.need{outline:2px solid var(--red);outline-offset:1px}
 .ck input:checked+span{color:var(--mute);text-decoration:line-through}
 .meter{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 14px}
 .meter i{display:block;height:100%;background:var(--blue);border-radius:999px;transition:width .3s}
@@ -180,6 +205,7 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
  .mclose{display:block;position:absolute;top:14px;right:14px;font:inherit;font-weight:700;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
  body.mopen .menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}
  body.mopen .menu .grp{grid-column:1/-1;margin:12px 4px 0}
+ body.mopen .menu .gitems{display:contents}body.mopen .menu .gitems[hidden]{display:none}body.mopen .menu .gbtn{width:auto;background:var(--panel)}
  body.mopen .menu a{margin:0;background:var(--panel);font-size:14px;padding:12px}
  body.mopen .menu a[aria-current=page]{background:var(--blue)}
  .mbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
@@ -324,7 +350,7 @@ footer{font-size:12px}
 <div class="app">
 <aside id="side" aria-label="전체 메뉴">
   <button class="mclose" id="mclose" type="button">닫기 ✕</button>
-  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.6v6.2M4.7 16.2l5.4-3.1M19.3 16.2l-5.4-3.1"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ef4444"/></svg></span><span><b style="display:block">핸들메이트</b><small style="font-weight:500;color:var(--mute);font-size:12px;font-family:var(--mono,monospace);letter-spacing:.06em">HANDLEMATE · LATHE</small></span></div>
+  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.6v6.2M4.7 16.2l5.4-3.1M19.3 16.2l-5.4-3.1"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ef4444"/></svg></span><span><b style="display:block">핸들메이트</b><small style="font-weight:500;color:var(--mute);font-size:11px;font-family:var(--mono,monospace);letter-spacing:.02em;white-space:nowrap">HANDLEMATE · LATHE</small></span></div>
   <nav class="menu" id="menu" aria-label="기능 메뉴"></nav>
   <div class="note"><b>안전 수칙</b>계산값을 확인하고, 작업 전 점검을 마친 뒤 스위치를 켜세요.</div><div class="ver">핸들메이트 v1.0 · 교육용</div>
 </aside>
@@ -714,20 +740,24 @@ footer{font-size:12px}
   <h2>작업 전 · 후 점검표</h2><p class="sub">체크한 내용은 이 브라우저에 저장되고, 아래 보고 요약에 자동으로 들어갑니다.</p>
   <div class="checks">
     <div class="panel"><div class="head"><h3>작업 전 안전 점검</h3><span id="preN"></span></div><div class="meter"><i id="preM"></i></div><ul class="ck" id="pre"></ul>
-      <div class="tip" style="margin-top:12px"><strong>초보자가 자주 놓치는 것</strong><p>척 렌치는 손을 떼는 순간 바로 뺍니다. 꽂힌 채로 스위치를 켜면 렌치가 튕겨 나갑니다. 장갑은 회전체에 말려 들어가니 선반 앞에서는 끼지 않습니다.</p></div></div>
+      <div class="tip" id="preTip" style="margin-top:12px"></div></div>
     <div class="panel"><div class="head"><h3>작업 후 품질 · 정리 점검</h3><span id="postN"></span></div><div class="meter"><i id="postM"></i></div><ul class="ck" id="post"></ul>
-      <div class="tip" style="margin-top:12px"><strong>측정 팁</strong><p>방금 깎은 공작물은 열 때문에 조금 커져 있습니다. 최종 치수는 손으로 만져 미지근해진 뒤에 다시 재세요.</p></div></div>
+      <div class="tip" id="postTip" style="margin-top:12px"></div></div>
   </div>
   <p><button class="btn ghost" id="resetCk" type="button">점검표 초기화</button></p>
-  <h2 style="margin-top:28px;font-size:24px">보고용 요약</h2><p class="sub">점검을 마치면 아래 문구를 복사해 단톡방이나 실습일지에 붙여 넣으세요.</p>
+  <h2 style="margin-top:28px;font-size:24px">실습 경험 팁</h2><p class="sub">책에 없는, 실습하면서 직접 겪고 배운 것들입니다. 관련 항목을 아직 체크하지 않았으면 위 점검표 팁에도 떠오릅니다. <a href="#tips">전체 실습 팁 보기 →</a></p>
+  <div class="exp" id="expTips"></div>
+  <h2 style="margin-top:28px;font-size:24px">점검 완료 보고</h2><p class="sub">점검을 마치면 [점검 완료 보고]로 구글 시트 '점검보고' 탭에 바로 올립니다. 반장은 시트에서 '반장 확인'을 체크합니다. 단톡방용 글은 [요약 복사하기]로 복사하세요.</p>
   <div class="two">
     <div class="panel">
       <div class="field"><label for="who">작업자</label><input id="who" type="text" readonly placeholder="작업 기록 메뉴에서 사원번호로 로그인"></div>
       <div class="field"><label for="part">부품명 / 도면번호</label><input id="part" type="text" placeholder="예: 단붙이 축" list="partList"></div>
       <div class="field"><label for="memo">특이사항</label><textarea id="memo" rows="3" placeholder="예: 정삭 후 Ø49.98 측정, 표면 양호"></textarea></div>
-      <div class="btns"><button class="btn" id="copy" type="button">요약 복사하기</button><a class="btn ghost" href="#log" style="text-decoration:none;display:inline-flex;align-items:center">작업 기록으로 이동 →</a></div>
+      <div class="ckmiss" id="ckMiss" hidden></div>
+      <div class="btns"><button class="btn" id="ckSend" type="button">점검 완료 보고 (시트로)</button><button class="btn ghost" id="copy" type="button">요약 복사하기</button></div>
+      <div class="hint" id="ckLast"></div>
       <div class="status" id="status" role="status"></div>
-      <div class="hint">저장은 "작업 기록" 메뉴 한 곳에서 합니다. 작업자 이름은 사원번호로 로그인하면 자동으로 들어가고, 부품명·특이사항은 그대로 넘어갑니다.</div>
+      <div class="hint">생산 수량·측정값은 <a href="#log">작업 기록</a> 메뉴에서 저장합니다. 작업자 이름은 사원번호로 로그인하면 자동으로 들어가고, 부품명·특이사항은 그대로 넘어갑니다.</div>
     </div>
     <pre id="out"></pre>
   </div>
@@ -758,8 +788,10 @@ footer{font-size:12px}
       <div id="badBox">
         <div class="field"><span class="lab">불량 유형</span><div class="seg" id="dType"></div></div>
         <div class="field"><span class="lab">불량 부위</span><div class="seg" id="dPos"></div></div>
+        <div class="dguide" id="dGuide" aria-live="polite"></div>
       </div>
       <div class="field"><label for="lgMemo">특이사항</label><textarea id="lgMemo" rows="2" data-k="memo" placeholder="예: 정삭 후 외경이 0.05 큼, 다이얼 보정 후 다시 깎음"></textarea></div>
+      <div class="pregate" id="preGate"></div>
       <div class="btns"><button class="btn" id="saveLog2" type="button">작업 기록에 저장 (시트로 보내기)</button></div>
       <div class="status" id="status2" role="status"></div>
       <div class="hint">측정값이 공차를 벗어나면 불량 1개와 '치수 불량'이 자동으로 골라집니다. 여러 개를 깎았다면 수량을 직접 고치세요. 가공 조건과 점검 결과도 같이 저장됩니다.</div>
@@ -773,6 +805,14 @@ footer{font-size:12px}
       <div class="btns"><button class="btn ghost sm" id="gasTest" type="button">연결 시험 보내기</button></div>
     </div>
   </div>
+</section>
+
+<!-- 실습 팁 -->
+<section class="view" id="v-tips">
+  <div class="crumb">현황 / <b>실습 팁</b></div>
+  <h2>실습 팁</h2><p class="sub">빨간 줄 카드는 제가 실습에서 직접 겪고 배운 <b>실습 경험</b>이고, 나머지는 교재·현장에서 자주 듣는 주의사항입니다. 점검표와 불량 안내에도 같은 팁이 떠오릅니다.</p>
+  <div class="seg tipf" id="tipF"></div>
+  <div class="tipgrid" id="tipList"></div>
 </section>
 
 <!-- 앱 소개 -->
@@ -873,9 +913,13 @@ const num=(v,d=0)=>{const n=parseFloat(v);return isFinite(n)?n:d};
 const fx=(n,k=2)=>(Math.round(n*10**k)/10**k).toFixed(k);
 
 /* ---------- 메뉴 ---------- */
-const IC={about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',equip:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',leave:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',cwear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',cprog:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',ccode:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',ccycle:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',ctool:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M13 7l4 4"/>',home:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rpm:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 3v2"/>',handle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M5 16l5-3M19 16l-5-3"/>',pass:'<path d="M3 7h18M5 12h14M8 17h8"/>',taper:'<path d="M3 8h6l12 3v2L9 16H3z"/>',thread:'<path d="M6 4v16M18 4v16M6 6l12 3M6 10l12 3M6 14l12 3"/>',tol:'<path d="M4 12h16M7 8v8M17 8v8"/><circle cx="12" cy="12" r="1.5"/>',check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',log:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'};
-const MENU=[['현황',[['home','생산 대시보드'],['about','앱 소개']]],['범용 선반',[['rpm','가공조건 (rpm)'],['handle','핸들 회전'],['pass','절삭 횟수'],['taper','테이퍼'],['thread','나사 절삭']]],['CNC 선반',[['cwear','마모 보정'],['cprog','프로그램 생성'],['ccode','G·M 코드'],['ccycle','사이클 타임'],['ctool','공구 수명']]],['확인 · 기록',[['tol','공차 확인'],['check','점검표'],['log','작업 기록']]],['설비 · 인사',[['equip','설비 고장 신고'],['leave','휴가 신청']]]];
-$('menu').innerHTML=MENU.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,n])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${n}</span></a>`).join('')).join('');
+const IC={tips:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',equip:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',leave:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',cwear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',cprog:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',ccode:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',ccycle:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',ctool:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M13 7l4 4"/>',home:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rpm:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 3v2"/>',handle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M5 16l5-3M19 16l-5-3"/>',pass:'<path d="M3 7h18M5 12h14M8 17h8"/>',taper:'<path d="M3 8h6l12 3v2L9 16H3z"/>',thread:'<path d="M6 4v16M18 4v16M6 6l12 3M6 10l12 3M6 14l12 3"/>',tol:'<path d="M4 12h16M7 8v8M17 8v8"/><circle cx="12" cy="12" r="1.5"/>',check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',log:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'};
+const MENU=[['현황',[['home','생산 대시보드'],['about','앱 소개'],['tips','실습 팁']]],['범용 선반',[['rpm','가공조건 (rpm)'],['handle','핸들 회전'],['pass','절삭 횟수'],['taper','테이퍼'],['thread','나사 절삭']]],['CNC 선반',[['cwear','마모 보정'],['cprog','프로그램 생성'],['ccode','G·M 코드'],['ccycle','사이클 타임'],['ctool','공구 수명']]],['확인 · 기록',[['tol','공차 확인'],['check','점검표'],['log','작업 기록']]],['설비 · 인사',[['equip','설비 고장 신고'],['leave','휴가 신청']]]];
+const FIXED=['현황','확인 · 기록']; // 늘 펼쳐 두는 카테고리
+const mItem=([k,n])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${n}</span></a>`;
+$('menu').innerHTML=MENU.map(([g,items],gi)=>FIXED.includes(g)?`<div class="grp">${g}</div>`+items.map(mItem).join(''):
+  `<button type="button" class="grp gbtn" data-g="${gi}" aria-expanded="false" aria-controls="gi${gi}"><span>${g}</span><small>${items.length}</small><i aria-hidden="true">›</i></button><div class="gitems" id="gi${gi}" hidden>${items.map(mItem).join('')}</div>`).join('');
+function gOpen(gi,on){const b=document.querySelector(`.gbtn[data-g="${gi}"]`);if(!b)return;b.setAttribute('aria-expanded',on);$('gi'+gi).hidden=!on;if(st.navOpen)st.navOpen[gi]=on;}
 const VIEWS=MENU.flatMap(g=>g[1].map(i=>i[0]));
 const FAV=[['home','대시보드'],['log','작업 기록'],['handle','핸들'],['cwear','마모 보정']];
 $('mbar').innerHTML=FAV.map(([k,n])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${n}</span></a>`).join('')+`<button type="button" id="mall" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>전체 메뉴</span></button>`;
@@ -886,6 +930,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')mopen(false)});
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';if(v==='home')dash();if(v==='leave')lvUI(true);if(v==='equip')eqUI(true);
   VIEWS.forEach(k=>$('v-'+k).classList.toggle('on',k===v));
+  {const gi=MENU.findIndex(g=>g[1].some(i=>i[0]===v));if(gi>=0&&!FIXED.includes(MENU[gi][0]))gOpen(gi,true);}
   document.querySelectorAll('#menu a,#mbar a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   mopen(false);$('mall').classList.toggle('on',!FAV.some(f=>f[0]===v));
   scrollTo(0,0);
@@ -913,6 +958,8 @@ let st={mat:'carbon',tool:'carb',op:'rough',d:50,len:80,vc:null,f:null,ap:null,s
  cyC:90,cyL:30,cyH:8,cyE:85,cyG:200,cyD:0,
  tools:[{no:'T01',name:'외경 황삭 CNMG',life:300,used:0,on:true},{no:'T03',name:'외경 정삭 VNMG',life:400,used:0,on:true},{no:'T05',name:'홈 바이트 3mm',life:500,used:0,on:false},{no:'T07',name:'나사 바이트 60°',life:250,used:0,on:false}],toolHist:[]};
 try{const s=JSON.parse(localStorage.getItem('latheHelper')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+if(!st.navOpen||typeof st.navOpen!=='object')st.navOpen={};
+document.querySelectorAll('.gbtn').forEach(b=>{gOpen(+b.dataset.g,!!st.navOpen[b.dataset.g]);b.onclick=()=>{gOpen(+b.dataset.g,b.getAttribute('aria-expanded')!=='true');save();};});
 if(!st.hw2){if(+st.hx===5)st.hx=8;st.hw2=1;} // 학교 범용선반 실측값(Z 29mm, X 8mm)으로 기본값 변경
 const save=()=>{try{localStorage.setItem('latheHelper',JSON.stringify(st))}catch(e){}};
 /* 삭제 되돌리기: 지운 항목을 7초 동안 기억했다가 '되돌리기'를 누르면 같은 자리에 다시 넣음 */
@@ -1108,11 +1155,33 @@ function list(id,items,key){
   $(id).innerHTML=items.map((it,i)=>`<li><label><input type="checkbox" data-i="${i}" ${st[key].includes(i)?'checked':''}><span>${it[0]}${it[1]?`<em>${it[1]}</em>`:''}</span></label></li>`).join('');
   $(id).onchange=e=>{const i=+e.target.dataset.i;st[key]=e.target.checked?[...new Set([...st[key],i])]:st[key].filter(x=>x!==i);meters();report();save();};
 }
-function meters(){[['pre',PRE],['post',POST]].forEach(([k,a])=>{const n=st[k].length;$(k+'N').textContent=`${n} / ${a.length}`;$(k+'M').style.width=(n/a.length*100)+'%';});}
+/* 실습 경험 팁 (주홍이 실습에서 직접 겪은 것) — at: 관련 점검 항목 */
+const EXP=[
+ {k:'center',t:'연동척이어도 중심이 틀어질 수 있다',p:'연동척으로 물려도 척 중심과 소재 중심선이 안 맞을 때가 있습니다. 심압대 센터를 소재 끝에 맞댄 상태에서 척을 조이면 동축도를 잘 맞출 수 있습니다.',at:[['pre',3]]},
+ {k:'rough',t:'목표 치수로 한 번에 들어가지 않기',p:'"치수만 맞추면 되지" 하고 바로 목표 치수로 깎으면 공차가 엉망이 됩니다. 황삭으로 0.3~0.5mm 남기고, 측정한 뒤 정삭으로 맞추세요.',at:[['pre',5],['post',1]],go:['#pass','절삭 횟수 계산']},
+ {k:'handle',t:'핸들 바퀴 수는 암산하지 않기',p:'Z축 59mm를 "2바퀴 돌리고 1mm 더"로 암산하다 치수를 틀린 적이 있습니다. 바퀴 수와 눈금 칸은 계산해서 확인하세요.',at:[['pre',5]],go:['#handle','핸들 회전 계산']},
+ {k:'knurl',t:'널링은 약 10° 기울여 대기',p:'널링 공구 팁을 소재와 수평으로 대지 말고 10° 정도 각을 주고 비비듯 넣으면 무늬가 더 잘 나옵니다.',at:[['post',2]]}
+];
+function expHtml(e){return `<div class="xp"><strong>실습 경험</strong><p>${esc(e.t)}: ${esc(e.p)}${e.go?` <a href="${e.go[0]}">${esc(e.go[1])} →</a>`:''}</p></div>`}
+function ckTips(){
+  [['pre',PRE,'작업 전'],['post',POST,'작업 후']].forEach(([k,a,nm])=>{
+    const i=a.findIndex((_,j)=>!st[k].includes(j)),el=$(k+'Tip');if(!el)return;
+    if(i<0){const e=EXP.find(x=>x.k===(k==='pre'?'center':'knurl'));el.innerHTML=`<strong>${nm} 점검 완료!</strong><p>${k==='pre'?'이제 가공을 시작해도 좋습니다. 척 렌치는 손을 떼는 순간 바로 빼는 습관!':'마지막으로 아래 [점검 완료 보고]를 눌러 시트에 올리세요.'}</p>${k==='post'?expHtml(e):''}`;return}
+    const ex=EXP.filter(e=>e.at.some(([kk,ii])=>kk===k&&ii===i));
+    el.innerHTML=`<strong>다음 확인: ${esc(a[i][0])}</strong><p>${esc(a[i][1]||'빠뜨리기 쉬운 항목입니다. 꼭 확인하세요.')}</p>${ex.map(expHtml).join('')}`;
+  });
+}
+function preDone(){return st.ckDay===today()&&PRE.every((_,i)=>st.pre.includes(i))}
+function gateUI(){const g=$('preGate');if(!g)return;const ok=preDone();g.className='pregate '+(ok?'ok':'no');
+  g.innerHTML=ok?'<b>✓ 오늘 작업 전 안전 점검 완료</b> · 작업 기록을 저장할 수 있습니다.':`<b>작업 전 안전 점검 ${st.ckDay===today()?st.pre.length:0} / ${PRE.length}</b> · 안전 점검을 모두 마쳐야 작업 기록을 저장할 수 있습니다. <a href="#check">점검표로 가기 →</a>`;
+  $('saveLog2').classList.toggle('locked',!ok);}
+function meters(){ckTips();gateUI();[['pre',PRE],['post',POST]].forEach(([k,a])=>{const n=st[k].length;$(k+'N').textContent=`${n} / ${a.length}`;$(k+'M').style.width=(n/a.length*100)+'%';});}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function report(){
   const miss=(a,k)=>a.filter((_,i)=>!st[k].includes(i)).map(x=>x[0]);
-  const mp=miss(PRE,'pre'),mq=miss(POST,'post');
+  const mp=miss(PRE,'pre'),mq=miss(POST,'post'),all=[...mp,...mq];
+  const mb=$('ckMiss');if(mb){mb.hidden=!all.length;mb.innerHTML=all.length?`<b>빠진 항목 ${all.length}개</b>: ${esc(all.join(', '))}<br>빠진 채로 보고하려면 특이사항에 이유를 적어야 합니다.`:'';}
+  if(st.memo)$('memo').classList.remove('need');
   $('out').textContent=[`[선반 작업 보고] ${today()}`,`작업자: ${st.who||'-'} / 부품: ${st.part||'-'}`,`재질·공구: ${mat().n} / ${TOOLS.find(t=>t.k===st.tool).n} / ${op().n}`,`조건: Ø${R.D}mm, Vc ${R.vc}m/min → 계산 ${Math.round(R.n)}rpm, 기계 ${R.pick}rpm 선택 (실제 Vc ${R.vReal.toFixed(1)})`,`이송 ${R.f}mm/rev, 절입 ${R.ap}mm × ${R.passes}회, 길이 ${R.L}mm, 예상 ${tfmt(R.t)}`,`작업 전 점검: ${st.pre.length}/${PRE.length}${mp.length?' (미완료: '+mp.join(', ')+')':' 완료'}`,`작업 후 점검: ${st.post.length}/${POST.length}${mq.length?' (미완료: '+mq.join(', ')+')':' 완료'}`,`특이사항: ${st.memo||'없음'}`].join('\n');
 }
 
@@ -1143,9 +1212,45 @@ if(st.thN==null)st.thN=defN(num(st.thP,1.75));
 seg('thM',THREADS,'thM',k=>{const t=THREADS.find(x=>x.k===k);st.thP=t.p;st.thN=defN(t.p);$('thP').value=st.thP;$('thN').value=st.thN;thcalc();});
 bind(['thP','thN'],thcalc);
 bind(['tolB','tolU','tolL','tolM'],tolcalc);
+if(st.ckDay!==today()){st.pre=[];st.post=[];st.ckDay=today();} // 점검표는 하루(근무일)마다 새로
 list('pre',PRE,'pre');list('post',POST,'post');meters();
+const TIPCAT=[{k:'all',n:'전체'},{k:'mine',n:'실습 경험'},{k:'pre',n:'작업 전'},{k:'cut',n:'가공 중'},{k:'meas',n:'측정 · 마무리'}];
+const TIPS_ALL=[
+ ...EXP.map(e=>({c:e.k==='center'?'pre':e.k==='knurl'?'cut':e.k==='handle'?'cut':'cut',mine:1,t:e.t,p:e.p,go:e.go})),
+ {c:'pre',t:'척 렌치는 손을 떼는 순간 바로 빼기',p:'꽂힌 채로 스위치를 켜면 렌치가 튕겨 나갑니다.'},
+ {c:'pre',t:'선반 앞에서는 장갑을 끼지 않기',p:'장갑·소매가 회전체에 말려 들어갑니다. 작업복 단추와 소매도 정리하세요.'},
+ {c:'pre',t:'공작물 돌출은 지름의 3배 이내',p:'더 길면 휘고 떨리니 심압대 센터로 받쳐 주세요.'},
+ {c:'pre',t:'바이트 센터 높이 맞추기',p:'센터가 안 맞으면 끝면 가운데에 꼭지가 남고, 테이퍼도 휘어집니다.'},
+ {c:'cut',t:'회전수는 맞는 단이 없으면 낮은 쪽',p:'빠르면 바이트가 타고, 느리면 시간만 조금 더 걸립니다.',go:['#rpm','가공조건']},
+ {c:'cut',t:'나사는 하프너트를 같은 눈금에서 물리기',p:'체이싱 다이얼의 처음 물린 눈금에서 매번 물려야 나사산이 겹칩니다.',go:['#thread','나사 절삭']},
+ {c:'cut',t:'테이퍼는 시험 절삭 후 보정',p:'복식공구대 눈금은 1° 단위라, 큰·작은 지름을 재서 조금씩 보정합니다.',go:['#taper','테이퍼']},
+ {c:'meas',t:'주축이 완전히 멈춘 뒤 측정',p:'돌고 있을 때 측정기를 대면 다치고 측정기도 상합니다.'},
+ {c:'meas',t:'최종 치수는 식은 뒤에',p:'방금 깎은 공작물은 열 때문에 조금 커져 있습니다. 미지근해진 뒤 다시 재세요.'},
+ {c:'meas',t:'칩은 맨손으로 치우지 않기',p:'칩 브러시나 갈고리를 쓰세요. 칩은 칼날만큼 날카롭습니다.'}];
+if(!st.tipF)st.tipF='all';
+function tipsUI(){seg('tipF',TIPCAT,'tipF',tipsUI);const f=st.tipF,L=TIPS_ALL.filter(t=>f==='all'||(f==='mine'?t.mine:t.c===f));
+  $('tipList').innerHTML=L.map(t=>`<div class="tipc${t.mine?' mine':''}"><small>${t.mine?'실습 경험 · ':''}${esc(TIPCAT.find(c=>c.k===t.c).n)}</small><b>${esc(t.t)}</b><p>${esc(t.p)}</p>${t.go?`<a href="${t.go[0]}">${esc(t.go[1])} →</a>`:''}</div>`).join('');}
+tipsUI();
+$('expTips').innerHTML=EXP.map((e,i)=>`<div class="x"><small>실습 경험 ${i+1}</small><b>${esc(e.t)}</b><p>${esc(e.p)}</p>${e.go?`<a href="${e.go[0]}">${esc(e.go[1])} →</a>`:''}</div>`).join('');
 bind(['part','memo'],report);
 $('resetCk').onclick=()=>{st.pre=[];st.post=[];list('pre',PRE,'pre');list('post',POST,'post');meters();report();save();};
+function ckSend(){
+  const el='status';
+  if(!meOk()){$(el).textContent='먼저 "작업 기록" 메뉴에서 사원번호와 PIN으로 로그인해 주세요. 보고자는 로그인한 사원으로 자동 기록됩니다.';return}
+  const miss=(a,k)=>a.filter((_,i)=>!st[k].includes(i)).map(x=>x[0]);
+  const m=[...miss(PRE,'pre').map(x=>'전:'+x),...miss(POST,'post').map(x=>'후:'+x)];
+  if(m.length&&!String(st.memo||'').trim()){$('memo').classList.add('need');$('memo').focus();
+    $(el).innerHTML=`<span class="bad-t">✗ 보고하지 않았습니다.</span> 빠진 항목 ${m.length}개가 있습니다. 체크를 마치거나, 특이사항에 빠진 이유를 적어 주세요.`;return}
+  report();
+  const rec={type:'check',_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),dt:today(),emp:st.me.code,part:st.part||'-',
+    mt:`${mat().n.split(' ')[0]} / ${TOOLS.find(t=>t.k===st.tool).n.split(' ')[0]} / ${op().n}`,
+    pre:`${st.pre.length}/${PRE.length}`,post:`${st.post.length}/${POST.length}`,miss:m.join(', '),memo:String(st.memo||'').trim(),sum:$('out').textContent};
+  st.ckLast={at:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),n:m.length};save();ckLastUI();
+  $(el).textContent='';
+  send(rec,el,'점검 완료 보고를 구글 시트 "점검보고" 탭에 올렸습니다. 반장이 시트에서 확인 체크를 합니다.');
+}
+function ckLastUI(){const l=st.ckLast,h=$('ckLast');if(h)h.textContent=l?`마지막 보고: ${l.at}${l.n?` (빠진 항목 ${l.n}개, 이유 적음)`:' (모두 완료)'}`:''}
+$('ckSend').onclick=ckSend;ckLastUI();
 $('copy').onclick=async()=>{const txt=$('out').textContent;
   try{await navigator.clipboard.writeText(txt);$('status').textContent='복사했습니다. 붙여 넣기만 하면 됩니다.';}
   catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='자동 복사가 막혀 있어 글을 선택해 두었습니다. Ctrl+C를 눌러 주세요.';}};
@@ -1172,8 +1277,8 @@ async function send(rec,el,okMsg){
     if(rec._id){st.outbox=st.outbox.filter(o=>o._id!==rec._id);save();obUI();logs();}
     return true}
   catch(e){
-    if(rec.type==='log'&&rec._id&&!st.outbox.some(o=>o._id===rec._id)){st.outbox.push(rec);save();obUI();logs();}
-    $(el).innerHTML='<span class="bad-t">✗ 시트에 저장되지 않았습니다.</span> '+esc(failMsg(e))+(rec.type==='log'?'. 기록은 이 브라우저에 남겨 두었으니 "다시 보내기"를 누르세요.':'. Claude 미리보기 화면에서는 전송이 막혀 있습니다.');
+    if((rec.type==='log'||rec.type==='check')&&rec._id&&!st.outbox.some(o=>o._id===rec._id)){st.outbox.push(rec);save();obUI();logs();}
+    $(el).innerHTML='<span class="bad-t">✗ 시트에 저장되지 않았습니다.</span> '+esc(failMsg(e))+(rec.type==='log'||rec.type==='check'?'. 기록은 이 브라우저에 남겨 두었으니 "다시 보내기"를 누르세요.':'. Claude 미리보기 화면에서는 전송이 막혀 있습니다.');
     return false}
 }
 let retrying=false;
@@ -1201,6 +1306,8 @@ function saveLog(el){
   const j=tolJudge(num(st.tolB),num(st.tolU),num(st.tolL),num(st.tolM)),hasM=String(st.tolM)!=='';
   const qty=Math.max(1,Math.round(num(st.qty,1))),bad=Math.min(qty,Math.max(0,Math.round(num(st.bad,0))));
   if(!meOk()){$(el).textContent='먼저 사원번호와 PIN으로 로그인해 주세요. 작업자 이름은 로그인한 사원으로 자동 기록됩니다.';const f=document.querySelector('[data-idbox="log"] input');if(f)f.focus();return}
+  if(!preDone()){const m=PRE.filter((_,i)=>!st.pre.includes(i)).map(x=>x[0]);
+    $(el).innerHTML=`<span class="bad-t">✗ 저장하지 않았습니다.</span> 오늘 작업 전 안전 점검이 끝나지 않았습니다(남은 항목: ${esc(m.slice(0,3).join(', '))}${m.length>3?` 외 ${m.length-3}개`:''}). <a href="#check">점검표로 가기 →</a>`;return}
   const rec={type:'log',_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),dt:today(),who:st.me.name,emp:st.me.code,part:st.part||'-',mt:`${mat().n.split(' ')[0]} / ${TOOLS.find(t=>t.k===st.tool).n.split(' ')[0]} / ${op().n}`,d:R.D,rpm:R.pick,vc:R.vReal.toFixed(1),f:R.f,ap:R.ap,t:tfmt(R.t),ck:`${st.pre.length+st.post.length}/${PRE.length+POST.length}`,
     base:st.tolB,up:st.tolU,low:st.tolL,meas:hasM?fx(num(st.tolM),3):'',judge:hasM?(j.ok?'합격':'불합격'):'',qty,bad,dtype:bad?DT.find(x=>x.k===st.dType).n:'',dpos:bad?DP.find(x=>x.k===st.dPos).n:'',envT:st.envT,envH:st.envH,memo:st.memo||''};
   const nEx=st.log.length-realLog().length;if(nEx)st.log=realLog(); // 첫 실제 기록이면 예시 기록 자동 정리
@@ -1215,13 +1322,25 @@ $('gasTest').onclick=()=>{$('logS').textContent='';send({type:'test',who:st.who|
 const DT=[{k:'size',n:'치수 불량'},{k:'rough',n:'표면 거칠기'},{k:'chatter',n:'떨림 자국'},{k:'burr',n:'버·모따기 누락'},{k:'dent',n:'흠집·찍힘'},{k:'thread',n:'나사 불량'},{k:'etc',n:'기타'}];
 const DP=[{k:'od',n:'외경'},{k:'face',n:'끝면'},{k:'step',n:'단차·길이'},{k:'thread',n:'나사부'},{k:'taper',n:'테이퍼'},{k:'chamf',n:'모따기'},{k:'bore',n:'내경'}];
 const DT_TIP={'치수 불량':'정삭 전에 한 번 재고, 다이얼 보정값을 다시 확인하세요. 공작물이 식은 뒤 최종 측정!','표면 거칠기':'정삭 이송을 낮추고(0.05~0.1) 바이트 날끝을 확인하세요.','떨림 자국':'공작물·바이트 돌출을 줄이고 회전수를 한 단 낮춰 보세요.','버·모따기 누락':'작업 후 점검표의 버 제거·모따기 항목을 꼭 체크하세요.','흠집·찍힘':'척에 물릴 때 동판을 대고, 완성품은 따로 보관하세요.','나사 불량':'나사 절삭 메뉴의 절입표대로 나눠 넣고, 하프너트를 같은 눈금에서 물리세요.','기타':'특이사항 메모를 보고 원인을 같이 이야기해 보세요.'};
-function badUI(){$('badBox').hidden=!(num(st.bad,0)>0);}
+/* 불량 유형별 예상 원인 → 개선 순서 (부위를 고르면 그 부위 확인점 추가) */
+const DG={
+ size:{t:'치수 불량',c:['목표 치수로 한 번에 깎음(황삭·정삭 구분 안 함)','핸들 바퀴 수·눈금 암산 실수, 백래시(되돌림 유격)','측정 실수 또는 뜨거울 때 측정','공구 마모로 덜 깎임'],f:['황삭으로 0.3~0.5mm 남기고 측정 → 정삭으로 맞추기 (실습 경험)','핸들 회전 계산 메뉴로 바퀴 수·눈금 확인, 핸들은 한 방향으로만 돌려 맞추기','공작물이 식은 뒤 다시 측정, 측정기 0점 확인','인서트 날 끝 확인 후 교체'],go:[['#pass','절삭 횟수'],['#handle','핸들 회전']]},
+ rough:{t:'표면 거칠기',c:['정삭 이송이 너무 빠름','바이트 날 끝 마모·노즈 반경 작음','절삭속도(회전수)가 낮음','절삭유 부족'],f:['정삭 이송을 0.05~0.1mm/rev로 낮추기','날 끝 확인·교체, 정삭용 공구 쓰기','가공조건 메뉴로 정삭 회전수 다시 계산','절삭유 충분히 공급'],go:[['#rpm','가공조건']]},
+ chatter:{t:'떨림 자국',c:['공작물 돌출이 길어 휨','바이트 돌출이 김','회전수가 너무 높음','척·심압대 고정이 약하거나 중심이 틀어짐'],f:['돌출 길이를 지름의 3배 이내로, 길면 심압대 센터로 지지','바이트 돌출을 짧게 다시 고정','회전수를 한 단 낮추기','심압대 센터를 맞댄 채로 척을 다시 조여 동축도 맞추기 (실습 경험)'],go:[['#rpm','가공조건']]},
+ burr:{t:'버·모따기 누락',c:['작업 후 점검에서 버 제거 항목을 건너뜀','모따기 지시를 도면에서 놓침'],f:['작업 후 점검표의 "버 제거·모따기" 꼭 체크','도면의 C(모따기) 표시를 가공 전에 형광펜으로 표시'],go:[['#check','점검표']]},
+ dent:{t:'흠집·찍힘',c:['척 조(jaw)에 바로 물림','완성품을 칩·공구 위에 둠','칩이 공작물에 감겨 긁힘'],f:['완성면을 물 때는 동판(구리판)을 대기','완성품은 따로 받침대에 보관','칩 브레이커·갈고리로 칩을 자주 끊어 내기']},
+ thread:{t:'나사 불량',c:['절입을 한 번에 많이 줌','하프너트를 다른 눈금에서 물림','나사 바이트 각도(60°)·센터 높이가 안 맞음'],f:['나사 절삭 메뉴의 절입표대로 여러 번 나눠 넣기','처음 물린 체이싱 다이얼 눈금에서만 물리기','센터 게이지로 바이트 각도·높이 맞추기'],go:[['#thread','나사 절삭']]},
+ etc:{t:'기타',c:['원인이 뚜렷하지 않음'],f:['특이사항에 상황(조건·증상)을 자세히 적기','반장·담당 교수님과 원인 같이 확인']}};
+const DPOS={od:'외경: 마이크로미터로 두 곳 이상(앞·뒤) 재서 테이퍼가 생겼는지 확인',face:'끝면: 가운데 꼭지가 남으면 바이트 센터 높이 확인',step:'단차·길이: Z축 핸들 이동량과 길이 기준면(끝면) 다시 확인',thread:'나사부: 나사 게이지(링·피치)로 확인',taper:'테이퍼: 큰 지름·작은 지름을 다시 재서 각도 보정',chamf:'모따기: 모따기 크기(C값)와 버 남음 확인',bore:'내경: 보링바 돌출과 떨림, 실린더 게이지로 확인'};
+function dGuide(){const g=DG[st.dType],el=$('dGuide');if(!el||!g)return;
+  el.innerHTML=`<h4>${esc(g.t)} · 예상 원인과 개선 순서</h4><div class="gl">예상 원인</div><ul>${g.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="gl">개선 순서</div><ol>${g.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${DPOS[st.dPos]?`<div class="pos">부위 확인 · ${esc(DPOS[st.dPos])}</div>`:''}${g.go?`<div class="pos">${g.go.map(([h,n])=>`<a href="${h}">${esc(n)} 메뉴 →</a>`).join(' · ')}</div>`:''}`;}
+function badUI(){$('badBox').hidden=!(num(st.bad,0)>0);dGuide();}
 function autoBad(){ // 측정 불합격이면 자동으로 불량 1, 치수 불량
   if(st.badTouched)return;const hasM=String(st.tolM)!=='';if(!hasM)return;
   const j=tolJudge(num(st.tolB),num(st.tolU),num(st.tolL),num(st.tolM));
   const q=Math.max(1,Math.round(num(st.qty,1)));
   st.bad=j.ok?0:(q===1?1:Math.max(1,num(st.bad,0)));if(!j.ok)st.dType='size';
-  $('bad').value=st.bad;seg('dType',DT,'dType');badUI();
+  $('bad').value=st.bad;seg('dType',DT,'dType',dGuide);badUI();
 }
 
 /* ---------- 대시보드 ---------- */
@@ -1503,7 +1622,7 @@ function lgJ(){const hasM=String(st.tolM)!=='';if(!hasM){$('lgJ').textContent='�
 document.querySelectorAll('[data-k]').forEach(el=>{el.value=st[el.dataset.k]??'';el.addEventListener('input',e=>{const k=el.dataset.k;st[k]=e.target.value;if(k==='bad')st.badTouched=true;if(/^tol|^qty$/.test(k))autoBad();if(/^env/.test(k)){stampEnv();envUI();}badUI();save();lgJ();report();if(/^tol|^env/.test(k))tolcalc();if(/^cw/.test(k))cwcalc();if(/^gp/.test(k))gpcalc();if(/^cy/.test(k))cycalc();if(/^lv/.test(k))lvcalc();});});
 function refresh(){document.querySelectorAll('[data-k]').forEach(el=>{if(el!==document.activeElement)el.value=st[el.dataset.k]??''});['part','memo','tolB','tolU','tolL','tolM'].forEach(k=>{const el=$(k);if(el&&el!==document.activeElement)el.value=st[k]??''});lgJ();}
 addEventListener('hashchange',refresh);
-seg('dType',DT,'dType');seg('dPos',DP,'dPos');badUI();
+seg('dType',DT,'dType',dGuide);seg('dPos',DP,'dPos',dGuide);badUI();
 /* ---------- CNC 1 마모 보정 ---------- */
 function cwcalc(){
   const has=k=>String(st[k]??'')!=='';

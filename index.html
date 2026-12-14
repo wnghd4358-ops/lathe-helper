@@ -26,6 +26,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",P
 .logo.sm{width:28px;height:28px;border-radius:8px}
 .tr{display:flex;gap:6px;align-items:center}
 .chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);white-space:nowrap}
+.top .tb{white-space:nowrap}@media(max-width:440px){#me .pf{display:none}#me{max-width:80px;overflow:hidden;text-overflow:ellipsis}}
+.tlogout{border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;font:inherit;font-size:12px;font-weight:700;min-height:28px}.tlogout:hover{background:var(--red)}
 .chip:empty,.head span:empty{display:none}
 .chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .ver{font-size:11px;color:var(--mute);margin:12px 10px 0}
@@ -350,7 +352,7 @@ footer{font-size:12px}
 </style>
 </head>
 <body>
-<div class="top"><span class="tb"><span class="logo sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.6v6.2M4.7 16.2l5.4-3.1M19.3 16.2l-5.4-3.1"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ef4444"/></svg></span><b>핸들메이트</b><small class="tsub">선반 생산·품질 관리</small></span><span class="tr"><a id="sync" class="chip" href="#home" data-gasgo title="구글 시트 연결 설정" style="text-decoration:none;color:inherit"></a><button type="button" id="theme" class="chip thm" title="주간/야간 화면 바꾸기"></button><span id="clock" class="chip"></span><span id="me" class="chip me"></span></span></div>
+<div class="top"><span class="tb"><span class="logo sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-opacity=".45"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.6v6.2M4.7 16.2l5.4-3.1M19.3 16.2l-5.4-3.1"/><path d="M15.5 4.6a8.5 8.5 0 0 1 4 4.2" stroke="#ef4444"/></svg></span><b>핸들메이트</b><small class="tsub">선반 생산·품질 관리</small></span><span class="tr"><a id="sync" class="chip" href="#home" data-gasgo title="구글 시트 연결 설정" style="text-decoration:none;color:inherit"></a><button type="button" id="theme" class="chip thm" title="주간/야간 화면 바꾸기"></button><span id="clock" class="chip"></span><span id="me" class="chip me"></span><button type="button" class="chip tlogout" id="topLogout" data-logout hidden>로그아웃</button></span></div>
 <div class="app">
 <aside id="side" aria-label="전체 메뉴">
   <button class="mclose" id="mclose" type="button">닫기 ✕</button>
@@ -756,14 +758,14 @@ footer{font-size:12px}
   <p><button class="btn ghost" id="resetCk" type="button">점검표 초기화</button></p>
   <h2 style="margin-top:28px;font-size:24px">실습 경험 팁</h2><p class="sub">책에 없는, 실습하면서 직접 겪고 배운 것들입니다. 관련 항목을 아직 체크하지 않았으면 위 점검표 팁에도 떠오릅니다. <a href="#tips">전체 실습 팁 보기 →</a></p>
   <div class="exp" id="expTips"></div>
-  <h2 style="margin-top:28px;font-size:24px">점검 완료 보고</h2><p class="sub">점검을 마치면 [점검 완료 보고]로 구글 시트 '점검보고' 탭에 바로 올립니다. 반장은 시트에서 '반장 확인'을 체크합니다. 단톡방용 글은 [요약 복사하기]로 복사하세요.</p>
+  <h2 style="margin-top:28px;font-size:24px">점검 완료 보고</h2><p class="sub">작업 전 점검을 마치면 <b>① 작업 전 보고</b>(작업 시작), 작업이 끝나고 작업 후 점검을 마치면 <b>② 작업 후 보고</b>(작업 종료)를 눌러 구글 시트 '점검보고' 탭에 올립니다. 반장은 시트에서 '반장 확인'을 체크합니다. 단톡방용 글은 [요약 복사하기]로 복사하세요.</p>
   <div class="two">
     <div class="panel">
       <div class="field"><label for="who">작업자</label><input id="who" type="text" readonly placeholder="작업 기록 메뉴에서 사원번호로 로그인"></div>
       <div class="field"><label for="part">부품명 / 도면번호</label><input id="part" type="text" placeholder="예: 단붙이 축" list="partList"></div>
       <div class="field"><label for="memo">특이사항</label><textarea id="memo" rows="3" placeholder="예: 정삭 후 Ø49.98 측정, 표면 양호"></textarea></div>
       <div class="ckmiss" id="ckMiss" hidden></div>
-      <div class="btns"><button class="btn" id="ckSend" type="button">점검 완료 보고 (시트로)</button><button class="btn ghost" id="copy" type="button">요약 복사하기</button></div>
+      <div class="btns"><button class="btn" id="ckPre" type="button">① 작업 전 점검 보고 (작업 시작)</button><button class="btn ghost" id="ckPost" type="button">② 작업 후 점검 보고 (작업 종료)</button><button class="btn ghost" id="copy" type="button">요약 복사하기</button></div>
       <div class="hint" id="ckLast"></div>
       <div class="status" id="status" role="status"></div>
       <div class="hint">생산 수량·측정값은 <a href="#log">작업 기록</a> 메뉴에서 저장합니다. 작업자 이름은 사원번호로 로그인하면 자동으로 들어가고, 부품명·특이사항은 그대로 넘어갑니다.</div>
@@ -1174,7 +1176,7 @@ function expHtml(e){return `<div class="xp"><strong>실습 경험</strong><p>${e
 function ckTips(){
   [['pre',PRE,'작업 전'],['post',POST,'작업 후']].forEach(([k,a,nm])=>{
     const i=a.findIndex((_,j)=>!st[k].includes(j)),el=$(k+'Tip');if(!el)return;
-    if(i<0){const e=EXP.find(x=>x.k===(k==='pre'?'center':'knurl'));el.innerHTML=`<strong>${nm} 점검 완료!</strong><p>${k==='pre'?'이제 가공을 시작해도 좋습니다. 척 렌치는 손을 떼는 순간 바로 빼는 습관!':'마지막으로 아래 [점검 완료 보고]를 눌러 시트에 올리세요.'}</p>${k==='post'?expHtml(e):''}`;return}
+    if(i<0){const e=EXP.find(x=>x.k===(k==='pre'?'center':'knurl'));el.innerHTML=`<strong>${nm} 점검 완료!</strong><p>${k==='pre'?'아래 ① 작업 전 점검 보고를 누르고 가공을 시작하세요. 척 렌치는 손을 떼는 순간 바로 빼는 습관!':'마지막으로 아래 ② 작업 후 점검 보고를 눌러 시트에 올리세요.'}</p>${k==='post'?expHtml(e):''}`;return}
     const ex=EXP.filter(e=>e.at.some(([kk,ii])=>kk===k&&ii===i));
     el.innerHTML=`<strong>다음 확인: ${esc(a[i][0])}</strong><p>${esc(a[i][1]||'빠뜨리기 쉬운 항목입니다. 꼭 확인하세요.')}</p>${ex.map(expHtml).join('')}`;
   });
@@ -1183,12 +1185,12 @@ function preDone(){return st.ckDay===today()&&PRE.every((_,i)=>st.pre.includes(i
 function gateUI(){const g=$('preGate');if(!g)return;const ok=preDone();g.className='pregate '+(ok?'ok':'no');
   const other=st.ckEmp&&meOk()&&st.ckEmp!==st.me.code;g.innerHTML=ok?'<b>✓ 오늘 작업 전 안전 점검 완료</b> · 작업 기록을 저장할 수 있습니다.':other?`<b>다른 사원(${esc(st.ckEmp)})이 한 점검입니다.</b> 본인이 직접 작업 전 안전 점검을 해야 기록할 수 있습니다. <a href="#check">점검표로 가기 →</a>`:`<b>작업 전 안전 점검 ${st.ckDay===today()?st.pre.length:0} / ${PRE.length}</b> · 안전 점검을 모두 마쳐야 작업 기록을 저장할 수 있습니다. <a href="#check">점검표로 가기 →</a>`;
   $('saveLog2').classList.toggle('locked',!ok);}
-function meters(){ckTips();gateUI();[['pre',PRE],['post',POST]].forEach(([k,a])=>{const n=st[k].length;$(k+'N').textContent=`${n} / ${a.length}`;$(k+'M').style.width=(n/a.length*100)+'%';});}
+function meters(){ckTips();gateUI();if(typeof ckBtns==='function'&&$('ckPre'))ckBtns();[['pre',PRE],['post',POST]].forEach(([k,a])=>{const n=st[k].length;$(k+'N').textContent=`${n} / ${a.length}`;$(k+'M').style.width=(n/a.length*100)+'%';});}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function report(){
   const miss=(a,k)=>a.filter((_,i)=>!st[k].includes(i)).map(x=>x[0]);
-  const mp=miss(PRE,'pre'),mq=miss(POST,'post'),all=[...mp,...mq];
-  const mb=$('ckMiss');if(mb){mb.hidden=!all.length;mb.innerHTML=all.length?`<b>빠진 항목 ${all.length}개</b>: ${esc(all.join(', '))}<br>빠진 채로 보고하려면 특이사항에 이유를 적어야 합니다.`:'';}
+  const mp=miss(PRE,'pre'),mq=miss(POST,'post'),all=(mp.length&&!st.preSent)?[]:mq.length&&(st.preSent||st.post.length)?mq:[];
+  const mb=$('ckMiss');if(mb){mb.hidden=!all.length;mb.innerHTML=all.length?`<b>빠진 항목 ${all.length}개</b>: ${esc(all.join(', '))}<br>작업 후 점검이 빠진 채로 보고하려면 특이사항에 이유를 적어야 합니다.`:'';}
   if(st.memo)$('memo').classList.remove('need');
   $('out').textContent=[`[선반 작업 보고] ${today()}`,`작업자: ${st.who||'-'} / 부품: ${st.part||'-'}`,`재질·공구: ${mat().n} / ${TOOLS.find(t=>t.k===st.tool).n} / ${op().n}`,`조건: Ø${R.D}mm, Vc ${R.vc}m/min → 계산 ${Math.round(R.n)}rpm, 기계 ${R.pick}rpm 선택 (실제 Vc ${R.vReal.toFixed(1)})`,`이송 ${R.f}mm/rev, 절입 ${R.ap}mm × ${R.passes}회, 길이 ${R.L}mm, 예상 ${tfmt(R.t)}`,`작업 전 점검: ${st.pre.length}/${PRE.length}${mp.length?' (미완료: '+mp.join(', ')+')':' 완료'}`,`작업 후 점검: ${st.post.length}/${POST.length}${mq.length?' (미완료: '+mq.join(', ')+')':' 완료'}`,`특이사항: ${st.memo||'없음'}`].join('\n');
 }
@@ -1220,7 +1222,7 @@ if(st.thN==null)st.thN=defN(num(st.thP,1.75));
 seg('thM',THREADS,'thM',k=>{const t=THREADS.find(x=>x.k===k);st.thP=t.p;st.thN=defN(t.p);$('thP').value=st.thP;$('thN').value=st.thN;thcalc();});
 bind(['thP','thN'],thcalc);
 bind(['tolB','tolU','tolL','tolM'],tolcalc);
-if(st.ckDay!==today()||st.ckV!==2){st.pre=[];st.post=[];st.ckDay=today();st.ckV=2;st.ckEmp='';} // 점검표는 하루(근무일)마다 새로
+if(st.ckDay!==today()||st.ckV!==2){st.pre=[];st.post=[];st.ckDay=today();st.ckV=2;st.ckEmp='';st.preSent=false;} // 점검표는 하루(근무일)마다 새로
 list('pre',PRE,'pre');list('post',POST,'post');meters();
 const TIPCAT=[{k:'all',n:'전체'},{k:'mine',n:'실습 경험'},{k:'pre',n:'작업 전'},{k:'cut',n:'가공 중'},{k:'meas',n:'측정 · 마무리'}];
 const TIPS_ALL=[
@@ -1241,25 +1243,34 @@ function tipsUI(){seg('tipF',TIPCAT,'tipF',tipsUI);const f=st.tipF,L=TIPS_ALL.fi
 tipsUI();
 $('expTips').innerHTML=EXP.map((e,i)=>`<div class="x"><small>실습 경험 ${i+1}</small><b>${esc(e.t)}</b><p>${esc(e.p)}</p>${e.go?`<a href="${e.go[0]}">${esc(e.go[1])} →</a>`:''}</div>`).join('');
 bind(['part','memo'],report);
-$('resetCk').onclick=()=>{st.pre=[];st.post=[];list('pre',PRE,'pre');list('post',POST,'post');meters();report();save();};
-function ckSend(){
-  const el='status';
+$('resetCk').onclick=()=>{st.pre=[];st.post=[];st.preSent=false;list('pre',PRE,'pre');list('post',POST,'post');meters();report();save();};
+function ckSend(stage){
+  const el='status',pre=stage==='pre';
   if(!meOk()){$(el).textContent='먼저 "작업 기록" 메뉴에서 사원번호와 PIN으로 로그인해 주세요. 보고자는 로그인한 사원으로 자동 기록됩니다.';return}
   const miss=(a,k)=>a.filter((_,i)=>!st[k].includes(i)).map(x=>x[0]);
-  const m=[...miss(PRE,'pre').map(x=>'전:'+x),...miss(POST,'post').map(x=>'후:'+x)];
+  if(pre){const mp=miss(PRE,'pre');
+    if(mp.length){$(el).innerHTML=`<span class="bad-t">✗ 보고하지 않았습니다.</span> 작업 전 안전 점검은 빠짐없이 해야 합니다(남은 항목 ${mp.length}개: ${esc(mp.slice(0,3).join(', '))}${mp.length>3?' …':''}).`;return}
+    if(!preDone()){$(el).innerHTML='<span class="bad-t">✗ 보고하지 않았습니다.</span> 다른 사원이 한 점검입니다. 본인이 직접 체크해 주세요.';return}}
+  const m=pre?[]:miss(POST,'post').map(x=>'후:'+x);
+  if(!pre&&!st.pre.length&&!st.preSent){$(el).innerHTML='<span class="bad-t">✗ 보고하지 않았습니다.</span> 작업 전 안전 점검부터 해 주세요.';return}
   if(m.length&&!String(st.memo||'').trim()){$('memo').classList.add('need');$('memo').focus();
-    $(el).innerHTML=`<span class="bad-t">✗ 보고하지 않았습니다.</span> 빠진 항목 ${m.length}개가 있습니다. 체크를 마치거나, 특이사항에 빠진 이유를 적어 주세요.`;return}
+    $(el).innerHTML=`<span class="bad-t">✗ 보고하지 않았습니다.</span> 작업 후 점검에서 빠진 항목 ${m.length}개가 있습니다. 체크를 마치거나, 특이사항에 빠진 이유를 적어 주세요.`;return}
   report();
-  const rec={type:'check',_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),dt:today(),emp:st.me.code,part:st.part||'-',
+  const rec={type:'check',stage:pre?'작업 전 (시작)':'작업 후 (종료)',_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),dt:today(),emp:st.me.code,part:st.part||'-',
     mt:`${mat().n.split(' ')[0]} / ${TOOLS.find(t=>t.k===st.tool).n.split(' ')[0]} / ${op().n}`,
-    pre:`${st.pre.length}/${PRE.length}`,post:`${st.post.length}/${POST.length}`,miss:m.join(', '),memo:String(st.memo||'').trim(),sum:$('out').textContent};
-  st.ckLast={at:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),n:m.length};save();ckLastUI();
+    pre:`${st.pre.length||(st.preSent?PRE.length:0)}/${PRE.length}`,post:pre?'-':`${st.post.length}/${POST.length}`,miss:m.join(', '),memo:String(st.memo||'').trim(),sum:$('out').textContent};
+  st.ckLast={at:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),n:m.length,stage:pre?'작업 전':'작업 후'};
   $(el).textContent='';
-  st.pre=[];st.post=[];st.ckEmp='';list('pre',PRE,'pre');list('post',POST,'post');meters(); // 작업 한 건이 끝났으니 다음 작업은 점검부터 다시
-  send(rec,el,'점검 완료 보고를 구글 시트 "점검보고" 탭에 올렸습니다. 다음 작업은 작업 전 안전 점검부터 다시 합니다.');
+  if(pre){st.preSent=true;}
+  else{st.pre=[];st.post=[];st.ckEmp='';st.preSent=false;list('pre',PRE,'pre');list('post',POST,'post');meters();} // 작업 한 건이 끝났으니 다음 작업은 점검부터 다시
+  save();ckLastUI();ckBtns();
+  send(rec,el,pre?'작업 전 점검 보고를 시트 "점검보고" 탭에 올렸습니다. 이제 작업을 시작하고, 끝나면 작업 후 점검 보고를 보내세요.':'작업 후 점검 보고를 시트 "점검보고" 탭에 올렸습니다. 다음 작업은 작업 전 안전 점검부터 다시 합니다.');
 }
-function ckLastUI(){const l=st.ckLast,h=$('ckLast');if(h)h.textContent=l?`마지막 보고: ${l.at}${l.n?` (빠진 항목 ${l.n}개, 이유 적음)`:' (모두 완료)'}`:''}
-$('ckSend').onclick=ckSend;ckLastUI();
+function ckBtns(){const a=$('ckPre'),b=$('ckPost');if(!a)return;const pd=PRE.every((_,i)=>st.pre.includes(i));
+  a.className='btn'+(pd&&!st.preSent?'':' ghost');b.className='btn'+(st.preSent||st.post.length?'':' ghost');
+  a.textContent=st.preSent?'✓ 작업 전 보고 완료':'① 작업 전 점검 보고 (작업 시작)';}
+function ckLastUI(){const l=st.ckLast,h=$('ckLast');if(h)h.textContent=l?`마지막 보고: ${l.stage?l.stage+' · ':''}${l.at}${l.n?` (빠진 항목 ${l.n}개, 이유 적음)`:' (모두 완료)'}`:''}
+$('ckPre').onclick=()=>ckSend('pre');$('ckPost').onclick=()=>ckSend('post');ckLastUI();ckBtns();
 $('copy').onclick=async()=>{const txt=$('out').textContent;
   try{await navigator.clipboard.writeText(txt);$('status').textContent='복사했습니다. 붙여 넣기만 하면 됩니다.';}
   catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='자동 복사가 막혀 있어 글을 선택해 두었습니다. Ctrl+C를 눌러 주세요.';}};
@@ -1534,7 +1545,7 @@ async function login(box){
   catch(e){out.innerHTML='<span class="bad-t">✗</span> '+esc(failMsg(e));}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-login],[data-logout]');if(!b)return;const box=b.closest('[data-idbox]');
-  if(b.hasAttribute('data-login'))login(box);else{st.me=null;st.who='';myLv=null;sheetRows=null;leaves=null;reps=null;save();idUI();report();afterLogin();}});
+  if(b.hasAttribute('data-login'))login(box);else{st.me=null;st.who='';myLv=null;sheetRows=null;leaves=null;reps=null;save();idUI();report();afterLogin();if(typeof chips==='function')chips();}});
 function afterLogin(){if(typeof gateUI==='function')gateUI();sheetRows=null;leaves=null;reps=null;const on=k=>$('v-'+k).classList.contains('on');if(on('leave'))lvUI(true);if(on('home'))dash(true);if(on('equip'))eqUI(true);if(meOk()&&!st.me.local)loadParts();}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('[data-idbox] input'))login(e.target.closest('[data-idbox]'));});
 idUI();
@@ -1828,7 +1839,7 @@ function report_(){
 $('rptOpen').onclick=report_;$('rptClose').onclick=()=>{$('rpt').hidden=true};$('rptPrint').onclick=()=>print();
 addEventListener('keydown',e=>{if(e.key==='Escape')$('rpt').hidden=true});
 function chips(){const d=new Date(),W='일월화수목금토';$('clock').textContent=`${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]}) ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-  $('me').textContent=st.who?`작업자 ${st.who}`:'';
+  $('me').innerHTML=st.who?`<span class="pf">작업자 </span>${esc(st.who)}`:'';$('topLogout').hidden=!(st.me&&st.me.code);
   const ok=okUrl(gasUrl()),n=(st.outbox||[]).length;$('sync').classList.toggle('warn',n>0);
   $('sync').innerHTML=n?`<span class="dot" style="background:#ef4444"></span>미전송 ${n}건`:`<span class="dot" style="background:${ok?'#3ccf87':'#9aa2b1'}"></span>${ok?'시트 연결':'로컬 저장'}`;}
 setInterval(chips,30000);document.addEventListener('input',chips);

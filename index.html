@@ -192,7 +192,12 @@ footer{color:var(--mute);font-size:13px;margin-top:32px}
 .gbar{height:10px;background:#0E0E0D;border-radius:2px;overflow:hidden;margin:6px 0 14px}.gbar i{display:block;height:100%;background:#B91C1C;transition:width .3s}
 .kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-top:1px solid #27272A;padding-top:10px}
 .kpi4 div{display:flex;flex-direction:column}.kpi4 small{font-size:12px;color:rgba(255,255,255,.7)}.kpi4 b{font-family:var(--mono,monospace);font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
-#hmTiles .spark{display:block;width:100%;height:26px;margin-top:4px;color:var(--blue)}
+#hmTiles div.wk,#hmTiles div.wkd{border:0;padding:0;background:none;box-shadow:none;border-radius:0}
+#hmTiles .wk{display:flex;gap:4px;align-items:flex-end;height:30px;margin-top:6px}
+#hmTiles .wk i{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-style:normal}
+#hmTiles .wk i span{display:block;background:light-dark(#A1A1AA,#71717A);border-radius:1px;min-height:2px}
+#hmTiles .wk i.over span{background:var(--crim)}#hmTiles .wk i.none span{background:var(--line);height:2px!important}
+#hmTiles .wkd{display:flex;gap:4px;font-size:10px;color:var(--mute);margin-top:2px}#hmTiles .wkd span{flex:1;text-align:center}
 #hmTiles .warnv b{color:var(--blue)}
 .dial{display:flex;flex-direction:column;align-items:center;gap:10px}
 .dial svg{width:min(100%,300px);height:auto}
@@ -1214,9 +1219,12 @@ async function dash(force){
   { // 겹치지 않는 지표 3개: 주간 불량률(추세), 오늘 휴가, 미전송 기록
     const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=ymd(d),rr=rows.filter(r=>r.dt===k),q=sum(rr,'qty'),b=sum(rr,'bad');return {q,b,rt:q?b/q*100:null}});
     const wq=days.reduce((a,d)=>a+d.q,0),wb=days.reduce((a,d)=>a+d.b,0),mx=Math.max(5,...days.map(d=>d.rt||0));
-    const pts=days.map((d,i)=>d.rt==null?null:`${(i*100/6).toFixed(1)},${(24-d.rt/mx*20).toFixed(1)}`).filter(Boolean).join(' ');
+    const lim=num(st.badLim,3),W='일월화수목금토';
+    const wk=days.map((d,i)=>{const dd=new Date();dd.setDate(dd.getDate()-6+i);const lab=`${dd.getMonth()+1}/${dd.getDate()}(${W[dd.getDay()]})`;
+      return d.rt==null?`<i class="none" title="${lab} 기록 없음"><span></span></i>`:`<i class="${d.rt>lim?'over':''}" title="${lab} 불량률 ${fx(d.rt,1)}%"><span style="height:${Math.max(8,d.rt/mx*100).toFixed(0)}%"></span></i>`}).join('');
+    const wkd=days.map((_,i)=>{const dd=new Date();dd.setDate(dd.getDate()-6+i);return i===6?`<span style="color:var(--ink);font-weight:700">${W[dd.getDay()]}</span>`:`<span>${W[dd.getDay()]}</span>`}).join('');
     const ob=(st.outbox||[]).length;
-    $('hmTiles').innerHTML=`<div><small>주간 불량률 (7일)</small><b>${wq?fx(wb/wq*100,1):'0.0'}%</b><svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-label="최근 7일 불량률 추세"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div><div><small>오늘 휴가</small><b id="tLeave">-</b></div><div class="${ob?'warnv':''}"><small>미전송 기록</small><b>${ob}건</b>${ob?'<a href="#log" style="font-size:12px;color:var(--blue)">다시 보내기 →</a>':''}</div>`;
+    $('hmTiles').innerHTML=`<div><small>주간 불량률 (7일)</small><b>${wq?fx(wb/wq*100,1):'0.0'}%</b><div class="wk" role="img" aria-label="최근 7일 하루별 불량률, 빨간 막대는 경고 기준 초과">${wk}</div><div class="wkd">${wkd}</div></div><div><small>오늘 휴가</small><b id="tLeave">-</b></div><div class="${ob?'warnv':''}"><small>미전송 기록</small><b>${ob}건</b>${ob?'<a href="#log" style="font-size:12px;color:var(--blue)">다시 보내기 →</a>':''}</div>`;
     leaveTile();
   }
   const wm={};pr.forEach(r=>{const w=wm[r.who]||(wm[r.who]={n:r.who,q:0,b:0});w.q+=r.qty;w.b+=r.bad;});
